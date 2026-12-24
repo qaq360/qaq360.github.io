@@ -1185,7 +1185,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h2>工具栏</h2>
 <p class="lead-sec">在ChemDraw中，有多个工具栏，如搜索、结构、曲线、Windows等。要显示或隐藏一个工具栏，请在视图菜单中选择它。当工具栏可见时，其名称旁边会出现一个勾号。您也可以点击工具栏右上角的“X”图标来隐藏该工具栏。</p>
 <h3 id="sec-03-03-h3-1">主工具栏</h3>
-<p>主工具栏包含用于绘制结构最常用的工具。这些包括所有选择和键合工具。您可以从主工具栏打开其他工具栏。在View&gt;Show Main Toolbar.中导航至相应位置。</p>
+<p>主工具栏包含用于绘制结构最常用的工具。这些包括所有选择和键工具。您可以从主工具栏打开其他工具栏。在View&gt;Show Main Toolbar.中导航至相应位置。</p>
 <h3 id="sec-03-03-h3-3">移除工具栏</h3>
 <p>主工具栏上的某些工具会关联其他工具栏。这些工具栏在右下角有一个小黑三角形标记。例如：</p>
 <figure class="doc-figure plain" id="fig-sec-03-03-5">
@@ -1776,7 +1776,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>从现有文档将设置应用到当前整个文档。</li>
 <li>从现有文档将设置应用到当前文档中选定的对象。</li></ul>
 <h3 id="sec-05-03-h3-10">绘图设置</h3>
-<p>绘图设置影响键合点和其他对象的绘制方式。您可以按如下方式配置整个文档或特定对象的绘图设置：</p>
+<p>绘图设置影响键和其他对象的绘制方式。您可以按如下方式配置整个文档或特定对象的绘图设置：</p>
 <ul><li>在整份文档中，请导航至 <span class="ui-path">File&gt;Document </span>设置，然后选择“绘图”选项卡。</li>
 <li>对于某个对象，请使用“对象设置”对话框。</li></ul>
 <p>您对绘图设置所做的更改仅影响当前文档窗口。您可以将绘图设置保存在样式表中。</p>
@@ -1787,7 +1787,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_589.webp" width="627" height="528" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<ul><li>固定长度 - 限制绘制的键合线长度符合您指定的长度。当使用<a class="xref" href="#/ch-07/sec-07-07">清理结构</a>命令时，也会调整首选的键合线长度。请参阅“绘制固定长度键合线”和“附着点”。</li>
+<ul><li>固定长度 - 限制绘制的键长度符合您指定的长度。当使用<a class="xref" href="#/ch-07/sec-07-07">清理结构</a>命令时，也会调整首选的键长度。请参阅“绘制固定长度键”和“附着点”。</li>
 <li>键距 - 设置双键或三键之间线的距离。该距离可以设置为：</li>
 <li>键长百分比（范围在1到100之间）。如果使用不同的键长，这允许进行比例性的间隔设置。</li></ul>
 <figure class="doc-figure plain" id="fig-sec-05-03-21">
@@ -1898,7 +1898,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>原子标签</p>
 <p>使用居中、左对齐、右对齐、叠加在上方或自动对齐方式来创建能够识别化学结构中的原子和官能团标签，同时不会遮挡键或其他原子标签。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>使用“堆叠上方”对齐方式时，请从上到下输入标记，使用<kbd>alt</kbd>+<kbd>enter</kbd>来换行。如果在输入标签后更改对齐方式，可能会出现警告。</p></div>
-<div class="callout"><p><span class="callout-label">注意：</span>根据IUPAC指南，使用“右齐”对齐方式时，对于带有指向左侧键合的原子标签，该键合将连接到标签的最右侧原子（例如，F3C-将连接到碳，CF3-将连接到其中一个氟原子。后者可能会导致红色警告框出现，因为氟的价态现在被违反了）。例外情况是当氢原子是额外的原子时，CH3-和H3C-都将连接到碳上，因为ChemDraw对氢的处理与其他元素不同。建议使用自动对齐功能（见下文）以确保标签能准确反映预期的化学正确标签。</p></div>
+<div class="callout"><p><span class="callout-label">注意：</span>根据IUPAC指南，使用“右齐”对齐方式时，对于带有指向左侧键的原子标签，该键将连接到标签的最右侧原子（例如，F3C-将连接到碳，CF3-将连接到其中一个氟原子。后者可能会导致红色警告框出现，因为氟的价态现在被违反了）。例外情况是当氢原子是额外的原子时，CH3-和H3C-都将连接到碳上，因为ChemDraw对氢的处理与其他元素不同。建议使用自动对齐功能（见下文）以确保标签能准确反映预期的化学正确标签。</p></div>
 <p>原子标签对齐的示例如下所示。</p>
 <figure class="doc-figure has-caption" id="fig-sec-05-03-107">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_613.webp" data-caption="原子标签对齐方式：A) 堆叠上方；B) 居中；C) 左齐；D) 右齐。">
@@ -2004,7 +2004,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="callout"><p><span class="callout-label">注意：</span>最安全的方式是从自定义安装路径编辑 Hotkeys.xml 文件，而不是从默认安装路径进行编辑。因为从默认安装路径编辑 Hotkeys.xml 可能会影响整个 ChemDraw 软件包的内容。</p></div>
 <p>文件中的热键按对象类型进行组织：</p>
 <ul><li>“Atom”：修改原子的快捷键。</li>
-<li>“Bond”：修改键合方式的快捷键。</li>
+<li>“Bond”：修改键的快捷键。</li>
 <li>&quot;AA1&quot;: 设置单个字母氨基酸标签的快捷键。</li>
 <li>“DNA”：设置DNA序列标签的快捷键。</li>
 <li>“RNA”：设置RNA序列标签的快捷键。</li>
@@ -2043,7 +2043,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </table></div>
 <div class="callout"><p><span class="callout-label">注意：</span>您不能向命令列表中添加内容。</p></div>
 <h4>取值</h4>
-<p>这是与命令相关的参数值。例如，如果命令是LABELTEXT，则值为显示的标签。如果命令是BONDDISPLAY，则值对应于键合显示类型。</p>
+<p>这是与命令相关的参数值。例如，如果命令是LABELTEXT，则值为显示的标签。如果命令是BONDDISPLAY，则值对应于键显示类型。</p>
 <p>要创建切换至特定工具的热键，请选择TOOLMODE作为命令，并使用以下任何命令名称作为值：</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-05-04-29">
 <thead><tr><th>LASSO</th><th>TLCPLATE</th></tr></thead>
@@ -2059,9 +2059,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>PEN</td><td>环丁烷</td></tr>
 <tr><td>哈希键结构</td><td>环丙烷</td></tr>
 <tr><td>箭形</td><td>模板</td></tr>
-<tr><td>哈希双键键合</td><td>蛇形链</td></tr>
+<tr><td>楔形-虚线键</td><td>蛇形链</td></tr>
 <tr><td>轨道式</td><td>环式链</td></tr>
-<tr><td>大键合</td><td>查询</td></tr>
+<tr><td>粗键</td><td>查询</td></tr>
 </tbody>
 </table></div>
 <div class="table-wrap"><table class="doc-table" data-table="sec-05-04-30">
@@ -2151,7 +2151,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="callout"><p><span class="callout-label">注意：</span>如果使用Structure&gt;Structure Perspective (Alt+d在Windows上或Option+Command+s在Mac上打开深度着色开关，则结构中的环形填充颜色会反映深度着色效果。</p></div>
 <h3 id="sec-05-05-h3-46">颜色高亮显示</h3>
 <p>通过使用“显示高亮颜色”选项，现在您可以选择自己喜欢的颜色来高亮显示有效的化学结构。</p>
-<p>您可以选择高亮显示结构的一部分、单个键合、单个原子、原子标签或整个结构。</p>
+<p>您可以选择高亮显示结构的一部分、单个键、单个原子、原子标签或整个结构。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>显示高亮颜色功能仅适用于ChemOffice Professional和ChemDraw Professional版本产品。</p></div>
 <p>要高亮显示结构的特定部分：</p>
 <p>1. 选择结构中想要高亮的部分。</p>
@@ -2284,7 +2284,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">链条角度（度）</span><span class="kv-v">120</span></div>
-<div class="kv-item"><span class="kv-k">键合间距（长度百分比）</span><span class="kv-v">20</span></div>
+<div class="kv-item"><span class="kv-k">键间距（长度百分比）</span><span class="kv-v">20</span></div>
 <div class="kv-item"><span class="kv-k">原子标签字体</span><span class="kv-v">Arial</span></div>
 <div class="kv-item"><span class="kv-k">原子标签大小</span><span class="kv-v">12磅</span></div>
 <div class="kv-item"><span class="kv-k">标题字体</span><span class="kv-v">Arial</span></div>
@@ -2401,7 +2401,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>链条角度（度）：120</p>
-<p>键合间距（长度百分比）：20</p>
+<p>键间距（长度百分比）：20</p>
 <p>原子标签字体：Arial</p>
 <p>原子标签大小：</p>
 <p>标题字体：Arial</p>
@@ -2559,7 +2559,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <section class="doc-page" data-page="ch-06" data-title="快捷键与热键">
 <div class="page-kicker">第 6 章 · 原书第 70–87 页</div>
 <h1>快捷键与热键</h1>
-<p class="lead-sec">有三种类型的热键：原子热键、键合热键和通用热键。原子热键在原子热点上触发操作，键合热键在键合热点上触发操作，而通用热键则在光标不在任何热点上时触发操作。快捷方式按照命令所在的菜单进行分类。</p>
+<p class="lead-sec">有三种类型的热键：原子热键、键热键和通用热键。原子热键在原子热点上触发操作，键热键在键热点上触发操作，而通用热键则在光标不在任何热点上时触发操作。快捷方式按照命令所在的菜单进行分类。</p>
 <p>热键会对热点施加操作，该热点可以是原子或键。使用选择工具时，将鼠标悬停在原子或键上即可将其选为热点。现在，键的热点显示为浅蓝色矩形，而原子的热点则显示为带有绿色点的浅蓝色圆圈。只需按箭头键在分子上移动，即可将热点从原子移动到键再到原子再回到键。</p>
 <figure class="doc-figure plain" id="fig-ch-06-intro-2">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_689.webp" data-caption="">
@@ -2663,9 +2663,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>改为楔形键</td><td>w</td></tr>
 <tr><td>将键移至前面</td><td>f</td></tr>
 <tr><td>改为阴影键</td><td>Shift + h</td></tr>
-<tr><td>打开键合性质文本框</td><td>/ （斜杠）或？</td></tr>
+<tr><td>打开键属性文本框</td><td>/ （斜杠）或？</td></tr>
 <tr><td>转换为楔形-虚线键</td><td>h</td></tr>
-<tr><td>选择具有活动热点键合的键合</td><td>g</td></tr>
+<tr><td>选择具有活动热点键的键</td><td>g</td></tr>
 <tr><td>融合苯环</td><td>a</td></tr>
 <tr><td>融合环戊二烯</td><td>z</td></tr>
 <tr><td>融合4元环</td><td>4</td></tr>
@@ -2685,7 +2685,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </section>
 <section class="doc-section" id="sec-06-04">
 <h2>通用热键（工具切换热键）</h2>
-<p class="lead-sec">通用热键无需修改hotkeys.xml文件。当鼠标不在原子或键合线上时，可以按下键盘上的某个键来切换工具。在鼠标悬停在工具栏上时，提示框中括号内的按键指示了需要按下的键。通用热键对大小写敏感，例如，按下[x]将选择单键合工具，而按下[Shift+x]则选择非循环链工具。</p>
+<p class="lead-sec">通用热键无需修改hotkeys.xml文件。当鼠标不在原子或键上时，可以按下键盘上的某个键来切换工具。在鼠标悬停在工具栏上时，提示框中括号内的按键指示了需要按下的键。通用热键对大小写敏感，例如，按下[x]将选择单键工具，而按下[Shift+x]则选择非循环链工具。</p>
 <p>以下是通用热键列表：</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-06-04-2">
 <thead><tr><th>功能</th><th>按键</th></tr></thead>
@@ -2936,7 +2936,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p class="lead-sec">ChemDraw提供了多种工具，可用于绘制从简单的化学结构到复杂的反应。在本节中，我们将介绍一些基本技巧，帮助您创建第一个结构。我们还将解释如何添加箭头和形状等元素，以增强结构与反应的表现力。有关更多绘图功能，请参阅“BioDraw（仅专业级别）”和“高级绘图技术”。</p>
 <section class="doc-section" id="sec-07-01">
 <h2>键</h2>
-<p class="lead-sec">主工具栏和多重键工具栏提供了许多绘制键的选项。某些工具用于绘制特定类型的键，而其他工具则用于为数据库查询绘制结构。有关各种键类型的更多信息，请参阅“键约定”。</p>
+<p class="lead-sec">主工具栏和多重键工具栏提供了许多绘制键的选项。某些工具用于绘制特定类型的键，而其他工具则用于为数据库查询绘制结构。有关各种键类型的更多信息，请参阅<a class="xref" href="#/ch-17/sec-17-01-h3-4">键约定</a>。</p>
 <h3 id="sec-07-01-h3-1">绘制键</h3>
 <p>要绘制结构的第一个键，请在主工具栏中选择实体键工具，并在文档窗口中点击。</p>
 <p>键会出现在绘图窗口中。要绘制与第一个键相连的另一个键，请点击第一个键的任一端点。</p>
@@ -2958,15 +2958,15 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>有五种方式可以绘制双键：</p>
 <ul><li>使用双键工具绘制键。</li>
 <li>在现有的单键上绘制单键。</li>
-<li>使用任何键合或选择工具，指向一个现有的键合并输入‘2’。参见“快捷方式和热键”。</li>
-<li>右键点击任何键合，在上下文菜单中选择“双键&gt;普通键合”。</li>
-<li>使用单键合工具，对任何单键合点击一次即可将其变为双键合。后续点击将重新定位代表键合的两条线。</li></ul>
-<h4>双键合</h4>
-<p>双键合或交叉双键合表示未指定的双键合配置，或是不同配置的混合。要绘制双键合，请使用双键合工具</p>
-<p>来自多键合工具栏，或者：</p>
-<p>1. 使用波浪键合工具绘制键合。</p>
-<p>2. 点击键合的中心位置以创建双键合。</p>
-<p>3. 再次点击以创建双键合。</p>
+<li>使用任何键或选择工具，指向一个现有的键并输入‘2’。参见“快捷方式和热键”。</li>
+<li>右键点击任何键，在上下文菜单中选择“双键&gt;普通键”。</li>
+<li>使用单键工具，对任何单键击一次即可将其变为双键。后续点击将重新定位代表键的两条线。</li></ul>
+<h4>双键</h4>
+<p>双键或交叉双键表示未指定的双键配置，或是不同配置的混合。要绘制双键，请使用双键工具</p>
+<p>来自多重键工具栏，或者：</p>
+<p>1. 使用波浪键工具绘制键。</p>
+<p>2. 点击键的中心位置以创建双键。</p>
+<p>3. 再次点击以创建双键。</p>
 <p></p>
 <h4>三重键</h4>
 <p>有三种方法可以绘制三重键：</p>
@@ -2998,7 +2998,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>2. 从楔形键的窄端拖到宽端。</p>
 <p>楔形键在文档窗口中以固定的方向绘制。</p>
 <p>要改变楔形键的方向：</p>
-<ul><li>使用“楔形键”工具点击键合点。</li></ul>
+<ul><li>使用“楔形键”工具点击键。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>ChemDraw将哈希后的楔形键视为窄端在屏幕平面内，宽端在平面后方。</p></div>
 <h4>氢键</h4>
 <p>氢键是一种特殊的键型，由显式的氢原子与受体原子之间形成。</p>
@@ -3053,7 +3053,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>点击双键的中心点。</li>
 <li>右键点击，在上下文菜单中选择“键位置”，然后选择相应的对齐方式。</li></ul>
 <h4>移动原子</h4>
-<p>要移动结构中的原子，请使用选择工具点击并拖动它。要移动结构中两个相连的原子，请点击并拖动它们之间的键合点。</p>
+<p>要移动结构中的原子，请使用选择工具点击并拖动它。要移动结构中两个相连的原子，请点击并拖动它们之间的键。</p>
 <p>移动单个原子：</p>
 <p>1. 点击选择工具。</p>
 <p>2. 指向您想要移动的原子。原子上会出现一个高亮框。</p>
@@ -3079,7 +3079,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-07-01-h3-114">固定连接</h3>
 <p>默认情况下，ChemDraw绘制出具有固定连接长度和连接角度的结构。这些长度和角度的值由特定文档类型的设置决定。更多信息请参阅<a class="xref" href="#/ch-05/sec-05-07">文档设置</a>。</p>
 <p>不过，你可以调整行为设置，从而不必受到固定形状和角度的限制。</p>
-<div class="callout"><p><span class="callout-label">注意：</span>为了抑制固定长度和固定角度，在拖动键合点时按下ALT键。</p></div>
+<div class="callout"><p><span class="callout-label">注意：</span>为了抑制固定长度和固定角度，在拖动键时按下ALT键。</p></div>
 <h4>绘制固定长度键</h4>
 <p>绘制长度固定的键：</p>
 <p>1. 导航至 <span class="ui-path">Object&gt;Fixed </span>长度选项，确保固定长度旁边有勾选标记。</p>
@@ -3139,7 +3139,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h4>删除标签</h4>
 <p>要删除原子标签，请执行以下操作之一：</p>
 <ul><li>选择擦除工具并点击原子标签。</li>
-<li>当选择了选择、键合或环工具时，指向原子标签并按<kbd>Backspace</kbd>或<kbd>Delete</kbd>键。注意，如果原子被标记，按<kbd>Backspace</kbd>或<kbd>Delete</kbd>键会删除标记，但不会删除原子。若要同时删除原子，请再次按<kbd>Delete</kbd>键以删除未标记的原子。</li></ul>
+<li>当选择了选择、键或环工具时，指向原子标签并按<kbd>Backspace</kbd>或<kbd>Delete</kbd>键。注意，如果原子被标记，按<kbd>Backspace</kbd>或<kbd>Delete</kbd>键会删除标记，但不会删除原子。若要同时删除原子，请再次按<kbd>Delete</kbd>键以删除未标记的原子。</li></ul>
 </section>
 <section class="doc-section" id="sec-07-03">
 <h2>标题</h2>
@@ -3304,7 +3304,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>扩展原子昵称：</p>
 <p>1. 选择选择工具。</p>
-<p>2. 双击结构中的任意原子或键合。</p>
+<p>2. 双击结构中的任意原子或键。</p>
 <p>3. 导航到Structure&gt;Expand Label。您的结构以展开形式重新绘制。</p>
 <p>收缩扩展昵称：</p>
 <p>1. 在生物聚合物结构中，选择扩展部分。</p>
@@ -3587,9 +3587,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 使用绘图工具或选择工具指向一个形状，以显示调整手柄。</p>
 <p>2. 点击并拖动以修改形状。</p>
 <h4>线条</h4>
-<p>线条与键合类似，但行为不同：</p>
+<p>线条与键类似，但行为不同：</p>
 <ul><li>线条不计入化学解释中。</li>
-<li>交叉的线条显示为实心，键合则不是。</li></ul>
+<li>交叉的线条显示为实心，键则不是。</li></ul>
 <p>要绘制线条：</p>
 <p>1. 在<a class="xref" href="#/ch-07/sec-07-06-h3-54">绘图元素</a>工具栏中选择一条线工具。</p>
 <p>2. 在想要绘制线条的绘图窗口中点击并拖动。</p>
@@ -4350,20 +4350,20 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>2. 输入公式（例如“CH2NHCH3”）。</p>
 <p>3. 使用选择工具选中该公式。</p>
 <p>4. 右键点击公式，选择“展开标签”，或者导航到Structure&gt;Expand Label。您也可以使用结构工具栏中的“展开标签”工具。</p>
-<p>向原子标签添加键合关系：1. 绘制结构并附加必要的原子标签。</p>
+<p>向原子标签添加键：1. 绘制结构并附加必要的原子标签。</p>
 <p>2. 选择Bond工具。</p>
-<p>3. 将光标放置在想要添加额外键合的位置。原子标签的选定部分会被高亮显示。</p>
-<p>4. 点击并从原子标签处拖动以绘制键合线。</p>
+<p>3. 将光标放置在想要添加额外键的位置。原子标签的选定部分会被高亮显示。</p>
+<p>4. 点击并从原子标签处拖动以绘制键。</p>
 <figure class="doc-figure has-caption" id="fig-sec-09-02-42">
-  <div class="figure-img" data-zoom="/assets/figures_hd/fig_977.webp" data-caption="在标签上添加键合">
-    <img class="" src="/assets/figures_hd/fig_977.webp" width="152" height="183" alt="在标签上添加键合" loading="lazy" decoding="async">
+  <div class="figure-img" data-zoom="/assets/figures_hd/fig_977.webp" data-caption="在标签上添加键">
+    <img class="" src="/assets/figures_hd/fig_977.webp" width="152" height="183" alt="在标签上添加键" loading="lazy" decoding="async">
   </div>
-  <figcaption>在标签上添加键合</figcaption>
+  <figcaption>在标签上添加键</figcaption>
 </figure>
-<p>您可以通过拖动来确定最终键合的方向。如果您点击添加键合，则会有几种优先方向，如下所述。</p>
-<ul><li>从原子标签末端添加键合会生成优先为水平的键合。</li>
-<li>从原子标签中间添加键合会生成优先为垂直的键合。</li>
-<li>从原子标签开始处添加键合会尝试达到<a class="xref" href="#/ch-05/sec-05-03-h3-10">绘图设置</a>对话框中的链角设置。如果无法达到该角度，则使用下一个最佳角度。</li></ul>
+<p>您可以通过拖动来确定最终键的方向。如果您点击添加键，则会有几种优先方向，如下所述。</p>
+<ul><li>从原子标签末端添加键会生成优先为水平的键。</li>
+<li>从原子标签中间添加键会生成优先为垂直的键。</li>
+<li>从原子标签开始处添加键会尝试达到<a class="xref" href="#/ch-05/sec-05-03-h3-10">绘图设置</a>对话框中的链角设置。如果无法达到该角度，则使用下一个最佳角度。</li></ul>
 </section>
 <section class="doc-section" id="sec-09-03">
 <h2>连接点</h2>
@@ -4488,7 +4488,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <section class="doc-section" id="sec-09-06">
 <h2>大量碎片化</h2>
 <p class="lead-sec">质量碎裂类似于质谱仪中的分子碎裂。当您将质量碎裂工具应用于一个结构时，它会切割该结构，切断其键，从而从原始结构中产生碎片。这不是一个预测工具，您必须指定要断裂的键。</p>
-<p>要破坏结构，请使用质量碎裂工具将光标拖动到一个或多个键合上。当你释放鼠标按钮时，所跨越的键合就会被破坏。</p>
+<p>要破坏结构，请使用质量碎裂工具将光标拖动到一个或多个键上。当你释放鼠标按钮时，所跨越的键就会被破坏。</p>
 <figure class="doc-figure plain" id="fig-sec-09-06-2">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_995.webp" data-caption="">
     <img class="" src="/assets/figures_hd/fig_995.webp" width="246" height="171" alt="插图" loading="lazy" decoding="async">
@@ -4496,8 +4496,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>默认情况下，您释放鼠标按钮后所绘制的线条就会消失。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>要绘制曲线，或保持线条可见，请在绘制时按住<kbd>ALT</kbd>键。</p></div>
-<p>当线条穿过一个键合时，键合两侧碎片的公式和精确质量会显示为该键合是均裂的。也就是说，一个单键在每个碎片上变成一个单自由基；双键则变成一对双自由基。如果穿过多个键合，线条两侧的所有碎片会被一起考虑。</p>
-<p>如果唯一被穿过的键合是环键，则会显示一个单一的公式/质量对。</p>
+<p>当线条穿过一个键时，键两侧碎片的公式和精确质量会显示为该键是均裂的。也就是说，一个单键在每个碎片上变成一个单自由基；双键则变成一对双自由基。如果穿过多个键，线条两侧的所有碎片会被一起考虑。</p>
+<p>如果唯一被穿过的键是环键，则会显示一个单一的公式/质量对。</p>
 <figure class="doc-figure plain" id="fig-sec-09-06-7">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_996.webp" data-caption="">
     <img class="" src="/assets/figures_hd/fig_996.webp" width="166" height="97" alt="插图" loading="lazy" decoding="async">
@@ -4800,7 +4800,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>3. 导航至 <span class="ui-path">Edit&gt;Clear.</span></p>
 <p>4. 导航至 <span class="ui-path">File&gt;Save.</span></p>
 <h4>模板布局</h4>
-<p>为了使您创建的模板易于使用，请对模板结构进行布局调整，以便能够轻松修改您最常使用的键合方式。</p>
+<p>为了使您创建的模板易于使用，请对模板结构进行布局调整，以便能够轻松修改您最常使用的键类型。</p>
 <h4>调整模板面板大小</h4>
 <p>要调整模板面板中的模板面板大小，请拖动模板面板的右下角。如有必要，可以先点击并拖动调整大小的手柄。</p>
 </section>
@@ -6526,7 +6526,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-12-04-h3-5">轨道</h3>
 <p>您绘制轨道时让节点出现在最前面。然后可以使用颜色菜单更改背景颜色、阴影和实心颜色。</p>
 <p>在绘制轨道时，显示信息窗口以查看相对于X轴的轨道长度和角度。若要限制轨道的长度和角度，请导航至Object&gt;Fixed长度或固定角度选项。</p>
-<div class="callout"><p><span class="callout-label">注意：</span>轨道通常不是结构的一部分，它们被绘制在附近，当使用选择工具双击键合、原子或原子标签时不会被选中。要将轨道与结构组合在一起，请导航到Object&gt;Group. See “组合对象”。</p></div>
+<div class="callout"><p><span class="callout-label">注意：</span>轨道通常不是结构的一部分，它们被绘制在附近，当使用选择工具双击键、原子或原子标签时不会被选中。要将轨道与结构组合在一起，请导航到Object&gt;Group. See “组合对象”。</p></div>
 <h4>s轨道</h4>
 <p>s轨道如下所示：</p>
 <figure class="doc-figure plain" id="fig-sec-12-04-11">
@@ -6593,7 +6593,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h4>电子和自由基推动</h4>
 <p>ChemDraw提供了电子推力和自由基推力工具，用于说明电子转移。电子转移可以绘制在原子、键和轨道之间。有关更多信息，请参见<a class="xref" href="#/ch-09/sec-09-07-h3-83">电子和自由基推动</a>。</p>
 <h4>自由基</h4>
-<p>使用自由基符号表示单个非键合电子。</p>
+<p>使用自由基符号表示单个非键电子。</p>
 <p>使用自由基符号：</p>
 <p>1. 按住鼠标按钮在化学符号工具上，然后拖动以从调色板中选择自由基。</p>
 <p>2. 点击并拖动原子到您希望放置自由基符号的位置。</p>
@@ -8090,9 +8090,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-14-05-h3-4">ChemScript类</h3>
 <p>在最高层级上，API由四个类组成：</p>
 <h4>Atom</h4>
-<p>化学元素、电荷、与邻近原子的键合、绘制坐标、3D坐标（如有）、立体化学等。</p>
+<p>化学元素、电荷、与邻近原子的键、绘制坐标、3D坐标（如有）、立体化学等。</p>
 <h4>化学键</h4>
-<p>键合原子、键级等。</p>
+<p>成键原子、键级等。</p>
 <h4>分子（Mol）</h4>
 <p>一个化学连接表，可以表示一个或多个分子片段。此类还包含文件I/O功能和其他高级化学功能，如立体化学。</p>
 <h4>反应（Rxn）</h4>
@@ -8203,7 +8203,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="page-kicker">第 15 章 · 原书第 312–355 页</div>
 <h1>查询结构</h1>
 <p class="lead-sec">查询是针对存储在数据库中的信息的搜索。如果您曾经使用网络浏览器在互联网上搜索过，那么您就执行了一次简单的查询。</p>
-<p>查询结构是一种用于搜索化学数据库的参数（该数据库必须包含相关结构，查询才能发挥作用）。查询结构可以包含您指定的键合和原子属性，以缩小或扩大搜索结果列表。以下是两个查询结构的示例：</p>
+<p>查询结构是一种用于搜索化学数据库的参数（该数据库必须包含相关结构，查询才能发挥作用）。查询结构可以包含您指定的键和原子属性，以缩小或扩大搜索结果列表。以下是两个查询结构的示例：</p>
 <figure class="doc-figure has-caption" id="fig-ch-15-intro-2">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1594.webp" data-caption="两个示例结构查询。A) 结果包括‘R’所指定位置上的任何相连原子；B) 结果包括">
     <img class="" src="/assets/figures_hd/fig_1594.webp" width="181" height="136" alt="两个示例结构查询。A) 结果包括‘R’所指定位置上的任何相连原子；B) 结果包括" loading="lazy" decoding="async">
@@ -8879,10 +8879,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>此更改适用于所有文档。</p>
 <p>下图展示了另一种组定义以及隐藏了连接等级指示符的父结构。</p>
 <figure class="doc-figure has-caption" id="fig-sec-15-07-49">
-  <div class="figure-img" data-zoom="/assets/figures_hd/fig_1701.webp" data-caption="隐藏的键合指示符">
-    <img class="" src="/assets/figures_hd/fig_1701.webp" width="279" height="223" alt="隐藏的键合指示符" loading="lazy" decoding="async">
+  <div class="figure-img" data-zoom="/assets/figures_hd/fig_1701.webp" data-caption="隐藏的附着指示符">
+    <img class="" src="/assets/figures_hd/fig_1701.webp" width="279" height="223" alt="隐藏的附着指示符" loading="lazy" decoding="async">
   </div>
-  <figcaption>隐藏的键合指示符</figcaption>
+  <figcaption>隐藏的附着指示符</figcaption>
 </figure>
 <h3 id="sec-15-07-h3-50">R-基团反应查询</h3>
 <p>你可以搜索和存储反应。在反应中，一种或多种化合物（反应物）被转化为其他化合物（产物）。单个反应物（或产物）之间用加号分隔。反应物与产物之间用箭头分隔。</p>
@@ -9609,13 +9609,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>连接表（CT）</td><td>是的</td><td>是的</td></tr>
 <tr><td>化学标记语言（CML）</td><td>是的</td><td>是的</td></tr>
 <tr><td>位图（BMP）</td><td>是的</td><td>是的</td></tr>
-<tr><td>封装的PostScript：您可以将“键合质量”设置为“高”或“简化”。默认情况下，“键合质量”被设置为“高”。</td><td>NO</td><td>是的</td></tr>
+<tr><td>封装的PostScript：您可以将“键质量”设置为“高”或“简化”。默认情况下，“键质量”被设置为“高”。</td><td>NO</td><td>是的</td></tr>
 <tr><td>带有预览功能的封装PostScript 注意：您可以将“连接质量”设置为“高”或“简化”。默认情况下，“连接质量”被设置为“高”。</td><td>NO</td><td>是的</td></tr>
 <tr><td>图形图像格式 (GIF)</td><td>是的</td><td>是的</td></tr>
 <tr><td>ISIS (SKC, TGF, RXN)</td><td>是的</td><td>是的</td></tr>
 <tr><td>JCAMP (JDX, DX)</td><td>是的</td><td>NO</td></tr>
 <tr><td>JPEG (JPG, JPEG)</td><td>是的</td><td>是的</td></tr>
-<tr><td>MDL MolFile (MOL) 说明：当打开包含类型9键合的MOL V3000文件且没有设置任何显示选项时，协调键合会以ChemDraw形式显示。</td><td>是的</td><td>是的</td></tr>
+<tr><td>MDL MolFile (MOL) 说明：当打开包含类型9键的MOL V3000文件且没有设置任何显示选项时，配位键会以ChemDraw形式显示。</td><td>是的</td><td>是的</td></tr>
 <tr><td>MDL RG文件 (MOL)</td><td>是的</td><td>是的</td></tr>
 <tr><td>MDL结构数据文件 (SDF, SD)</td><td>是的</td><td>是的</td></tr>
 <tr><td>MDL反应数据文件 (RDF, RD)</td><td>是的</td><td>是的</td></tr>
@@ -9628,7 +9628,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>银河光谱 (SPC)</td><td>是的</td><td>NO</td></tr>
 <tr><td>Windows元文件 (EMF, WMF)</td><td>是的</td><td>是的</td></tr>
 <tr><td>可缩放矢量图形 (SVG)</td><td>NO</td><td>是的</td></tr>
-<tr><td>便携式文档格式 (PDF) (仅限Mac) 注意：您可以将“键合质量”设置为“高”或“简化”。默认情况下，“键合质量”设置为“高”。</td><td>是的</td><td>是的</td></tr>
+<tr><td>便携式文档格式 (PDF) (仅限Mac) 注意：您可以将“键质量”设置为“高”或“简化”。默认情况下，“键质量”设置为“高”。</td><td>是的</td><td>是的</td></tr>
 <tr><td>标签图像文件（TIF、TIFF）</td><td>是的</td><td>是的</td></tr>
 <tr><td>用于展示的3D制造格式（*3mf）</td><td>NO</td><td>是的</td></tr>
 <tr><td>用于打印的3D制造格式（*3mf）</td><td>NO</td><td>是的</td></tr>
@@ -9662,7 +9662,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   <figcaption>铁烯的表示方式</figcaption>
 </figure>
 <p>在一个数据库中成功的搜索结果可能在另一个数据库中无法得到。如有疑问，请参考您所使用数据库的规范说明。</p>
-<h3 id="sec-17-01-h3-4">键合惯例</h3>
+<h3 id="sec-17-01-h3-4">键约定</h3>
 <p>下表描述了ChemDraw所识别的化学惯例。</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-17-01-6">
 <thead><tr><th>化学键</th><th>说明</th></tr></thead>
@@ -10696,7 +10696,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="callout"><p><span class="callout-label">注意：</span>链角设置决定了两个键之间的角度。要更改链角，请参见<a class="xref" href="#/ch-05/sec-05-03-h3-10">绘图设置</a>。</p></div>
 <p>5. 要创建三级碳，请点击与步骤4中相同的位置。</p>
 <h3 id="sec-21-01-h3-13">改变键序</h3>
-<p>要创建双键，可以将鼠标悬停在键合中心上并输入“2”，或者点击该键合处。</p>
+<p>要创建双键，可以将鼠标悬停在键中心上并输入“2”，或者点击该键处。</p>
 <h3 id="sec-21-01-h3-15">添加原子标签</h3>
 <p>使用文本工具，点击下方双键的末端。一个文本框将出现在该键的末端。</p>
 <figure class="doc-figure plain" id="fig-sec-21-01-17">
@@ -10905,18 +10905,18 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>更改前键的类型：</p>
 <p>1. 点击粗体键工具。</p>
-<p>2. 点击图中所示的键合点。</p>
+<p>2. 点击图中所示的键。</p>
 <figure class="doc-figure plain" id="fig-sec-21-04-45">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_2043.webp" data-caption="">
     <img class="" src="/assets/figures_hd/fig_2043.webp" width="209" height="165" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<p>3. 当你指向键合点时，光标会变为粗箭头。</p>
-<p>4. 点击楔形键合工具。</p>
-<p>5. 点击与粗键合点相邻的每个环键合点。</p>
-<p>对于每个键合点，稍微偏离中心位置，朝楔形宽端想要的方向指向并点击。</p>
+<p>3. 当你指向键时，光标会变为粗箭头。</p>
+<p>4. 点击楔形键工具。</p>
+<p>5. 点击与粗键相邻的每个环键。</p>
+<p>对于每个键，稍微偏离中心位置，朝楔形宽端想要的方向指向并点击。</p>
 <ul><li>提示：如果移动指针过远，高亮框就会消失。如果难以定位指针，请前往View&gt;Magnify.。</li></ul>
-<div class="callout"><p><span class="callout-label">注意：</span>如果楔形方向错误，再次点击键合点即可翻转其方向。</p></div>
+<div class="callout"><p><span class="callout-label">注意：</span>如果楔形方向错误，再次点击键即可翻转其方向。</p></div>
 <p>最终结构为：</p>
 <figure class="doc-figure plain" id="fig-sec-21-04-53">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_2044.webp" data-caption="">
