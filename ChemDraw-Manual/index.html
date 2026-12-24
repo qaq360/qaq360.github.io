@@ -475,6 +475,19 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 .doc-table td .cell-list li{margin:3px 0;padding-left:0}
 .doc-table td .cell-note{font-size:.92em;color:var(--muted);margin-top:6px}
 .kv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:12px 0 22px;padding:10px 18px;border:1px solid var(--border);border-radius:12px;background:var(--bg-soft)}
+/* 首页原版 PDF 下载 */
+.pdf-original{display:flex;align-items:center;gap:15px;margin:26px 0 4px;padding:17px 20px;border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow-small)}
+.pdf-badge{flex:none;width:46px;height:54px;border-radius:8px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-strong);font-size:12px;font-weight:800;letter-spacing:.04em;border:1px solid color-mix(in srgb,var(--brand) 24%,transparent)}
+.pdf-original-copy{flex:1;min-width:0}
+.pdf-original-copy h3{margin:0 0 4px;font-size:15px;color:var(--text)}
+.pdf-original-copy p{margin:0;font-size:12.8px;line-height:1.7;color:var(--muted)}
+.pdf-original .btn{flex:none}
+.pdf-download svg{width:15px;height:15px}
+@media (max-width:560px){
+  .pdf-original{flex-wrap:wrap;padding:15px;gap:12px}
+  .pdf-original-copy{flex-basis:calc(100% - 64px)}
+  .pdf-original .btn{width:100%}
+}
 .kv-item{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:.9em;line-height:1.55}
 .kv-k{color:var(--muted);flex:0 0 auto}
 .kv-v{font-weight:500;text-align:right;word-break:break-word}
@@ -829,6 +842,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
             <a class="btn ghost" href="#/ch-06">查看快捷键</a>
+            <a class="btn ghost pdf-download" href="/assets/ChemDraw.pdf" download="ChemDraw-User-Guide-2026.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"></path></svg>
+              下载 PDF 原文
+            </a>
           </div>
           <div class="hero-meta"><span>原书 444 页</span><span>21 章 · 136 节</span><span>541 幅插图</span><span>53 个表格</span></div>
         </div>
@@ -894,6 +911,15 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
           <div><b>541</b><span>幅插图</span></div>
           <div><b>53</b><span>个表格</span></div>
         </div>
+      </section>
+
+      <section class="pdf-original" id="download-pdf">
+        <div class="pdf-badge" aria-hidden="true">PDF</div>
+        <div class="pdf-original-copy">
+          <h3>原版 PDF 下载</h3>
+          <p>《ChemDraw User Guide》2026 版英文原文，共 444 页，约 18 MB。可下载后与中文网页对照阅读，或离线保存。</p>
+        </div>
+        <a class="btn primary" href="/assets/ChemDraw.pdf" download="ChemDraw-User-Guide-2026.pdf">下载原文 PDF</a>
       </section>
 
       <section class="all-chapters" id="all-chapters">
