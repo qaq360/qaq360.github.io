@@ -19,10 +19,13 @@ jobs:
         run: |
           set -e
           python3 - <<'PY'
-          import urllib.request
+          import re, urllib.request
           base = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/'
           req = urllib.request.Request(base, headers={'User-Agent': 'Mozilla/5.0'})
           html = urllib.request.urlopen(req, timeout=120).read().decode('utf-8', 'ignore')
+          # Remove Doubao/Miaoda hosting wrapper scripts so GitHub Pages is standalone.
+          html = re.sub(r'<script[^>]*id="ccm-html-header-ssr-bootstrap"[^>]*>[\s\S]*?</script>', '', html, count=1)
+          html = re.sub(r'<script[^>]*>[\s\S]*?(?:__miaoda|MiaodaComments|ccm-html-header|ccm-header)[\s\S]*?</script>', '', html)
           html = html.replace('assets/figures_hd/', base + 'assets/figures_hd/')
           open('index.html', 'w', encoding='utf-8').write(html)
           open('.nojekyll', 'w').write('')
