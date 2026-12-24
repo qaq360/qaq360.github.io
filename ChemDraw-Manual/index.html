@@ -475,6 +475,20 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 @media (max-width:640px){.kv-list{grid-template-columns:1fr}}
 .table-wrap{max-width:100%}
 .doc-figure.plain .figure-img{min-height:0}
+/* 可隐藏目录：桌面端折叠侧栏，移动端抽屉关闭按钮 */
+.menu-toggle{display:inline-flex}
+.sidebar-close{display:none}
+@media (min-width:961px){
+  .sidebar{transition:transform .2s ease}
+  .main-wrap,.site-footer{transition:margin-left .2s ease}
+  body.sidebar-collapsed .sidebar{transform:translateX(-102%)}
+  body.sidebar-collapsed .main-wrap,body.sidebar-collapsed .site-footer{margin-left:0}
+}
+@media (max-width:960px){
+  .brand{position:relative;padding-right:52px}
+  .sidebar-close{display:inline-flex;position:absolute;top:15px;right:10px;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--muted);font-size:20px;line-height:1;cursor:pointer;z-index:2}
+  .sidebar-close:hover{color:var(--text);border-color:var(--border-strong)}
+}
 @media print{
   .doc-page{page-break-after:auto}
   .doc-figure,.table-wrap,.callout{break-inside:avoid}
@@ -500,6 +514,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
         <span class="brand-sub">用户指南 · 中文全译版</span>
       </span>
     </a>
+    <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="收起目录" title="收起目录">×</button>
   </div>
   <div class="sidebar-search">
     <button class="search-trigger" id="searchTrigger" type="button">
@@ -757,7 +772,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:8px;min-width:0">
-    <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开目录">
+    <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="收起目录" title="收起目录" aria-controls="sidebar" aria-expanded="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>
     <div class="breadcrumbs" id="breadcrumbs"></div>
@@ -11136,6 +11151,39 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   let searchItems = [];
   let searchIndex = -1;
   let toastTimer = null;
+  try {
+    if (localStorage.getItem('cd-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed');
+  } catch (e) {}
+
+  function syncSidebarButton(){
+    const btn = $('#menuToggle');
+    if (!btn) return;
+    const hidden = mobileQuery.matches ? !sidebar.classList.contains('open') : document.body.classList.contains('sidebar-collapsed');
+    btn.setAttribute('aria-expanded', String(!hidden));
+    btn.setAttribute('aria-label', hidden ? '展开目录' : '收起目录');
+    btn.title = hidden ? '展开目录' : '收起目录';
+  }
+  function closeSidebar(){
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    syncSidebarButton();
+  }
+  function openSidebar(){
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+    syncSidebarButton();
+  }
+  function toggleSidebar(){
+    if (mobileQuery.matches) {
+      if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+    } else {
+      document.body.classList.toggle('sidebar-collapsed');
+      try { localStorage.setItem('cd-sidebar-collapsed', document.body.classList.contains('sidebar-collapsed') ? '1' : '0'); } catch (e) {}
+      syncSidebarButton();
+    }
+  }
 
   function escapeHtml(str){
     return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
@@ -11146,17 +11194,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
   }
-  function closeSidebar(){
-    sidebar.classList.remove('open');
-    overlay.classList.remove('open');
-    document.body.classList.remove('no-scroll');
-  }
-  function openSidebar(){
-    sidebar.classList.add('open');
-    overlay.classList.add('open');
-    document.body.classList.add('no-scroll');
-  }
-
   function parseHash(){
     const raw = location.hash.replace(/^#\/?/, '');
     if (!raw) return { page: 'home', anchor: '' };
@@ -11308,7 +11345,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     go('home');
   });
 
-  $('#menuToggle').addEventListener('click', openSidebar);
+  $('#menuToggle').addEventListener('click', toggleSidebar);
+  const sidebarCloseBtn = $('#sidebarClose');
+  if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
   overlay.addEventListener('click', closeSidebar);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
@@ -11557,15 +11596,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   buildSearchIndex();
   if (location.hash === '#/home') history.replaceState(null, '', location.pathname + location.search);
   const initial = parseHash();
+  syncSidebarButton();
   render(initial.page, initial.anchor, true);
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      if (sidebar.classList.contains('open')) closeSidebar();
       if (lightbox.classList.contains('open')) closeLightbox();
       if (searchModal.classList.contains('open')) closeSearch();
     }
   });
-  window.addEventListener('resize', () => { if (!mobileQuery.matches) closeSidebar(); });
+  window.addEventListener('resize', () => { if (!mobileQuery.matches) closeSidebar(); syncSidebarButton(); });
 })();
 </script>
 </body>
