@@ -3,4 +3,4 @@
 - 主站：https://qaq360.github.io/ChemDraw-Manual/
 - 原版 PDF：https://qaq360.github.io/assets/ChemDraw.pdf
 - 原书：Revvity Signals《ChemDraw User Guide》(2026)
-- 更新：2026-12-24，引言正文 Performance 选项卡保留英文、小标题为“性能”；Bond Hotkeys 统一为“键热键”；首页提供原版 PDF 下载；修复第 6 章表格；正文字号 16–24 px；目录可折叠。
+- 发布：更新 `source_url.txt` 为本地上传后的 HTML 地址，即可触发 Pages 重建（不再依赖已删除的豆包应用链接）。

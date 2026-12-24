@@ -19,11 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch manual and update changed assets
+      - name: Fetch uploaded site source and update pages
         run: |
           set -e
           python3 - <<'PY'
-          import glob, io, os, re, time, urllib.request, zipfile
+          import glob, io, os, time, urllib.request, zipfile
 
           def fetch(url, timeout, attempts=6):
               last = None
@@ -44,13 +44,8 @@ jobs:
                   time.sleep(15)
               raise last
 
-          base = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/'
-          html = fetch(base, 90).decode('utf-8', 'ignore')
-
-          # Remove Doubao/Miaoda hosting wrapper and its base path.
-          html = re.sub(r'<base[^>]*href=["\']/app/app_17mj6zsn557/["\'][^>]*>', '', html, count=1)
-          html = re.sub(r'<script[^>]*id="ccm-html-header-ssr-bootstrap"[^>]*>[\s\S]*?</script>', '', html, count=1)
-          html = re.sub(r'<script[^>]*>[\s\S]*?(?:__miaoda|MiaodaComments|ccm-html-header|ccm-header)[\s\S]*?</script>', '', html)
+          source_url = open('source_url.txt', encoding='utf-8').read().strip()
+          html = fetch(source_url, 90).decode('utf-8', 'ignore')
           open('index.html', 'w', encoding='utf-8').write(html)
           open('.nojekyll', 'w').write('')
 
@@ -60,10 +55,10 @@ jobs:
           sub = sub.replace('assets/ChemDraw.pdf', '/assets/ChemDraw.pdf')
           sub = sub.replace('<head>', '<head><link rel="canonical" href="https://qaq360.github.io/ChemDraw-Manual/">', 1)
           open('ChemDraw-Manual/index.html', 'w', encoding='utf-8').write(sub)
-          print('index bytes:', len(html), 'subpath bytes:', len(sub), flush=True)
+          print('source:', source_url, 'index bytes:', len(html), 'subpath bytes:', len(sub), flush=True)
 
           # Assets are already committed in the repo. Only download them if missing,
-          # so routine text fixes finish in seconds instead of re-fetching ~30 MB.
+          # so routine text fixes stay fast.
           existing_figs = glob.glob('assets/figures_hd/*.webp')
           if len(existing_figs) < 500:
               zurl = 'https://aka.doubaocdn.com/s/LvUrVS0vWM'
@@ -77,22 +72,15 @@ jobs:
 
           pdf_path = 'assets/ChemDraw.pdf'
           if not (os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 15000000):
-              pdf_url = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/assets/ChemDraw.pdf'
-              pdf = fetch(pdf_url, 240)
-              if not pdf.startswith(b'%PDF'):
-                  raise Exception('download is not a PDF')
-              os.makedirs('assets', exist_ok=True)
-              open(pdf_path, 'wb').write(pdf)
-              print('original pdf bytes:', len(pdf), flush=True)
-          else:
-              print('original pdf already present:', os.path.getsize(pdf_path), flush=True)
+              raise Exception('assets/ChemDraw.pdf is missing from repository')
+          print('original pdf already present:', os.path.getsize(pdf_path), flush=True)
           PY
 
       - name: Commit generated site
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll ChemDraw-Manual assets/figures_hd assets/ChemDraw.pdf
+          git add index.html .nojekyll ChemDraw-Manual
           git commit -m "Build ChemDraw manual site" || true
           git push
 
