@@ -57,6 +57,7 @@ jobs:
           # ORCA7-Manual-style public path: /ChemDraw-Manual/
           os.makedirs('ChemDraw-Manual', exist_ok=True)
           sub = html.replace('assets/figures_hd/', '/assets/figures_hd/')
+          sub = sub.replace('assets/ChemDraw.pdf', '/assets/ChemDraw.pdf')
           sub = sub.replace('<head>', '<head><link rel="canonical" href="https://qaq360.github.io/ChemDraw-Manual/">', 1)
           open('ChemDraw-Manual/index.html', 'w', encoding='utf-8').write(sub)
           print('index bytes:', len(html), 'subpath bytes:', len(sub), flush=True)
@@ -67,14 +68,22 @@ jobs:
           names = [n for n in z.namelist() if n.startswith('assets/figures_hd/') and not n.endswith('/')]
           z.extractall('.')
           print('unpacked figures:', len(names), 'zip bytes:', len(data), flush=True)
+
+          os.makedirs('assets', exist_ok=True)
+          pdf_url = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/assets/ChemDraw.pdf'
+          pdf = fetch(pdf_url, 240)
+          if not pdf.startswith(b'%PDF'):
+              raise Exception('download is not a PDF')
+          open('assets/ChemDraw.pdf', 'wb').write(pdf)
+          print('original pdf bytes:', len(pdf), flush=True)
           PY
 
       - name: Commit generated site and figures
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll ChemDraw-Manual assets/figures_hd
-          git commit -m "Build ChemDraw manual and mirror HD figures" || true
+          git add index.html .nojekyll ChemDraw-Manual assets/figures_hd assets/ChemDraw.pdf
+          git commit -m "Build ChemDraw manual, original PDF and mirrored HD figures" || true
           git push
 
       - name: Trigger Pages build if available
