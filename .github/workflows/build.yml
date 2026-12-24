@@ -23,7 +23,7 @@ jobs:
         run: |
           set -e
           python3 - <<'PY'
-          import io, re, urllib.request, zipfile
+          import io, os, re, urllib.request, zipfile
 
           base = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/'
           req = urllib.request.Request(base, headers={'User-Agent': 'Mozilla/5.0'})
@@ -35,7 +35,13 @@ jobs:
           html = re.sub(r'<script[^>]*>[\s\S]*?(?:__miaoda|MiaodaComments|ccm-html-header|ccm-header)[\s\S]*?</script>', '', html)
           open('index.html', 'w', encoding='utf-8').write(html)
           open('.nojekyll', 'w').write('')
-          print('index bytes:', len(html))
+
+          # ORCA7-Manual-style public path: /ChemDraw-Manual/
+          os.makedirs('ChemDraw-Manual', exist_ok=True)
+          sub = html.replace('assets/figures_hd/', '/assets/figures_hd/')
+          sub = sub.replace('<head>', '<head><link rel="canonical" href="https://qaq360.github.io/ChemDraw-Manual/">', 1)
+          open('ChemDraw-Manual/index.html', 'w', encoding='utf-8').write(sub)
+          print('index bytes:', len(html), 'subpath bytes:', len(sub))
 
           zurl = 'https://aka.doubaocdn.com/s/LvUrVS0vWM'
           zreq = urllib.request.Request(zurl, headers={'User-Agent': 'Mozilla/5.0'})
@@ -50,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll assets/figures_hd
+          git add index.html .nojekyll ChemDraw-Manual assets/figures_hd
           git commit -m "Build ChemDraw manual and mirror HD figures" || true
           git push
 
