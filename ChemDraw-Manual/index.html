@@ -1,6 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
-<head><link rel="canonical" href="https://qaq360.github.io/ChemDraw-Manual/"><meta property="og:title" content="chemdrawmanual"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/6.svg"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/6.svg">
+<head><link rel="canonical" href="https://qaq360.github.io/ChemDraw-Manual/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemDraw 用户指南 · 中文全译版</title>
+<meta name="description" content="ChemDraw User Guide（Revvity Signals，2026）完整中文网页版，参考 ORCA 7.0 中文手册的阅读与检索体验。">
+<script>
+(function(){
+  var apply=function(){
+    try{
+      var host=document.getElementById('ccm-html-header-ssr');
+      if(host){
+        host.style.setProperty('display','none','important');
+        var sr=host.shadowRoot;
+        if(sr){
+          if(!sr.querySelector('style[data-cd-hide-wm]')){
+            var st=document.createElement('style');
+            st.setAttribute('data-cd-hide-wm','1');
+            st.textContent='.ccm-header-watermark{display:none!important;visibility:hidden!important;opacity:0!important}';
+            sr.appendChild(st);
+          }
+          var wm=sr.querySelector('.ccm-header-watermark');
+          if(wm) wm.style.setProperty('display','none','important');
+        }
+      }
+    }catch(e){}
+  };
+  window.__cdHideWatermark=apply;
+  apply();
+  try{new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  setInterval(apply,300);
+  document.addEventListener('DOMContentLoaded',apply);
+  window.addEventListener('load',apply);
+})();
+</script>
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
