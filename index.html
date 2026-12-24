@@ -2044,7 +2044,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td></td><td>精确站点</td><td>增加/减少原子上取代基的数量</td></tr>
 <tr><td></td><td>原子编号</td><td>显示/隐藏原子编号</td></tr>
 <tr><td></td><td>连接点</td><td>设置附着点的值</td></tr>
-<tr><td>化学键</td><td>邦多尔</td><td>设定键序</td></tr>
+<tr><td>化学键</td><td>邦多尔</td><td>设置键级</td></tr>
 <tr><td></td><td>伙伴显示</td><td>设置键的显示方式</td></tr>
 <tr><td></td><td>好位置</td><td>设定键位位置</td></tr>
 <tr><td></td><td>双键定位</td><td>设置双键的对齐方式</td></tr>
@@ -2997,7 +2997,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 选择任意键工具。</p>
 <p>2. 从现有四键的一端拖到另一端。</p>
 <p>您也可以通过右键点击键，从快捷菜单中选择键类型，使用键属性对话框，或使用热键来绘制多个键。请参阅<a class="xref" href="#/ch-15/sec-15-04">键属性</a>。</p>
-<div class="callout"><p><span class="callout-label">注意：</span>要降低键序，选择擦除工具并点击该键。</p></div>
+<div class="callout"><p><span class="callout-label">注意：</span>要降低键级，选择擦除工具并点击该键。</p></div>
 <h4>配位键</h4>
 <p>配位键是一种特定类型的共价键，其中形成键的原子之间共享的电子对仅由其中一个原子提供。提供电子对的原子被称为“供体”，而不提供电子但对共享该电子对的原子则称为“受体”。</p>
 <p>绘制配位键：</p>
@@ -3344,7 +3344,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-07-03-h3-135">设置偏好</h3>
 <p>您可以指定每次使用 ChemDraw 时标题和标签的显示方式。您指定的更改在整个应用程序中均有效。导航至 <span class="ui-path">File&gt;Preferences</span>……并点击“构建/显示”选项卡。然后，从以下选项中选择：</p>
 <ul><li>自动原子标签对齐 - 原子标签的对齐方式会根据附着于原子标签上的键的位置进行调整。例如，水平键左端的‘CH3’会变为‘H3C’。</li>
-<li>自动修正原子标签中的氢元素 - 在您修改绘图时，会自动添加或删除原子标签中的氢元素以保留标准价态。例如，如果您将乙烷中的键序增加以得到乙烯，‘CH3’会变为‘CH2’。</li></ul>
+<li>自动修正原子标签中的氢元素 - 在您修改绘图时，会自动添加或删除原子标签中的氢元素以保留标准价态。例如，如果您将乙烷中的键级增加以得到乙烯，‘CH3’会变为‘CH2’。</li></ul>
 <h4>设置默认原子标签样式</h4>
 <p>要设置原子标签的默认字符样式，请进入File&gt;Document设置页面并点击<a class="xref" href="#/ch-17/sec-17-01-h3-9">原子标签</a>。您可以修改字体样式、基线样式，以及是否显示终端碳和隐含氢。</p>
 <figure class="doc-figure plain" id="fig-sec-07-03-141">
@@ -7795,7 +7795,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>所有原子的度数之和</p>
 <p>即所有原子的度数总和。一个原子的度数是指其所连接的非氢原子数量。</p>
 <p>价态总和</p>
-<p>即所有原子的度数总和。一个原子的价态等于其相邻键的键序之和，包括氢键。</p>
+<p>即所有原子的度数总和。一个原子的价态等于其相邻键的键级之和，包括氢键。</p>
 <p>拓扑直径</p>
 <p>是分子的最长尺寸。</p>
 <p>总连通性</p>
@@ -9961,7 +9961,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="table-wrap"><table class="doc-table" data-table="sec-17-01-129">
 <thead><tr><th>信息</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td>有太多与未标记碳相关的键。</td><td>对于具有超过四个填满价态的每个未标记原子显示。填满价态包括键序之和、电荷、自由基和自由位点。芳香键每个计1.5，除非是原子唯一的键则向下取整。电荷有符号，并包括数据所暗示的电荷。</td></tr>
+<tr><td>有太多与未标记碳相关的键。</td><td>对于具有超过四个填满价态的每个未标记原子显示。填满价态包括键级之和、电荷、自由基和自由位点。芳香键每个计1.5，除非是原子唯一的键则向下取整。电荷有符号，并包括数据所暗示的电荷。</td></tr>
 <tr><td></td><td>取代基查询属性以相同的方式处理自由位点：一个具有两个明确键且为“取代基：最多3个”或“取代基：恰好3个”或“取代基：自由位点1”的原子具有三个填满价态。</td></tr>
 <tr><td>此标签中的原子具有无效的价态。</td><td>在无法找到放置键的位置或无法找到放置原子的键的情况下显示。每种元素的有效价态列在同位素表文件中。</td></tr>
 <tr><td>ChemDraw无法解释此标签。</td><td>当发现无法识别为元素、昵称、通用昵称或替代组名称的文本时显示。</td></tr>
@@ -10743,10 +10743,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>3. 点击以合并另一个环。</p>
 <p>4. 在最终结构中，第二个环只有一个双键。要修正当前结构，将鼠标悬停在第二个环的双键上并输入‘1’，对另一个双键也做同样操作。</p>
 <figure class="doc-figure has-caption" id="fig-sec-21-02-8">
-  <div class="figure-img" data-zoom="assets/figures_hd/fig_2009.webp" data-caption="要改变键序，输入‘1’。">
-    <img class="" src="assets/figures_hd/fig_2009.webp" width="276" height="240" alt="要改变键序，输入‘1’。" loading="lazy" decoding="async">
+  <div class="figure-img" data-zoom="assets/figures_hd/fig_2009.webp" data-caption="要改变键级，输入‘1’。">
+    <img class="" src="assets/figures_hd/fig_2009.webp" width="276" height="240" alt="要改变键级，输入‘1’。" loading="lazy" decoding="async">
   </div>
-  <figcaption>要改变键序，输入‘1’。</figcaption>
+  <figcaption>要改变键级，输入‘1’。</figcaption>
 </figure>
 <p>5. 要在第二个环创建双键，可以将鼠标悬停在键上并输入‘2’，或者直接点击该键。</p>
 <figure class="doc-figure plain" id="fig-sec-21-02-10">
