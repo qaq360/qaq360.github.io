@@ -489,6 +489,27 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   .sidebar-close{display:inline-flex;position:absolute;top:15px;right:10px;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--muted);font-size:20px;line-height:1;cursor:pointer;z-index:2}
   .sidebar-close:hover{color:var(--text);border-color:var(--border-strong)}
 }
+#fontToggle{font-weight:600;font-size:11px;padding:0 7px;min-width:38px;white-space:nowrap}
+@media (max-width:560px){
+  #fontToggle{display:inline-flex}
+  .topbar-actions{gap:0}
+  .icon-btn{padding:0 7px;min-width:32px}
+}
+/* 正文字号放大时，标题与图表说明同步放大，保持层级 */
+.doc-page h1{font-size:max(34px,2em)}
+.doc-page h2{font-size:max(23px,1.35em)}
+.doc-page h3{font-size:max(18px,1.12em)}
+.doc-page h4{font-size:max(15.8px,1em)}
+.doc-page p.lead{font-size:max(17px,1.05em)}
+.callout{font-size:max(14px,.9em)}
+.doc-table{font-size:max(13.5px,.86em)}
+.doc-figure figcaption{font-size:max(12.5px,.8em)}
+.doc-page .small-note{font-size:max(12.5px,.8em)}
+.chapter-meta{font-size:max(12px,.8em)}
+@media (max-width:560px){
+  .doc-page h1{font-size:max(28px,1.9em)}
+  .doc-page h2{font-size:max(21px,1.32em)}
+}
 @media print{
   .doc-page{page-break-after:auto}
   .doc-figure,.table-wrap,.callout{break-inside:avoid}
@@ -11370,12 +11391,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
   const fontBtn = $('#fontToggle');
-  const sizes = [15.5, 16.5, 17.5];
+  const sizes = [16, 18, 20, 22, 24];
   let sizeIdx = 0;
   try { const s = parseFloat(localStorage.getItem('cd-size')); if (sizes.includes(s)) sizeIdx = sizes.indexOf(s); } catch(e){}
   function applySize(){
     document.documentElement.style.setProperty('--content-size', sizes[sizeIdx] + 'px');
-    fontBtn.textContent = ['A+','A++','A+++'][sizeIdx];
+    fontBtn.textContent = 'A' + Math.round(sizes[sizeIdx]);
+    fontBtn.title = '正文字号：' + sizes[sizeIdx] + ' px（点击切换）';
+    fontBtn.setAttribute('aria-label', '切换正文字号，当前 ' + sizes[sizeIdx] + ' px');
     try { localStorage.setItem('cd-size', sizes[sizeIdx]); } catch(e){}
   }
   applySize();
