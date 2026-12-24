@@ -562,7 +562,22 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   .doc-page h1{font-size:max(28px,1.9em)}
   .doc-page h2{font-size:max(21px,1.32em)}
 }
+.return-last{
+  position:fixed;right:24px;bottom:78px;z-index:46;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);color:var(--brand-strong);cursor:pointer;
+  box-shadow:var(--shadow-small);font:inherit;font-size:12.5px;font-weight:600;
+  opacity:0;pointer-events:none;transform:translateY(6px);
+  transition:opacity .2s,transform .2s,border-color .2s,color .2s;
+}
+.return-last.show{opacity:1;pointer-events:auto;transform:none}
+.return-last:hover{color:var(--brand);border-color:var(--brand)}
+@media (max-width:560px){
+  .return-last{right:14px;bottom:72px;padding:7px 10px;font-size:12px}
+}
 @media print{
+  .return-last{display:none!important}
   .doc-page{page-break-after:auto}
   .doc-figure,.table-wrap,.callout{break-inside:avoid}
 }
@@ -11124,6 +11139,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </footer>
 
 <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+<button class="return-last" id="returnLast" type="button" aria-label="返回上一处">↩ 返回上一处</button>
 
 <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="搜索文档">
   <div class="search-dialog">
@@ -11167,6 +11183,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   let searchItems = [];
   let searchIndex = -1;
   let toastTimer = null;
+  let lastJump = null;
   try {
     if (localStorage.getItem('cd-sidebar-collapsed') === '1') document.body.classList.add('sidebar-collapsed');
   } catch (e) {}
@@ -11307,7 +11324,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     render(page, anchor, opts.keepScroll);
   }
 
-  function render(page, anchor='', keepScroll=false){
+  function render(page, anchor='', keepScroll=false, restoreY=null){
     activePage = page;
     pages.forEach(p => p.classList.toggle('active', p.dataset.page === page));
     buildBreadcrumbs(page, anchor);
@@ -11316,7 +11333,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     document.title = (page === 'home' ? '首页' : pageTitles[page]) + ' · ChemDraw 用户指南（中文全译版）';
     if (mobileQuery.matches) closeSidebar();
     requestAnimationFrame(() => {
-      if (anchor) {
+      if (restoreY !== null && restoreY !== undefined) {
+        window.scrollTo({top: restoreY, behavior: 'auto'});
+      } else if (anchor) {
         const target = document.getElementById(anchor);
         if (target) {
           const y = target.getBoundingClientRect().top + window.scrollY - 78;
@@ -11401,6 +11420,53 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
   const progressBar = $('#progressBar');
   const backTop = $('#backToTop');
+  const returnLastBtn = $('#returnLast');
+  let xrefClickAt = 0;
+
+  function hideReturnButton(){
+    lastJump = null;
+    returnLastBtn.classList.remove('show');
+  }
+
+  function restoreLastJump(){
+    if (!lastJump) return;
+    const prev = lastJump;
+    lastJump = null;
+    returnLastBtn.classList.remove('show');
+    const savedHash = prev.hash || '';
+    history.replaceState(null, '', savedHash || (location.pathname + location.search));
+    let page = 'home';
+    let anchor = '';
+    if (savedHash) {
+      const raw = savedHash.replace(/^#\/?/, '');
+      const parts = raw.split('/');
+      if (parts[0] && pageMap[parts[0]]) {
+        page = parts[0];
+        anchor = parts[1] || '';
+      }
+    }
+    render(page, anchor, false, prev.scrollY);
+  }
+
+  returnLastBtn.addEventListener('click', restoreLastJump);
+  document.addEventListener('click', e => {
+    const xref = e.target.closest('a.xref[href^="#/"]');
+    if (xref) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const href = xref.getAttribute('href');
+      if (!href || href === location.hash) return;
+      lastJump = { hash: location.hash, scrollY: window.scrollY };
+      xrefClickAt = Date.now();
+      setTimeout(() => {
+        if (lastJump) returnLastBtn.classList.add('show');
+      }, 100);
+      return;
+    }
+    if (e.target.closest('a[href^="#/"], a[href="./"]')) hideReturnButton();
+  });
+  window.addEventListener('popstate', () => {
+    if (Date.now() - xrefClickAt > 350) hideReturnButton();
+  });
   function updateProgress(){
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
