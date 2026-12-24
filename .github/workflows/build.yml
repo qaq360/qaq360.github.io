@@ -15,29 +15,63 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch published manual
+      - name: Fetch manual and mirror all figures
         run: |
           set -e
           python3 - <<'PY'
-          import re, urllib.request
+          import os, re, time, urllib.request
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+
           base = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/'
-          req = urllib.request.Request(base, headers={'User-Agent': 'Mozilla/5.0'})
+          headers = {'User-Agent': 'Mozilla/5.0'}
+          req = urllib.request.Request(base, headers=headers)
           html = urllib.request.urlopen(req, timeout=120).read().decode('utf-8', 'ignore')
+
           # Remove Doubao/Miaoda hosting wrapper scripts so GitHub Pages is standalone.
           html = re.sub(r'<script[^>]*id="ccm-html-header-ssr-bootstrap"[^>]*>[\s\S]*?</script>', '', html, count=1)
           html = re.sub(r'<script[^>]*>[\s\S]*?(?:__miaoda|MiaodaComments|ccm-html-header|ccm-header)[\s\S]*?</script>', '', html)
-          html = html.replace('assets/figures_hd/', base + 'assets/figures_hd/')
           open('index.html', 'w', encoding='utf-8').write(html)
           open('.nojekyll', 'w').write('')
-          print('index bytes:', len(html))
+
+          paths = sorted(set(re.findall(r'assets/figures_hd/[A-Za-z0-9_.-]+', html)))
+          print('index bytes:', len(html), 'figures:', len(paths))
+
+          def fetch(p):
+              dst = p
+              os.makedirs(os.path.dirname(dst), exist_ok=True)
+              # skip if already committed and non-empty
+              if os.path.exists(dst) and os.path.getsize(dst) > 0:
+                  return p, os.path.getsize(dst), True
+              for attempt in range(4):
+                  try:
+                      r = urllib.request.Request(base + p, headers=headers)
+                      data = urllib.request.urlopen(r, timeout=60).read()
+                      if not data:
+                          raise RuntimeError('empty')
+                      open(dst, 'wb').write(data)
+                      return p, len(data), False
+                  except Exception:
+                      if attempt == 3:
+                          raise
+                      time.sleep(2)
+
+          done = 0
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              futs = [ex.submit(fetch, p) for p in paths]
+              for fut in as_completed(futs):
+                  p, size, skipped = fut.result()
+                  done += 1
+                  if done % 50 == 0 or done == len(paths):
+                      print(f'figures {done}/{len(paths)}')
+          print('all figures ready')
           PY
 
-      - name: Commit generated site
+      - name: Commit generated site and figures
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll
-          git commit -m "Build ChemDraw manual site" || true
+          git add index.html .nojekyll assets/figures_hd
+          git commit -m "Build ChemDraw manual and mirror HD figures" || true
           git push
 
       - name: Trigger Pages build if available
