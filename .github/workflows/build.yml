@@ -9,22 +9,24 @@ permissions:
   contents: write
   pages: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch manual and mirror all figures
+      - name: Fetch manual and unpack mirrored figures
         run: |
           set -e
           python3 - <<'PY'
-          import os, re, time, urllib.request
-          from concurrent.futures import ThreadPoolExecutor, as_completed
+          import io, re, urllib.request, zipfile
 
           base = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/'
-          headers = {'User-Agent': 'Mozilla/5.0'}
-          req = urllib.request.Request(base, headers=headers)
+          req = urllib.request.Request(base, headers={'User-Agent': 'Mozilla/5.0'})
           html = urllib.request.urlopen(req, timeout=120).read().decode('utf-8', 'ignore')
 
           # Remove Doubao/Miaoda hosting wrapper scripts so GitHub Pages is standalone.
@@ -32,38 +34,15 @@ jobs:
           html = re.sub(r'<script[^>]*>[\s\S]*?(?:__miaoda|MiaodaComments|ccm-html-header|ccm-header)[\s\S]*?</script>', '', html)
           open('index.html', 'w', encoding='utf-8').write(html)
           open('.nojekyll', 'w').write('')
+          print('index bytes:', len(html))
 
-          paths = sorted(set(re.findall(r'assets/figures_hd/[A-Za-z0-9_.-]+', html)))
-          print('index bytes:', len(html), 'figures:', len(paths))
-
-          def fetch(p):
-              dst = p
-              os.makedirs(os.path.dirname(dst), exist_ok=True)
-              # skip if already committed and non-empty
-              if os.path.exists(dst) and os.path.getsize(dst) > 0:
-                  return p, os.path.getsize(dst), True
-              for attempt in range(4):
-                  try:
-                      r = urllib.request.Request(base + p, headers=headers)
-                      data = urllib.request.urlopen(r, timeout=60).read()
-                      if not data:
-                          raise RuntimeError('empty')
-                      open(dst, 'wb').write(data)
-                      return p, len(data), False
-                  except Exception:
-                      if attempt == 3:
-                          raise
-                      time.sleep(2)
-
-          done = 0
-          with ThreadPoolExecutor(max_workers=8) as ex:
-              futs = [ex.submit(fetch, p) for p in paths]
-              for fut in as_completed(futs):
-                  p, size, skipped = fut.result()
-                  done += 1
-                  if done % 50 == 0 or done == len(paths):
-                      print(f'figures {done}/{len(paths)}')
-          print('all figures ready')
+          zurl = 'https://aka.doubaocdn.com/s/LvUrVS0vWM'
+          zreq = urllib.request.Request(zurl, headers={'User-Agent': 'Mozilla/5.0'})
+          data = urllib.request.urlopen(zreq, timeout=180).read()
+          z = zipfile.ZipFile(io.BytesIO(data))
+          names = [n for n in z.namelist() if n.startswith('assets/figures_hd/') and not n.endswith('/')]
+          z.extractall('.')
+          print('unpacked figures:', len(names), 'zip bytes:', len(data))
           PY
 
       - name: Commit generated site and figures
