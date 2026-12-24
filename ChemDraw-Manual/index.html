@@ -487,7 +487,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
 <aside class="sidebar" id="sidebar" aria-label="手册目录">
   <div class="brand">
-    <a href="#/home" class="brand-link" data-page="home">
+    <a href="./" class="brand-link" data-page="home">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 4.5 33.4 12.2v15.6L20 35.5 6.6 27.8V12.2L20 4.5Z" stroke="currentColor" stroke-width="2.1"/>
         <path d="M20 10.2 28.4 15v9.8L20 29.6l-8.4-4.8V15L20 10.2Z" stroke="currentColor" stroke-width="1.3" opacity=".42"/>
@@ -509,7 +509,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     </button>
   </div>
   <nav class="sidebar-nav" id="sidebarNav" aria-label="章节导航">
-<div class="nav-group"><div class="nav-row"><span class="nav-toggle placeholder"></span><a class="nav-chapter" href="#/home" data-page="home">首页 · 指南概览</a></div></div>
+<div class="nav-group"><div class="nav-row"><span class="nav-toggle placeholder"></span><a class="nav-chapter" href="./" data-page="home">首页 · 指南概览</a></div></div>
 <div class="nav-group" data-group="ch-01">
 <div class="nav-row"><span class="nav-toggle placeholder"></span><a class="nav-chapter" href="#/ch-01" data-page="ch-01" title="最近新增"><span class="n">01</span>最近新增</a></div>
 </div>
@@ -969,7 +969,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>Python 支持</p>
 <p>Python 支持现已更新，桌面版支持的版本包括：Python 3.9、3.10、3.12、3.13和3.14。</p>
-<nav class="page-nav" aria-label="章节翻页"><a href="#/home"><span class="dir">← 返回首页</span><span class="title">指南概览</span></a><a class="next" href="#/ch-02"><span class="dir">下一章 →</span><span class="title">02 · 引言</span></a></nav>
+<nav class="page-nav" aria-label="章节翻页"><a href="./"><span class="dir">← 返回首页</span><span class="title">指南概览</span></a><a class="next" href="#/ch-02"><span class="dir">下一章 →</span><span class="title">02 · 引言</span></a></nav>
 </section>
 <section class="doc-page" data-page="ch-02" data-title="引言">
 <div class="page-kicker">第 2 章 · 原书第 10–13 页</div>
@@ -11183,7 +11183,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
         extra = '<span class="sep">/</span><span class="current">' + escapeHtml(headingText(target)) + '</span>';
       }
     }
-    breadcrumbs.innerHTML = `<a class="crumb-home" href="#/home">首页</a><span class="sep sep-home">/</span>${extra ? `<a href="#/${page}">${escapeHtml(title)}</a>${extra}` : `<span class="current">${escapeHtml(title)}</span>`}`;
+    breadcrumbs.innerHTML = `<a class="crumb-home" href="./">首页</a><span class="sep sep-home">/</span>${extra ? `<a href="#/${page}">${escapeHtml(title)}</a>${extra}` : `<span class="current">${escapeHtml(title)}</span>`}`;
   }
 
   function buildToc(page){
@@ -11244,8 +11244,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
   function go(page, anchor='', opts={}){
     if (!pageMap[page]) page = 'home';
-    const hash = `#/${page}${anchor ? '/' + anchor : ''}`;
-    if (location.hash !== hash) history.pushState(null, '', hash);
+    const isHome = page === 'home' && !anchor;
+    const target = isHome ? (location.pathname + location.search) : `#/${page}${anchor ? '/' + anchor : ''}`;
+    if (isHome) {
+      if (location.hash) history.pushState(null, '', target);
+    } else if (location.hash !== target) {
+      history.pushState(null, '', target);
+    }
     render(page, anchor, opts.keepScroll);
   }
 
@@ -11292,6 +11297,15 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     el.addEventListener('click', () => {
       if (mobileQuery.matches) closeSidebar();
     });
+  });
+
+  document.addEventListener('click', e => {
+    const homeLink = e.target.closest('a[href="./"]');
+    if (!homeLink) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    closeSidebar();
+    go('home');
   });
 
   $('#menuToggle').addEventListener('click', openSidebar);
@@ -11541,8 +11555,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   });
 
   buildSearchIndex();
+  if (location.hash === '#/home') history.replaceState(null, '', location.pathname + location.search);
   const initial = parseHash();
-  if (!location.hash) history.replaceState(null, '', '#/home');
   render(initial.page, initial.anchor, true);
 
   document.addEventListener('keydown', e => {
