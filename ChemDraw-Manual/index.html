@@ -468,6 +468,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 .home-intro a{font-weight:600}
 .doc-table th{min-width:110px;white-space:normal}
 .doc-table td{min-width:90px}
+.doc-table td{line-height:1.7;vertical-align:middle}
+.doc-table td p{margin:0 0 5px}
+.doc-table td p:last-child{margin-bottom:0}
+.doc-table td .cell-list{margin:3px 0 0;padding-left:1.15em}
+.doc-table td .cell-list li{margin:3px 0;padding-left:0}
+.doc-table td .cell-note{font-size:.92em;color:var(--muted);margin-top:6px}
 .kv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:12px 0 22px;padding:10px 18px;border:1px solid var(--border);border-radius:12px;background:var(--bg-soft)}
 .kv-item{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:.9em;line-height:1.55}
 .kv-k{color:var(--muted);flex:0 0 auto}
@@ -787,7 +793,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   <div class="sidebar-footer">
     <div class="progress-row"><strong>全译进度</strong><span>21 / 21 章</span></div>
     <div class="progress-track"><span style="width:100%"></span></div>
-    <div class="small">原书 444 页 · 21 章 136 节<br>全书共 541 幅插图、54 个表格</div>
+    <div class="small">原书 444 页 · 21 章 136 节<br>全书共 541 幅插图、53 个表格</div>
   </div>
 </aside>
 
@@ -824,7 +830,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
             </a>
             <a class="btn ghost" href="#/ch-06">查看快捷键</a>
           </div>
-          <div class="hero-meta"><span>原书 444 页</span><span>21 章 · 136 节</span><span>541 幅插图</span><span>54 个表格</span></div>
+          <div class="hero-meta"><span>原书 444 页</span><span>21 章 · 136 节</span><span>541 幅插图</span><span>53 个表格</span></div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <span class="float-tag tag-a">Bond</span>
@@ -886,7 +892,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
           <div><b>21</b><span>个章节</span></div>
           <div><b>136</b><span>个小节</span></div>
           <div><b>541</b><span>幅插图</span></div>
-          <div><b>54</b><span>个表格</span></div>
+          <div><b>53</b><span>个表格</span></div>
         </div>
       </section>
 
@@ -2557,83 +2563,24 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>添加原子编号</td><td>‘ （单引号）</td></tr>
 <tr><td>添加负电荷</td><td>-</td></tr>
 <tr><td>添加正电荷</td><td>+</td></tr>
-</tbody>
-</table></div>
-<p>根据以下规则在现有热点处生成单个键：</p>
-<ul><li>在一级碳上，以循环模式生成正常的单个键</li></ul>
-<p>0</p>
-<ul><li>在二级或三级碳上，生成更长的单个键</li></ul>
-<p>从</p>
-<p>原子热点1处生成线性模式下的单个键</p>
-<p>根据性质，在现有热点处生成羰基/乙酰基组</p>
-<ul><li>在一级碳上：在热点处添加乙酰基</li></ul>
-<p>2</p>
-<ul><li>在二级碳上：出现“C=O”</li></ul>
-<p>功能键</p>
-<ul><li>热点</li>
-<li>在三级/芳香碳热点上：添加一个C-C键，然后是一个乙酰基</li></ul>
-<p>在热点上长出一个苯基</p>
-<ul><li>在一级碳热点上：在热点上长出一个苯基</li>
-<li>在次级或三级/芳香碳热点处：添加一个C-C键，然后添加一个苯基</li></ul>
-<p>3或一个</p>
-<p>在原子热点处生成楔形键</p>
-<ul><li>在一级碳热点处：生成楔形键和一个甲基基团</li>
-<li>在二级碳热点处：添加一个楔形键</li>
-<li>在三级碳上：以垂直方式添加一个楔形键</li></ul>
-<p>4</p>
-<ul><li>在芳香碳热点处：添加一个C-C键，然后一个楔形键和另一个甲基基团</li></ul>
-<p>在原子热点处生成 hashed楔形键</p>
-<ul><li>在一级碳热点处：生成 hashed楔形键和一个甲基基团</li>
-<li>在二级碳热点处：添加一个 hashed楔形键</li></ul>
-<p>5</p>
-<ul><li>在三级碳上：以垂直方式添加一个 hashed楔形键</li>
-<li>在芳香碳热点上：添加一个C-C键，然后一个 hashed wedged键，再一个甲基基团</li></ul>
-<p>在热点处生长出环己烷</p>
-<ul><li>在主要碳热点处：生成环己烷</li>
-<li>在次要碳热点（环己烷）上：添加一个螺环己烷</li></ul>
-<p>6</p>
-<ul><li>在三级/芳香碳热点上：添加一个</li></ul>
-<p>功能键</p>
-<ul><li>C-C键，然后一个环己烷</li></ul>
-<p>在热点处生成环戊烷</p>
-<ul><li>在主要的碳热点区域：生成环戊烷</li>
-<li>在次要碳热点（环己烷）上：添加一个螺环戊烷</li></ul>
-<p>7</p>
-<ul><li>在三级/芳香碳热点上：先添加一个C-C键，然后添加一个环戊烷</li></ul>
-<p>在热点位置生成一个甲基二烯基团</p>
-<ul><li>在一级和二级碳热点处：生成甲基烯基</li>
-<li>在三级/芳香碳热点处：添加一个C-C键然后是一个甲基烯基</li></ul>
-<div class="callout"><p><span class="callout-label">注意：</span>在三级或芳香碳上，故意将价态设错以适应某些特定杂原子价态情况。按下[1]后将生成(E)双键，按下[0]后将生成(Z)双键。</p></div>
-<p>8</p>
-<p>在原子热点处生成二甲基</p>
-<ul><li>在一级碳上：添加二甲基基团</li>
-<li>在二级碳上：添加角度正确的环二甲基基团</li></ul>
-<p>9</p>
-<ul><li>在三级碳上：添加异丙基基团</li></ul>
-<p>生成正确键长的炔基</p>
-<p>几何结构z</p>
-<p>来自孤立金属（无论是“M”标签、“Fe”、“Pt”、“Pd”、“Ir”等）：</p>
-<ul><li>在金属下方生长出环戊二烯基环，而热点仍位于金属上。</li>
-<li>第二次按下热键时，金属上方会生长出错开的环戊二烯基结构。</li></ul>
-<p>j</p>
-<p>来自所有单连通原子热点区域其他部分</p>
-<p>功能键</p>
-<p>比孤立的金属：</p>
-<ul><li>生成环戊二烯基配体，用位于环戊二烯基环中心的多中心连接点替代热点原子。</li></ul>
-<p>来自孤立金属（无论是“M”标签、“Fe”、“Pt”、“Pd”、“Ir”等）：</p>
-<ul><li>在金属下方的键垂直方向上生长出一个苯基配体，而热点仍位于金属上。</li>
-<li>第二次按下热键时，金属上方会长出另一个苯基配体。</li></ul>
-<p>来自所有单连通原子热点区域其他部分</p>
-<p>Shift+j</p>
-<p>比孤立的金属：</p>
-<ul><li>引入苯基π配体，用位于苯基π配体环中心的多点连接点替代热点原子。热点原子移动到键的另一端上的原子。</li></ul>
-<div class="table-wrap"><table class="doc-table" data-table="sec-06-02-70">
-<thead><tr><th>显示“原子属性”对话框</th><th>/ （斜杠）或？</th></tr></thead>
-<tbody>
-<tr><td>选择具有活动热点的原子</td><td>g</td></tr>
-<tr><td>显示“选择昵称”对话框</td><td>= （等于）</td></tr>
+<tr><td><p>在现有热点处生成单键，规则如下：</p><ul class="cell-list"><li>在一级碳上：以环状模式生成普通单键</li><li>在二级或三级碳上：生成更长的单键</li></ul></td><td>0</td></tr>
+<tr><td>从原子热点处以线性模式生成单键</td><td>1</td></tr>
+<tr><td><p>根据原子性质，在现有热点处生成羰基/乙酰基：</p><ul class="cell-list"><li>在一级碳上：在热点处添加乙酰基</li><li>在二级碳上：热点处出现“C=O”</li><li>在三级/芳香碳热点上：先添加一个 C–C 键，再添加一个乙酰基</li></ul></td><td>2</td></tr>
+<tr><td><p>在热点处生成苯基</p><ul class="cell-list"><li>在一级碳热点上：在热点处生成苯基</li><li>在二级或三级/芳香碳热点上：先添加一个 C–C 键，再添加一个苯基</li></ul></td><td>3 或 a</td></tr>
+<tr><td><p>在原子热点处生成楔形键</p><ul class="cell-list"><li>在一级碳热点上：生成一个楔形键和一个甲基</li><li>在二级碳热点上：添加一个楔形键</li><li>在三级碳上：以垂直方向添加一个楔形键</li><li>在芳香碳热点上：先添加一个 C–C 键，再添加一个楔形键和另一个甲基</li></ul></td><td>4</td></tr>
+<tr><td><p>在原子热点处生成虚楔形键</p><ul class="cell-list"><li>在一级碳热点上：生成一个虚楔形键和一个甲基</li><li>在二级碳热点上：添加一个虚楔形键</li><li>在三级碳上：以垂直方向添加一个虚楔形键</li><li>在芳香碳热点上：先添加一个 C–C 键，再添加一个虚楔形键和另一个甲基</li></ul></td><td>5</td></tr>
+<tr><td><p>在热点处生成环己烷</p><ul class="cell-list"><li>在一级碳热点上：生成环己烷</li><li>在二级碳热点（环己烷）上：添加螺环己烷</li><li>在三级/芳香碳热点上：先添加一个 C–C 键，再添加环己烷</li></ul></td><td>6</td></tr>
+<tr><td><p>在热点处生成环戊烷</p><ul class="cell-list"><li>在一级碳热点上：生成环戊烷</li><li>在二级碳热点（环己烷）上：添加螺环戊烷</li><li>在三级/芳香碳热点上：先添加一个 C–C 键，再添加环戊烷</li></ul></td><td>7</td></tr>
+<tr><td><p>在热点处生成亚甲基（=CH2）</p><ul class="cell-list"><li>在一级和二级碳热点上：生成亚甲基</li><li>在三级/芳香碳热点上：先添加一个 C–C 键，再添加亚甲基</li></ul><p class="cell-note">注意：对于三级碳或芳香碳，这里有意保留未满足的价态，以适配某些特定杂原子的价态情况。随后按 [1] 会生成 (E)-双键，按 [0] 会生成 (Z)-双键。</p></td><td>8</td></tr>
+<tr><td><p>在原子热点处生成二甲基</p><ul class="cell-list"><li>在一级碳上：添加二甲基</li><li>在二级碳上：以正确角度添加偕二甲基</li><li>在三级碳上：添加异丙基</li></ul></td><td>9</td></tr>
+<tr><td>以正确的键几何构型生成炔基</td><td>z</td></tr>
+<tr><td><p>从孤立金属原子（如“M”标签、“Fe”、“Pt”、“Pd”、“Ir”等）：</p><ul class="cell-list"><li>在金属下方生成环戊二烯基环，热点仍位于金属上。</li><li>再次按该热键时，在金属上方生成交错式环戊二烯基。</li></ul><p>从除孤立金属原子外的所有单键连接原子热点：</p><ul class="cell-list"><li>生成环戊二烯基配体，用位于环戊二烯基环中心的多中心连接点替换热点原子。</li></ul></td><td>j</td></tr>
+<tr><td><p>从孤立金属原子（如“M”标签、“Fe”、“Pt”、“Pd”、“Ir”等）：</p><ul class="cell-list"><li>在金属下方、垂直于金属—配体键的位置生成苯基 π 配体，热点仍位于金属上。</li><li>再次按该热键时，在金属上方再生成一个苯基 π 配体。</li></ul><p>从除孤立金属原子外的所有单键连接原子热点：</p><ul class="cell-list"><li>生成苯基 π 配体，用位于苯基 π 配体环中心的多中心连接点替换热点原子。热点移动到键另一端的原子上。</li></ul></td><td>Shift+j</td></tr>
+<tr><td>显示“原子属性”对话框</td><td>/（斜杠）或 ?</td></tr>
+<tr><td>选中带有活动热点的原子</td><td>g</td></tr>
+<tr><td>显示“选择别名”对话框</td><td>=（等号）</td></tr>
 <tr><td>打开原子标签文本框</td><td><kbd>Enter</kbd></td></tr>
-<tr><td>移除原子标签</td><td><kbd>Backspace</kbd> 或 <kbd>Delete</kbd></td></tr>
+<tr><td>删除原子标签</td><td><kbd>Backspace</kbd> 或 <kbd>Delete</kbd></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -2667,12 +2614,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>融合6元环</td><td>6</td></tr>
 <tr><td>融合7元环</td><td>7</td></tr>
 <tr><td>融合8元环</td><td>8</td></tr>
+<tr><td>生成环己烷的椅式构象（两种不同取向）</td><td>9 或 0</td></tr>
 </tbody>
 </table></div>
-<p>创建环己烷的椅式结构</p>
-<p>两种不同的方向 9 或 0</p>
 <p>以下示例展示了应用键位热键 4、6、8、a、z、5 和 v 的结果：</p>
-<figure class="doc-figure plain" id="fig-sec-06-03-5">
+<figure class="doc-figure plain" id="fig-sec-06-03-3">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_706.webp" data-caption="">
     <img class="" src="/assets/figures_hd/fig_706.webp" width="606" height="120" alt="插图" loading="lazy" decoding="async">
   </div>
@@ -2696,9 +2642,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>环戊二烯</td><td>Shift+j 注：或者，在键上按[z]</td></tr>
 <tr><td>色谱工具</td><td>g</td></tr>
 <tr><td>轨道</td><td>Shift+g</td></tr>
-<tr><td>在HELM编辑模式下，以悬停模式或扩展/收缩一个</td><td></td></tr>
-<tr><td>单体</td><td>/</td></tr>
-<tr><td>替换模式</td><td></td></tr>
+<tr><td>在 HELM 编辑模式下，以悬停模式或替换模式展开/收起单体</td><td>/</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -2866,15 +2810,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>斜体</td><td>CTRL+i</td></tr>
 <tr><td>下划线</td><td>CTRL+u</td></tr>
 <tr><td>公式</td><td>CTRL+f</td></tr>
+<tr><td>将选中字符设为下标，或将下一个输入的字符设为下标</td><td>F9（在标签中）</td></tr>
+<tr><td>将选中字符设为上标，或将下一个输入的字符设为上标</td><td>F10（在标签中）</td></tr>
+<tr><td>添加度数符号（°）</td><td>ALT+248（在标签中）</td></tr>
 </tbody>
 </table></div>
-<p>下标为选中的字符，或下一个</p>
-<p>按 F9 输入字符（在标签中）</p>
-<p>上标为选中的字符，或</p>
-<p>下一个字符输入F10（在标签中）</p>
-<p>添加度符号（°） ALT+248（在标签中）</p>
-<h3 id="sec-06-07-h3-22">绘图</h3>
-<div class="table-wrap"><table class="doc-table" data-table="sec-06-07-23">
+<h3 id="sec-06-07-h3-17">绘图</h3>
+<div class="table-wrap"><table class="doc-table" data-table="sec-06-07-18">
 <thead><tr><th>命令</th><th>按键组合</th></tr></thead>
 <tbody>
 <tr><td>复制选中的对象</td><td>CTRL+Drag</td></tr>
@@ -2897,9 +2839,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <section class="doc-section" id="sec-06-08">
 <h2>昵称</h2>
 <div class="table-wrap"><table class="doc-table" data-table="sec-06-08-0">
-<thead><tr><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
+<thead><tr><th>Ac</th><th>Bz</th><th>c-C7H13</th><th>环丙基</th><th>DPIPS</th><th>i-C4H9</th></tr></thead>
 <tbody>
-<tr><td>Ac</td><td>Bz</td><td>c-C7H13</td><td>环丙基</td><td>DPIPS</td><td>i-C4H9</td></tr>
 <tr><td>Ad</td><td>BOM</td><td>c-C8H15</td><td>Cys</td><td>DPTBS</td><td>i-C5H11</td></tr>
 <tr><td>Ala</td><td>Bs</td><td>c-Hx</td><td>Dan</td><td>DTBMS</td><td>i-Pr</td></tr>
 <tr><td>Alloc</td><td>Bt</td><td>C10H20</td><td>DEAE</td><td>DTBS</td><td>伊勒</td></tr>
@@ -6717,17 +6658,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>移动起点或溶剂前沿。</td><td>点击并拖动起点或溶剂前沿线。</td></tr>
 <tr><td>显示或隐藏来源、溶剂前沿、边界或侧面刻度。</td><td>在版上右键点击并选择相应的操作。使用“透明”选项将TLC版叠加在扫描版上。</td></tr>
 <tr><td>改变车道顺序。</td><td>将起点标记拖到新位置。</td></tr>
-<tr><td>添加、删除或复制车道。</td><td>1. 将光标定位在要删除或复制的车道上（或位于两条车道之间以添加车道）。  
-2. 在画布上右键点击。  
-3. 选择相应的操作选项。  
-4. （可选）要删除一个车道，使用擦除工具点击该车道。</td></tr>
+<tr><td>添加、删除或复制车道。</td><td><p>1. 将光标定位在要删除或复制的车道上（或位于两条车道之间以添加车道）。</p><p>2. 在画布上右键点击。</p><p>3. 选择相应的操作选项。</p><p>4. （可选）要删除一个车道，使用擦除工具点击该车道。</p></td></tr>
 <tr><td>移动一个位置。</td><td>拖动那个点。拖动时R会显示出来。f</td></tr>
 <tr><td>复制一个位置。</td><td><kbd>CTRL</kbd>+将该点拖到另一个通道。</td></tr>
 <tr><td>删除一个点。</td><td>使用橡皮擦工具点击那些点。如果你擦除了一条线上的所有点，这条线就会被删除。</td></tr>
 <tr><td>显示或设置某个点的R值；添加自定义f点。</td><td>1. 在某个位置右键点击。2. 指向TLC Spots，并执行相应的操作。3. 要显示所有位置的R值，在平板上右键点击并选择“TLC Spots”子菜单中的“显示Rf”。</td></tr>
-<tr><td>更改某个点的样式或颜色。</td><td>1. 点击某个位置右键。  
-2. 选择样式或颜色。注意：如果所有样式都未选中，则会产生空洞区域。  
-3. 要更改所有位置的样式，在板子上右键点击，然后从TLC Spots子菜单中选择样式。</td></tr>
+<tr><td>更改某个点的样式或颜色。</td><td><p>1. 点击某个位置右键。</p><p>2. 选择样式或颜色。注意：如果所有样式都未选中，则会产生空洞区域。</p><p>3. 要更改所有位置的样式，在板子上右键点击，然后从TLC Spots子菜单中选择样式。</p></td></tr>
 <tr><td>放大或“涂抹”某个区域。</td><td>将光标移动到某个区域并按下<kbd>Shift</kbd>，光标会根据其位置呈现三种形状之一：</td></tr>
 </tbody>
 </table></div>
