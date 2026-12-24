@@ -1,0 +1,46 @@
+name: Build and Publish ChemDraw Manual
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch published manual
+        run: |
+          set -e
+          python3 - <<'PY'
+          import urllib.request
+          base = 'https://4mt5gth0xa271.doubao.link/app/app_17mj6zsn557/'
+          req = urllib.request.Request(base, headers={'User-Agent': 'Mozilla/5.0'})
+          html = urllib.request.urlopen(req, timeout=120).read().decode('utf-8', 'ignore')
+          html = html.replace('assets/figures_hd/', base + 'assets/figures_hd/')
+          open('index.html', 'w', encoding='utf-8').write(html)
+          open('.nojekyll', 'w').write('')
+          print('index bytes:', len(html))
+          PY
+
+      - name: Commit generated site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .nojekyll
+          git commit -m "Build ChemDraw manual site" || true
+          git push
+
+      - name: Trigger Pages build if available
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/qaq360/qaq360.github.io/pages/builds || true
