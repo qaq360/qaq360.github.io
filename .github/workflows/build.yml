@@ -57,6 +57,19 @@ jobs:
           open('ChemDraw-Manual/index.html', 'w', encoding='utf-8').write(sub)
           print('source:', source_url, 'index bytes:', len(html), 'subpath bytes:', len(sub), flush=True)
 
+          # English edition: /ChemDraw-Manual-EN/
+          en_url_file = 'source_en_url.txt'
+          if os.path.exists(en_url_file):
+              en_url = open(en_url_file, encoding='utf-8').read().strip()
+              if en_url:
+                  en_html = fetch(en_url, 90).decode('utf-8', 'ignore')
+                  os.makedirs('ChemDraw-Manual-EN', exist_ok=True)
+                  en_sub = en_html.replace('assets/figures_hd/', '/assets/figures_hd/')
+                  en_sub = en_sub.replace('assets/ChemDraw.pdf', '/assets/ChemDraw.pdf')
+                  en_sub = en_sub.replace('<head>', '<head><link rel="canonical" href="https://qaq360.github.io/ChemDraw-Manual-EN/">', 1)
+                  open('ChemDraw-Manual-EN/index.html', 'w', encoding='utf-8').write(en_sub)
+                  print('source_en:', en_url, 'en bytes:', len(en_html), 'en subpath bytes:', len(en_sub), flush=True)
+
           # Assets are already committed in the repo. Only download them if missing,
           # so routine text fixes stay fast.
           existing_figs = glob.glob('assets/figures_hd/*.webp')
@@ -80,7 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll ChemDraw-Manual
+          git add index.html .nojekyll ChemDraw-Manual ChemDraw-Manual-EN
           git commit -m "Build ChemDraw manual site" || true
           git push
 
