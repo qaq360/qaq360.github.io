@@ -576,8 +576,25 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 @media (max-width:560px){
   .return-last{right:14px;bottom:72px;padding:7px 10px;font-size:12px}
 }
+/* 英文原文链接：桌面侧栏底部 / 手机顶栏 */
+.official-link{
+  display:inline-flex;align-items:center;gap:.25em;margin:0 0 10px;
+  color:var(--brand-strong);font-size:12.5px;font-weight:600;line-height:1.4;
+  text-decoration:none;white-space:nowrap;
+}
+.official-link:hover{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mobile-official{display:none}
+@media (max-width:960px){
+  .mobile-official{
+    display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 6px;
+    border-radius:7px;color:var(--muted);font-size:12px;font-weight:600;
+    white-space:nowrap;text-decoration:none;flex:none;
+  }
+  .mobile-official:hover{background:var(--bg-soft);color:var(--brand)}
+  .sidebar-footer .official-link{display:none}
+}
 @media print{
-  .return-last{display:none!important}
+  .return-last,.official-link,.mobile-official{display:none!important}
   .doc-page{page-break-after:auto}
   .doc-figure,.table-wrap,.callout{break-inside:avoid}
 }
@@ -852,6 +869,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </div>
   </nav>
   <div class="sidebar-footer">
+    <a class="official-link" data-official-link href="https://qaq360.github.io/ChemDraw-Manual-EN/" target="_blank" rel="noopener" title="在新标签页打开当前阅读位置的英文原文">英文原文 <span aria-hidden="true">↗</span></a>
     <div class="progress-row"><strong>全译进度</strong><span>21 / 21 章</span></div>
     <div class="progress-track"><span style="width:100%"></span></div>
     <div class="small">原书 444 页 · 21 章 136 节<br>全书共 541 幅插图、53 个表格</div>
@@ -866,6 +884,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <div class="breadcrumbs" id="breadcrumbs"></div>
   </div>
   <div class="topbar-actions">
+    <a class="mobile-official" data-official-link href="https://qaq360.github.io/ChemDraw-Manual-EN/" target="_blank" rel="noopener" title="在新标签页打开当前阅读位置的英文原文">英文原文 <span aria-hidden="true">↗</span></a>
     <button class="icon-btn" id="searchTop" type="button" aria-label="搜索文档" title="搜索（Ctrl+K）">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
     </button>
@@ -11179,6 +11198,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   const searchCount = $('#searchCount');
   const mobileQuery = window.matchMedia('(max-width: 960px)');
   let activePage = 'home';
+  let currentReadingAnchor = '';
   let currentTocLinks = [];
   let searchItems = [];
   let searchIndex = -1;
@@ -11233,6 +11253,32 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     const parts = raw.split('/');
     const page = pageMap[parts[0]] ? parts[0] : 'home';
     return { page, anchor: parts[1] || '' };
+  }
+
+  const officialLinks = $$('[data-official-link]');
+  const EN_BASE = 'https://qaq360.github.io/ChemDraw-Manual-EN/';
+  function updateOfficialLink(page, anchor){
+    let href = EN_BASE;
+    if (page && page !== 'home') {
+      const root = pageMap[page];
+      const el = anchor ? document.getElementById(anchor) : null;
+      const validAnchor = el && root && root.contains(el) ? anchor : '';
+      href = EN_BASE + '#/' + page + (validAnchor ? '/' + validAnchor : '');
+    }
+    officialLinks.forEach(a => { if (a.href !== href) a.href = href; });
+  }
+  function readingAnchorFromToc(){
+    if (activePage === 'home') return '';
+    let current = '';
+    for (const link of currentTocLinks) {
+      const el = document.getElementById(link.dataset.anchor);
+      if (el && el.getBoundingClientRect().top <= 128) current = link.dataset.anchor;
+    }
+    const doc = document.documentElement;
+    if (currentTocLinks.length && window.scrollY > 0 && doc.scrollHeight - window.scrollY - window.innerHeight <= 2) {
+      current = currentTocLinks[currentTocLinks.length - 1].dataset.anchor;
+    }
+    return current;
   }
 
   function headingText(el){
@@ -11326,6 +11372,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
   function render(page, anchor='', keepScroll=false, restoreY=null){
     activePage = page;
+    currentReadingAnchor = anchor || '';
+    updateOfficialLink(page, currentReadingAnchor);
     pages.forEach(p => p.classList.toggle('active', p.dataset.page === page));
     buildBreadcrumbs(page, anchor);
     buildToc(page);
@@ -11346,6 +11394,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       }
       syncTocActive(anchor && document.getElementById(anchor) ? anchor : '');
       updateProgress();
+      onScroll();
     });
   }
 
@@ -11480,12 +11529,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     scrollRaf = requestAnimationFrame(() => {
       scrollRaf = null;
       updateProgress();
-      if (activePage === 'home') return;
-      let current = '';
-      for (const link of currentTocLinks) {
-        const el = document.getElementById(link.dataset.anchor);
-        if (el && el.getBoundingClientRect().top <= 128) current = link.dataset.anchor;
-      }
+      if (activePage === 'home') { updateOfficialLink('home', ''); return; }
+      const current = readingAnchorFromToc();
+      currentReadingAnchor = current;
+      updateOfficialLink(activePage, current);
       const activeLink = currentTocLinks.find(l => l.classList.contains('active'));
       if (current && (!activeLink || activeLink.dataset.anchor !== current)) {
         syncTocActive(current);
@@ -11500,6 +11547,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
   backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  officialLinks.forEach(a => {
+    a.addEventListener('focus', () => updateOfficialLink(activePage, currentReadingAnchor));
+  });
 
   const lightbox = $('#lightbox');
   const lightboxHost = $('#lightboxHost');
