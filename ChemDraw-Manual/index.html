@@ -484,7 +484,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 .doc-figure.has-caption{counter-increment:fig}
 .doc-page.plain-figs{counter-reset:fig}
 .figure-img img.tight{max-height:430px;width:auto}
-.doc-page h3[id]{scroll-margin-top:calc(var(--topbar-h) + 26px)}
+.doc-page h3[id],.doc-page h4[id]{scroll-margin-top:calc(var(--topbar-h) + 26px)}
 .doc-page p.lead-sec{color:var(--text-2)}
 .doc-page .small-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:-4px 0 14px}
 .doc-page section[id]{scroll-margin-top:calc(var(--topbar-h) + 20px)}
@@ -1120,22 +1120,22 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p class="lead-sec">本指南描述了ChemDraw中的功能。本指南中描述的某些任务必须与其他软件一起执行。例如，ChemDraw/Excel的说明中描述的任务需要Microsoft Excel。如需帮助，请查阅Microsoft Excel在线帮助或用户指南。</p>
 <h3 id="sec-02-01-h3-1">本指南使用的惯例</h3>
 <p>本指南使用了几种基本惯例，以帮助您快速了解ChemDraw。</p>
-<h4>说明</h4>
+<h4 id="sec-02-01-h4-3">说明</h4>
 <p>说明旨在帮助您浏览菜单和屏幕。菜单项以粗体显示。例如，要打开一个新的绘图模板：</p>
 <p>1. 进入File&gt;Open Templates&gt;Amino Acids.</p>
 <p>此步骤要求您选择文件菜单，选择打开模板（在文件菜单中），然后选择氨基酸（在打开模板子菜单中）。</p>
-<h4>注意事项、提示和警告</h4>
+<h4 id="sec-02-01-h4-7">注意事项、提示和警告</h4>
 <p>本指南使用特定的图标来表示各种类型的信息：</p>
 <div class="callout"><p><span class="callout-label">注意：</span>注释会突出显示重要信息。</p></div>
 <ul><li>提示：提示提供有用、具体且值得了解的信息，作为正文补充。</li>
 <li>警告：警告指出重要信息，如果忽视这些信息，可能会导致数据丢失或其他严重问题。</li></ul>
 <h3 id="sec-02-01-h3-12">附加信息</h3>
 <p>这些资源可帮助您开始使用 ChemDraw：</p>
-<h4>在线帮助</h4>
+<h4 id="sec-02-01-h4-14">在线帮助</h4>
 <p>在 ChemDraw 中，按 <kbd>F1</kbd> 或导航至 <span class="ui-path">Help&gt;Contents.</span></p>
-<h4>工具提示</h4>
+<h4 id="sec-02-01-h4-16">工具提示</h4>
 <p>这是工具的名称或简短描述。要查看工具提示，请指向该工具。工具提示的详细描述可在状态栏中查看。</p>
-<h4>状态栏</h4>
+<h4 id="sec-02-01-h4-18">状态栏</h4>
 <p>请查看 ChemDraw 窗口的左下角区域以获取有用信息，如下所示。</p>
 <figure class="doc-figure has-caption" id="fig-sec-02-01-20">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_481.webp" data-caption="状态栏显示有关实线键的信息。">
@@ -1168,12 +1168,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="callout"><p><span class="callout-label">注意：</span>如果有更新可用，建议立即安装。</p></div>
 <h3 id="sec-02-01-h3-44">故障排除</h3>
 <p>本部分描述了您可以采取的措施以优化 Revvity 桌面应用程序的整体性能，以及当使用 Revvity 软件产品时计算机崩溃时的应对步骤。</p>
-<h4>性能</h4>
+<h4 id="sec-02-01-h4-46">性能</h4>
 <p>以下是优化 ChemDraw 应用程序性能的一些方法：</p>
 <ul><li>在系统控制面板的“Performance”选项卡中，为应用程序分配更多的处理器时间。</li>
 <li>增加物理内存。内存越多，ChemDraw 应用程序使用虚拟内存访问硬盘的次数就越少。</li>
 <li>增加虚拟内存（VM）。虚拟内存通过允许硬盘空间被用作RAM来扩展RAM。然而，应用程序与硬盘之间交换数据的时间比使用物理RAM要慢。</li></ul>
-<h4>应用程序和驱动程序</h4>
+<h4 id="sec-02-01-h4-51">应用程序和驱动程序</h4>
 <p>与大多数复杂的软件应用程序一样，可能会出现某些特殊情况导致ChemDraw无法响应。以下是一些建议的步骤，帮助您解决软件和驱动程序问题。</p>
 <p>1. 重启Windows并尝试重现问题。如果问题再次出现，请继续以下步骤。</p>
 <p>2. 最常见的冲突涉及视频驱动程序、打印机驱动程序、屏幕保护程序和病毒防护。如果您需要联系我们，请务必说明您使用的驱动程序类型和版本。</p>
@@ -1246,7 +1246,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p class="lead-sec">文档是一个用于创建和编辑结构的工作区。一个文档可以包含多页，也可以只有一页。</p>
 <h3 id="sec-03-04-h3-1">创建文档</h3>
 <p>您可以使用默认设置或使用带有自定义设置的样式表来创建新文档。要创建文档，请导航至File&gt;New Document。</p>
-<h4>使用样式</h4>
+<h4 id="sec-03-04-h4-3">使用样式</h4>
 <p>要使用不同的样式表或文具页创建新文档：</p>
 <p>1. 导航到 <span class="ui-path">File&gt;Open Style Sheets.</span></p>
 <p>2. 从列表中选择一个样式表。</p>
@@ -1268,7 +1268,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>2. 从关键词列表中选择一个关键词，或者添加自己的关键词。</p>
 <p>3. 要添加关键词：a. 从关键词列表中选择“添加新标注”。添加新标注对话框将出现。b. 在关键词文本字段中输入关键词。c. 在内容文本字段中输入适用于该文档的备注，然后点击添加。</p>
 <p>4. 点击确定。</p>
-<h4>删除关键词</h4>
+<h4 id="sec-03-04-h4-25">删除关键词</h4>
 <p>当您删除一个关键词时，该关键词的注释也会被删除。</p>
 <p>1. 在“标注”对话框中，从关键词列表中选择该关键词。</p>
 <p>2. 点击“删除”。要删除文档中的所有关键词，请点击“全部删除”。当提示确认时，请点击“是”。</p>
@@ -1298,7 +1298,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>2. 输入描述并点击“确定”。</p>
-<h4>默认文件格式</h4>
+<h4 id="sec-03-04-h4-51">默认文件格式</h4>
 <p>1. 导航到 <span class="ui-path">File&gt;Preferences</span>…，将出现“偏好设置”对话框。</p>
 <p>2. 点击“打开/保存”标签页。</p>
 <p>3. 在“保存文件”部分选择“使用默认文件格式”复选框，并从列表中选择一种格式。</p>
@@ -1338,7 +1338,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_514.webp" width="734" height="237" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>删除文档属性</h4>
+<h4 id="sec-03-04-h4-83">删除文档属性</h4>
 <p>您也可以选择删除已过时或不再需要的文档属性。</p>
 <p>要删除文档属性：</p>
 <p>1. 选择要删除的文档属性。</p>
@@ -1349,7 +1349,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>所选文档属性将被删除。</p>
-<h4>排序</h4>
+<h4 id="sec-03-04-h4-90">排序</h4>
 <p>您可以根据任何字段对文档属性进行排序。要排序，请点击所需的字段名称。字段名称右侧的小三角形表示排序顺序（升序/降序）。</p>
 <figure class="doc-figure plain" id="fig-sec-03-04-92">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_518.webp" data-caption="">
@@ -1510,7 +1510,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h2>查看绘图</h2>
 <h3 id="sec-04-06-h3-0">放大</h3>
 <p class="lead-sec">放大功能可以改变绘图的大小，而不改变其尺寸。您可以选择放大下拉列表中的值，或者输入1%到999%之间的任意值。</p>
-<h4>放大</h4>
+<h4 id="sec-04-06-h4-2">放大</h4>
 <p>1. 在放大图纸时，选择一个要保持在视野中的对象。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>如果您没有选择任何对象，最后绘制的对象将作为放大的中心点。</p></div>
 <p>2. 选择以下选项之一：</p>
@@ -1522,7 +1522,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-04-06-h3-11">尺子</h3>
 <p>使用尺子将对象定位在参考点一定距离处，或创建近似大小的对象。</p>
 <p>要设置尺子单位，请前往 <span class="ui-path">File&gt;Preferences</span>… 并选择“General”选项卡。</p>
-<h4>显示标尺</h4>
+<h4 id="sec-04-06-h4-14">显示标尺</h4>
 <p>要切换尺子的显示与隐藏，请前往 <span class="ui-path">View&gt;Show Rulers.</span></p>
 <p>当您移动指针时，每条尺子上会出现指示线，显示指针的位置。</p>
 <figure class="doc-figure has-caption" id="fig-sec-04-06-17">
@@ -1538,12 +1538,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要切换十字线开关，请前往 <span class="ui-path">View&gt;Show Crosshair.</span></p>
 <p>为了帮助您对齐对象，十字线包含从每个轴的主要刻度标记延伸出的网格线。</p>
 <p>您还可以使用十字线显示标尺，以查看十字线轴上每个刻度对应的单位测量值。</p>
-<h4>移动十字线</h4>
+<h4 id="sec-04-06-h4-25">移动十字线</h4>
 <p>1. 将光标移动到十字线轴相交的位置。</p>
 <p>光标会在十字线的中心附近变成箭头。</p>
 <p>2. 点击并拖动十字线。</p>
 <p>若要将十字线限制在 X 或 Y 方向移动，请按住 <kbd>Shift</kbd> 拖动十字线。</p>
-<h4>定位对象</h4>
+<h4 id="sec-04-06-h4-30">定位对象</h4>
 <p>要使用十字线对齐两个或多个对象，请执行以下操作：</p>
 <p>1. 移动十字线轴，并将其与对象对齐。</p>
 <p>2. 选择一个对象，并将其拖动至与十字准线的任一轴或网格线对齐。</p>
@@ -1567,10 +1567,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>表格将出现在文档窗口中。</p>
-<h4>调整表格大小</h4>
+<h4 id="sec-04-07-h4-9">调整表格大小</h4>
 <p>要调整行或列的大小，使用表格工具点击并拖动边框。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>若要按比例调整表格中的所有行和列，点击并拖动表格的顶部和左侧边框。</p></div>
-<h4>自定义边框</h4>
+<h4 id="sec-04-07-h4-12">自定义边框</h4>
 <p>要自定义表格的边框：</p>
 <p>1. 选中表格工具后，右键点击一个边框。</p>
 <p>2. 在上下文菜单中点击“边框”。此时将出现“表格边框”对话框。</p>
@@ -1681,7 +1681,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 导航到File&gt; Preferences…此时会出现“偏好设置”对话框。</p>
 <p>2. 点击“打开/保存”标签页。</p>
 <p>在“打开文件”部分点击“使用默认文件格式”，然后选择文件格式。</p>
-<h4>立体标志配置选项</h4>
+<h4 id="sec-05-01-h4-21">立体标志配置选项</h4>
 <p>现在您可以选择显示分子的手性立体标记，而不是绝对立体标记。要执行此操作，请勾选“显示”</p>
 <p>在偏好设置对话框的“构建/显示”选项卡中，用手性替代Abs选项。</p>
 <figure class="doc-figure plain" id="fig-sec-05-01-24">
@@ -1822,7 +1822,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_589.webp" width="627" height="528" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<ul><li>固定长度 - 限制绘制的键长度符合您指定的长度。当使用<a class="xref" href="#/ch-07/sec-07-07">清理结构</a>命令时，也会调整首选的键长度。请参阅“绘制固定长度键”和“附着点”。</li>
+<ul><li>固定长度 - 限制绘制的键长度符合您指定的长度。当使用<a class="xref" href="#/ch-07/sec-07-07">清理结构</a>命令时，也会调整首选的键长度。请参阅<a class="xref" href="#/ch-07/sec-07-01-h4-118">绘制固定长度键</a>和“附着点”。</li>
 <li>键距 - 设置双键或三键之间线的距离。该距离可以设置为：</li>
 <li>键长百分比（范围在1到100之间）。如果使用不同的键长，这允许进行比例性的间隔设置。</li></ul>
 <figure class="doc-figure plain" id="fig-sec-05-03-21">
@@ -1833,7 +1833,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>您在文档指定单位中选择的绝对值。</li>
 <li>粗线宽 - 设置绘制粗体和楔形键时使用的线宽。粗线宽设置必须大于线宽设置。楔形键的末端长度为粗线宽的1.5倍。</li>
 <li>线宽 - 设置图形中所有键、线和箭头的宽度。</li>
-<li>边距宽度 - 更改包围所有原子标签的间距，这将擦除与其相连的键的部分内容。边距宽度也决定了键交叉处前键周围的空白空间。请参阅“键交叉”。</li>
+<li>边距宽度 - 更改包围所有原子标签的间距，这将擦除与其相连的键的部分内容。边距宽度也决定了键交叉处前键周围的空白空间。请参阅<a class="xref" href="#/ch-07/sec-07-01-h4-106">键交叉</a>。</li>
 <li>虚线间距 - 设置用于绘制虚线-楔形键、虚线键、短划线键、短划线箭头或短划线曲线时使用的虚线之间的间距。</li></ul>
 <figure class="doc-figure plain" id="fig-sec-05-03-27">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_596.webp" data-caption="">
@@ -1843,7 +1843,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>链角 - 设置由无环链工具创建的键或被<a class="xref" href="#/ch-07/sec-07-07">清理结构</a>命令修改的键之间的角度（范围从1到179度）。请参阅“链”和“附着点”。</li>
 <li>单位 - 在“对象设置”对话框中设置使用的单位，可以是厘米、英寸、点或派卡。</li>
 <li>原子和键指示符 - 设置要显示的指示符。请参阅<a class="xref" href="#/ch-09/sec-09-04">原子编号</a>。</li></ul>
-<h4>配置文档</h4>
+<h4 id="sec-05-03-h4-31">配置文档</h4>
 <p>1. 导航至File&gt;Document Settings.</p>
 <p>2. 点击“绘图”选项卡并配置设置。</p>
 <p>3. 点击“确定”。</p>
@@ -1858,7 +1858,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_603.webp" width="546" height="352" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>配置对象</h4>
+<h4 id="sec-05-03-h4-42">配置对象</h4>
 <p>要为所选对象配置绘图设置：</p>
 <p>1. 选择该对象。</p>
 <p>2. 导航至Object&gt;Object Settings。</p>
@@ -1887,14 +1887,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>风格（字体和基线风格）</li>
 <li>行距</li>
 <li>对齐方式</li></ul>
-<h4>设置字体参数</h4>
+<h4 id="sec-05-03-h4-67">设置字体参数</h4>
 <p>在文档设置对话框中更改文本格式仅影响当前文档。您也可以通过对象设置对话框、文本菜单或样式工具栏来更改单个对象的设置。</p>
 <p>要编辑标题和原子标签的文档文本设置：</p>
 <p>1. 点击File&gt;Document Settings.</p>
 <p>2. 在文档设置对话框中，点击“文本标题”或<a class="xref" href="#/ch-17/sec-17-01-h3-9">原子标签</a>。</p>
 <p>3. 根据需求更改设置。相关选项将在以下章节中说明。</p>
 <p>4. 点击“确定”。格式将应用于当前文档。</p>
-<h4>设置基准样式</h4>
+<h4 id="sec-05-03-h4-74">设置基准样式</h4>
 <p>您可以指定这些基准样式：</p>
 <figure class="doc-figure plain" id="fig-sec-05-03-76">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_609.webp" data-caption="">
@@ -1906,14 +1906,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>下标 - 使文本大小减少约25%，并降低基准线。</li>
 <li>公式 - 按适合多数化学式的方式格式化，即数字显示为下标；但字母需手动改为大写。</li></ul>
 <p>您还可以将多种样式应用到单个标题的不同部分。</p>
-<h4>样式指示符</h4>
+<h4 id="sec-05-03-h4-82">样式指示符</h4>
 <p>在文档窗口中选择任意文本，然后导航到Text&gt;Style以查看已应用的样式。勾选标记表示该样式适用于所有选中的文本；破折号表示该样式仅适用于部分选中的文本。</p>
-<h4>指定行间距</h4>
+<h4 id="sec-05-03-h4-84">指定行间距</h4>
 <p>您可以指定以下类型的行间距：</p>
 <ul><li>自动 - 根据标题中最高字符的高度来保持一致的文本行间距。这是默认的行间距。</li>
 <li>可变 - 根据每行的最高字符和最低下伸字符来设置不同的文本行间距。</li>
 <li>固定 - 使用您指定的间距来保持一致的行间距。</li></ul>
-<h4>对齐文本</h4>
+<h4 id="sec-05-03-h4-89">对齐文本</h4>
 <p>您可以按需要对齐标题和原子标签的文本。可用选项取决于您是在对齐标题还是原子标签。可在“对象设置”对话框中应用设置。</p>
 <p>要打开对象设置对话框：</p>
 <p>1. 选择一个标题或原子标签。</p>
@@ -1965,7 +1965,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_618.webp" width="235" height="125" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>更改默认格式</h4>
+<h4 id="sec-05-03-h4-120">更改默认格式</h4>
 <p>每个新的标题或原子标签都使用默认文档设置，包括字体、字体大小和标题及原子标签的样式。</p>
 <p>您可以通过以下方式更改格式：</p>
 <ul><li>更改当前文档中后续绘图的文档设置。</li>
@@ -2008,7 +2008,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 前往 <span class="ui-path">File&gt;Apply Document Settings from&gt;Other</span>。将出现选择文档对话框。</p>
 <p>2. 打开相应的文件夹并选择一个文档或样式表。</p>
 <p>3. 点击“打开”。</p>
-<h4>应用对象设置</h4>
+<h4 id="sec-05-03-h4-163">应用对象设置</h4>
 <p>您可以将其他文档中的设置应用到当前文档中选定的对象上。您可以将所选设置应用到选定的对象，或者应用到当前文档中所有新绘制的对象。</p>
 <p>应用对象设置：</p>
 <p>1. 选择该对象。</p>
@@ -2016,7 +2016,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>3. 执行以下操作之一：</p>
 <ul><li>仅针对选定的对象，点击“否”。</li>
 <li>针对选定的对象以及您绘制的所有新对象，点击“是”。</li></ul>
-<h4>生物聚合物设置</h4>
+<h4 id="sec-05-03-h4-171">生物聚合物设置</h4>
 <p>您可以指定序列和残基在整个文档还是特定序列中的显示方式，具体方法如下：</p>
 <ul><li>对于整个文档，请前往 <span class="ui-path">File&gt;Document Settings</span>，并选择生物聚合物显示选项卡。</li>
 <li>对于某个对象，请使用“对象设置”对话框。</li></ul>
@@ -2038,7 +2038,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>Custom location folder &gt; ChemDraw Items &gt; Hotkeys.xml</p>
 <div class="callout"><p><span class="callout-label">注意：</span>最安全的方式是从自定义安装路径编辑 Hotkeys.xml 文件，而不是从默认安装路径进行编辑。因为从默认安装路径编辑 Hotkeys.xml 可能会影响整个 ChemDraw 软件包的内容。</p></div>
 <p>文件中的热键按对象类型进行组织：</p>
-<ul><li>“Atom”：修改原子的热键。</li>
+<ul><li><a class="xref" href="#/ch-14/sec-14-05-h4-6">Atom</a>：修改原子的热键。</li>
 <li>“Bond”：修改键的热键。</li>
 <li>&quot;AA1&quot;: 设置单个字母氨基酸标签的热键。</li>
 <li>“DNA”：设置DNA序列标签的热键。</li>
@@ -2046,11 +2046,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>“通用”：选择工具和打开对话框的热键。</li></ul>
 <p>每个热键都采用这种格式进行编码：</p>
 <p>&lt;热键 key=&quot;{key}&quot; 命令=&quot; {command}&quot; 值=&quot;{value}&quot; 描述=&quot; {description}”/&gt;</p>
-<h4>按键</h4>
+<h4 id="sec-05-04-h4-17">按键</h4>
 <p>键是触发命令的键盘按键。您可以将同一个键分配给不同的功能，只要这些功能是为不同的对象类型定义的。例如，‘b’在Atom对象类型中将原子变为硼，在Bond对象类型中将键变为粗体，并且可以在Generic对象类型中分配给苯工具。您可以使用任何键，除了那些硬编码的键：功能键、ENTER、SPACE、BACKSPACE和方向键。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>热键是区分大小写的。例如，您可以在一个对象类型内定义“S”和“s”作为不同的功能。</p></div>
 <p>如果同一对象类型在文件中出现多个相同的键，则靠近文件末尾的键具有优先性。</p>
-<h4>命令</h4>
+<h4 id="sec-05-04-h4-21">命令</h4>
 <p>命令是预定义的命令名称之一。所有可用的命令都在hotkeys.xml文件中描述。</p>
 <p>命令ID是根据对象类型定义的，如下所示：</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-05-04-24">
@@ -2077,7 +2077,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </tbody>
 </table></div>
 <div class="callout"><p><span class="callout-label">注意：</span>您不能向命令列表中添加内容。</p></div>
-<h4>取值</h4>
+<h4 id="sec-05-04-h4-26">取值</h4>
 <p>这是与命令相关的参数值。例如，如果命令是LABELTEXT，则值为显示的标签。如果命令是BONDDISPLAY，则值对应于键显示类型。</p>
 <p>要创建切换至特定工具的热键，请选择TOOLMODE作为命令，并使用以下任何命令名称作为值：</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-05-04-29">
@@ -2108,9 +2108,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </tbody>
 </table></div>
 <div class="callout"><p><span class="callout-label">注意：</span>可用的功能取决于您拥有的 ChemDraw 等级。</p></div>
-<h4>说明</h4>
+<h4 id="sec-05-04-h4-32">说明</h4>
 <p>工具说明解释了每个热键的功能。</p>
-<h4>编辑 Hotkeys.xml 文件</h4>
+<h4 id="sec-05-04-h4-34">编辑 Hotkeys.xml 文件</h4>
 <div class="callout"><p><span class="callout-label">注意：</span>在编辑热键时请确保禁用“智能引号”。</p></div>
 <p>编辑ChemDraw热键：</p>
 <p>1. 在文本编辑器中打开hotkeys.xml文件。</p>
@@ -2254,7 +2254,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>您也可以在样式表中定义/编辑文档属性。有关定义/编辑文档属性的更多信息，请参阅<a class="xref" href="#/ch-03/sec-03-04-h3-55">文档属性</a>。</p>
 <h3 id="sec-05-07-h3-9">发布文件</h3>
 <p>下面的表格包含了许多热门出版物中使用的每个样式表的示例结构。</p>
-<h4>ACS 文档 1996</h4>
+<h4 id="sec-05-07-h4-11">ACS 文档 1996</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">14.4 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2 点</span></div>
@@ -2280,7 +2280,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">单体渲染样式</span><span class="kv-v">“图形”</span></div>
 </div>
 <div class="callout"><p><span class="callout-label">注意：</span>设置与Labeled Monomer样式表相同。不过，除了这些之外，您还可以在此样式表中将HELM单体作为图形单体进行绘制或粘贴。</p></div>
-<h4>Adv. Synth. Catal.</h4>
+<h4 id="sec-05-07-h4-29">Adv. Synth. Catal.</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">17 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2 点</span></div>
@@ -2304,7 +2304,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸大小</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>J.Chin. Chem. Soc.</h4>
+<h4 id="sec-05-07-h4-45">J.Chin. Chem. Soc.</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">18 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2.5点</span></div>
@@ -2328,7 +2328,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸大小</span></div>
 <div class="kv-item"><span class="kv-k">缩小比例</span><span class="kv-v">（%）：80</span></div>
 </div>
-<h4>J. Mol. Mod. (1栏)</h4>
+<h4 id="sec-05-07-h4-61">J. Mol. Mod. (1栏)</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">14.4 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2 点</span></div>
@@ -2352,7 +2352,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸大小</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>新文件</h4>
+<h4 id="sec-05-07-h4-77">新文件</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">30磅</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2 点</span></div>
@@ -2376,7 +2376,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸或A4尺寸（根据选择）</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>新幻灯片</h4>
+<h4 id="sec-05-07-h4-93">新幻灯片</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">30磅</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">4点</span></div>
@@ -2400,7 +2400,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸大小</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>Phytomedicine</h4>
+<h4 id="sec-05-07-h4-109">Phytomedicine</h4>
 <p>固定长度：20点</p>
 <figure class="doc-figure plain" id="fig-sec-05-07-111">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_671.webp" data-caption="">
@@ -2422,7 +2422,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸大小</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>RSC</h4>
+<h4 id="sec-05-07-h4-125">RSC</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">0.43厘米</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">0.056厘米</span></div>
@@ -2444,7 +2444,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>绘图区域（宽度 x 高度）：8.9厘米 x 25.4厘米（1列）；19厘米 x 27.7厘米</p>
 <p>页面尺寸：美国信纸大小</p>
 <p>减少比例（%）：100</p>
-<h4>Science of Synthesis</h4>
+<h4 id="sec-05-07-h4-141">Science of Synthesis</h4>
 <p>固定长度：17 点</p>
 <p>粗线宽：2 点</p>
 <p>线宽：0.8 点</p>
@@ -2467,7 +2467,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>厘米</p>
 <p>页边距：A4</p>
 <p>减少比例（%）：100</p>
-<h4>Synthesis, Synlett</h4>
+<h4 id="sec-05-07-h4-158">Synthesis, Synlett</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">17 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2 点</span></div>
@@ -2491,7 +2491,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页边距</span><span class="kv-v">A4</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>Verlag Helvetica Chimica Acta</h4>
+<h4 id="sec-05-07-h4-174">Verlag Helvetica Chimica Acta</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">17 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2.9 点</span></div>
@@ -2515,7 +2515,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页面尺寸</span><span class="kv-v">美国信纸大小</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>Wiley文档</h4>
+<h4 id="sec-05-07-h4-190">Wiley文档</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">17 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2.6 点</span></div>
@@ -2539,7 +2539,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">页边距</span><span class="kv-v">A4</span></div>
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
-<h4>标记单体</h4>
+<h4 id="sec-05-07-h4-206">标记单体</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">14.4 点</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">2 点</span></div>
@@ -2564,7 +2564,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">减少比例（%）</span><span class="kv-v">100</span></div>
 </div>
 <div class="callout"><p><span class="callout-label">注意：</span>设置与 ACS 文档 1996 样式表相同。然而，在 ACS 文档 1996 样式表中，可以绘制或粘贴 HELM 单体作为图形单体。</p></div>
-<h4>深色模式</h4>
+<h4 id="sec-05-07-h4-223">深色模式</h4>
 <div class="kv-list">
 <div class="kv-item"><span class="kv-k">固定长度</span><span class="kv-v">0.2 英寸</span></div>
 <div class="kv-item"><span class="kv-k">粗线宽</span><span class="kv-v">0.0378 英寸</span></div>
@@ -2753,7 +2753,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>重新用于长出“直链甲基”</td><td>1</td></tr>
 <tr><td>重新用于长出“羰基”</td><td>2</td></tr>
 <tr><td>重新用于长出“苯基”</td><td>3</td></tr>
-<tr><td>重新用于长出“楔形键”</td><td>4</td></tr>
+<tr><td>重新用于长出<a class="xref" href="#/ch-07/sec-07-01-h4-46">楔形键</a></td><td>4</td></tr>
 <tr><td>重新用于长出“虚线-楔形键”</td><td>5</td></tr>
 <tr><td>重新用于长出“环己基”</td><td>6</td></tr>
 <tr><td>重新用于长出“亚甲基”</td><td>8</td></tr>
@@ -2989,26 +2989,26 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
   <figcaption>通过拖动添加键</figcaption>
 </figure>
-<h4>双键</h4>
+<h4 id="sec-07-01-h4-8">双键</h4>
 <p>有五种方式可以绘制双键：</p>
 <ul><li>使用双键工具绘制键。</li>
 <li>在现有的单键上绘制单键。</li>
 <li>使用任何键或选择工具，指向一个现有的键并输入‘2’。参见<a class="xref" href="#/ch-06">快捷键与热键</a>。</li>
 <li>右键点击任何键，在上下文菜单中选择 Double&gt;Plain。</li>
 <li>使用单键工具，对任何单键击一次即可将其变为双键。后续点击将重新定位代表键的两条线。</li></ul>
-<h4>双键（任一）</h4>
+<h4 id="sec-07-01-h4-15">双键（任一）</h4>
 <p>双键（任一）或交叉双键表示未指定的双键构型，或不同构型的混合。</p>
 <p>要绘制双键（任一），请使用双键（任一）工具</p>
 <p>从“多重键”工具栏中选择，或者：</p>
 <p>1. 使用波浪键工具绘制键。</p>
 <p>2. 点击键的中心创建双键。</p>
 <p>3. 再次点击创建双键（任一）。</p>
-<h4>三键</h4>
+<h4 id="sec-07-01-h4-22">三键</h4>
 <p>有三种方法可以绘制三键：</p>
 <ul><li>使用三键工具绘制键。</li>
 <li>使用实线键、虚线键或粗体键工具，从现有双键的一端拖动到另一端。</li>
 <li>使用任何键或选择工具，指向一个现有键并在键盘上输入‘3’。</li></ul>
-<h4>四键</h4>
+<h4 id="sec-07-01-h4-27">四键</h4>
 <p>有三种方法可以绘制四键：</p>
 <ul><li>使用四键工具绘制键。</li>
 <li>使用实线键、虚线键或粗体键工具，从现有三键的一端拖动到另一端。</li>
@@ -3018,7 +3018,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>2. 从现有四键的一端拖到另一端。</p>
 <p>您也可以通过右键点击键，从上下文菜单中选择键类型，使用键属性对话框，或使用热键来绘制多个键。请参阅<a class="xref" href="#/ch-15/sec-15-04">键属性</a>。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>要降低键级，选择擦除工具并点击该键。</p></div>
-<h4>配位键</h4>
+<h4 id="sec-07-01-h4-37">配位键</h4>
 <p>配位键是一种特定类型的共价键，其中形成键的原子之间共享的电子对仅由其中一个原子提供。提供电子对的原子被称为“供体”，而不提供电子但对共享该电子对的原子则称为“受体”。</p>
 <p>绘制配位键：</p>
 <p>1. 选择配位键工具。</p>
@@ -3027,15 +3027,15 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要改变配位键的方向：</p>
 <ul><li>使用配位键工具点击该键。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>虚线（配位）键在功能上等同于配位键，在分析时显示相同的价态、分子式和分子量。</p></div>
-<h4>楔形键</h4>
+<h4 id="sec-07-01-h4-46">楔形键</h4>
 <p>要绘制楔形键：</p>
 <p>1. 点击其中一个楔形键工具。</p>
 <p>2. 从楔形键的窄端拖到宽端。</p>
 <p>楔形键在文档窗口中以固定的方向绘制。</p>
 <p>要改变楔形键的方向：</p>
-<ul><li>使用“楔形键”工具点击键。</li></ul>
+<ul><li>使用<a class="xref" href="#/ch-07/sec-07-01-h4-46">楔形键</a>工具点击键。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>ChemDraw 将虚线-楔形键视为窄端位于屏幕平面内，宽端位于平面后方。</p></div>
-<h4>氢键</h4>
+<h4 id="sec-07-01-h4-54">氢键</h4>
 <p>氢键是一种特殊的键型，由显式的氢原子与受体原子之间形成。</p>
 <p>要绘制氢键：</p>
 <p>1. 在主工具栏中选择“点/虚线键”工具，然后选择“氢键（点键）”。</p>
@@ -3048,22 +3048,22 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-07-01-h3-64">改变键</h3>
 <div class="callout"><p><span class="callout-label">注意：</span>无法将任何现有键改为氢键。</p></div>
 <p>您可以通过以下方式改变键：</p>
-<ul><li>改变键类型</li>
+<ul><li><a class="xref" href="#/ch-07/sec-07-01-h4-71">改变键类型</a></li>
 <li>改变键的排列和方向</li>
-<li>移动原子</li>
+<li><a class="xref" href="#/ch-07/sec-07-01-h4-94">移动原子</a></li>
 <li>分层键</li></ul>
-<h4>改变键类型</h4>
+<h4 id="sec-07-01-h4-71">改变键类型</h4>
 <p>使用以下方法之一将单个键从一种类型转换为另一种类型：</p>
 <ul><li>选择键工具并点击现有的键</li>
 <li>右键点击并从上下文菜单中选择新类型</li>
 <li>使用热键。请参见<a class="xref" href="#/ch-06">快捷键与热键</a>。</li></ul>
-<h4>更改双键</h4>
+<h4 id="sec-07-01-h4-76">更改双键</h4>
 <p>要将一种类型的双键转换为另一种类型：</p>
 <p>1. 选择粗键、虚线键或实线键工具。</p>
 <p>2. 点击双键。</p>
 <p>双键将变为新键类型。双键中的其中一个键始终为实线或虚线键。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>如果使用虚线键工具再次点击互变异构键（实线/虚线），就会创建一个芳香双键（虚线/虚线）。</p></div>
-<h4>对齐双键</h4>
+<h4 id="sec-07-01-h4-82">对齐双键</h4>
 <p>双键可以相对于其他键有三种对齐方式——在上方、在下方和居中。</p>
 <figure class="doc-figure plain" id="fig-sec-07-01-84">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_745.webp" data-caption="">
@@ -3087,19 +3087,19 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>2. 要更改对齐方式，请执行以下操作之一：</p>
 <ul><li>点击双键的中心点。</li>
 <li>右键点击，在上下文菜单中选择“键位置”，然后选择相应的对齐方式。</li></ul>
-<h4>移动原子</h4>
+<h4 id="sec-07-01-h4-94">移动原子</h4>
 <p>要移动结构中的原子，请使用选择工具点击并拖动它。要移动结构中两个相连的原子，请点击并拖动它们之间的键。</p>
 <p>移动单个原子：</p>
 <p>1. 点击选择工具。</p>
 <p>2. 指向您想要移动的原子。原子上会出现一个高亮框。</p>
 <p>3. 按住 <kbd>SHIFT</kbd> 拖动原子。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>您也可以使用选择工具移动原子。请参阅<a class="xref" href="#/ch-07/sec-07-06-h3-240">移动对象</a>。</p></div>
-<h4>减少环的大小</h4>
+<h4 id="sec-07-01-h4-101">缩小环大小</h4>
 <p>您可以减少环中的原子数量。例如，可以将环己烷转换为环戊烷。</p>
-<p>要减少环的大小，请执行以下操作之一：</p>
+<p>要缩小环的大小，请执行以下操作之一：</p>
 <ul><li>使用选择工具，点击并拖动。</li>
 <li>使用键工具，指向一个原子，按住 <kbd>SHIFT</kbd> 并拖动。当一个原子位于另一个原子正上方时松开鼠标，此时两个原子之间的键就会消失。</li></ul>
-<h4>键交叉</h4>
+<h4 id="sec-07-01-h4-106">键交叉</h4>
 <p>当一条键与另一条键交叉时，可以指定哪条键在前方。位于后方的键会有一小段被截断，从而清楚显示哪条键在前方。</p>
 <p>要将对象移动到最前面位置：</p>
 <p>1. 选择要移动到最前面的对象。</p>
@@ -3115,17 +3115,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>默认情况下，ChemDraw绘制出具有固定键长和键角的结构。这些长度和角度的值由特定文档类型的设置决定。更多信息请参阅<a class="xref" href="#/ch-05/sec-05-07">文档设置</a>。</p>
 <p>不过，您可以调整行为设置，从而不必受到固定形状和角度的限制。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>为了抑制固定长度和固定角度，在拖动键时按下ALT键。</p></div>
-<h4>绘制固定长度键</h4>
+<h4 id="sec-07-01-h4-118">绘制固定长度键</h4>
 <p>绘制长度固定的键：</p>
 <p>1. 导航至 <span class="ui-path">Object&gt;Fixed Lengths</span>，确保固定长度旁边有勾选标记。</p>
 <p>2. 使用任意键工具绘制化学键。</p>
-<h4>绘制固定角度键</h4>
+<h4 id="sec-07-01-h4-122">绘制固定角度键</h4>
 <p>键角通常被设定为默认的120度链角，或者限制在15度递增的角度范围内。</p>
 <p>绘制固定角度键：</p>
 <p>1. 导航到 <span class="ui-path">Object&gt;Fixed Angles</span>，确保固定角度旁边有勾选标记。</p>
 <p>2. 使用任意键工具绘制化学键。</p>
 <p>新结构中的键以标准120°角度排列。</p>
-<h4>更改固定值</h4>
+<h4 id="sec-07-01-h4-128">更改固定值</h4>
 <p>默认情况下，键长为0.4176英寸，链中的键角为120°。</p>
 <p>更改固定值：</p>
 <p>1. 进入 <span class="ui-path">File&gt;Document Settings</span>，然后点击“绘图”类别。</p>
@@ -3166,12 +3166,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>更改氧化态 - 使用原子的符号，在文档窗口中点击该原子。</li>
 <li>更换为其他原子 - 选择周期表中的新原子，然后点击您想要修改的绘图中的原子。</li>
 <li>编辑标签 - 可以使用文本工具编辑原子标签。选中文本后，点击周期表中的符号，被高亮的文本即会被替换。</li></ul>
-<h4>复制原子标签</h4>
+<h4 id="sec-07-02-h4-17">复制原子标签</h4>
 <p>可以使用文本工具复制原子标签。</p>
 <p>1. 点击文本工具。</p>
 <p>2. 为单个原子添加标签。</p>
 <p>3. 使用文本工具，按‘Alt’键并点击另一个原子。</p>
-<h4>删除标签</h4>
+<h4 id="sec-07-02-h4-22">删除标签</h4>
 <p>要删除原子标签，请执行以下操作之一：</p>
 <ul><li>选择擦除工具并点击原子标签。</li>
 <li>当选择了选择、键或环工具时，指向原子标签并按<kbd>Backspace</kbd>或<kbd>Delete</kbd>键。注意，如果原子被标记，按<kbd>Backspace</kbd>或<kbd>Delete</kbd>键会删除标记，但不会删除原子。若要同时删除原子，请再次按<kbd>Delete</kbd>键以删除未标记的原子。</li></ul>
@@ -3218,7 +3218,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_770.webp" width="125" height="144" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>文本着色</h4>
+<h4 id="sec-07-03-h4-32">文本着色</h4>
 <p>您可以在输入标题和原子标签之前或之后对其进行着色，既可以整体着色也可以部分着色。</p>
 <p>要给标题或原子标签着色：</p>
 <p>1. 选择文本工具。</p>
@@ -3241,11 +3241,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要同时给多个标题或原子标签着色：</p>
 <p>1. 使用选择工具选择这些标题或标签。</p>
 <p>2. 从颜色菜单中选择一种颜色。</p>
-<h4>标题宽度</h4>
+<h4 id="sec-07-03-h4-47">标题宽度</h4>
 <p>要编辑标题的宽度：</p>
 <p>1. 使用文本工具选择标题。标题右侧会出现一个调整大小手柄。</p>
 <p>2. 拖动调整大小手柄以改变标题的宽度。</p>
-<h4>关于字体</h4>
+<h4 id="sec-07-03-h4-51">关于字体</h4>
 <p>ChemDraw使用您计算机上安装的字体。如果一个ChemDraw文档中包含特定计算机上没有的字体，它们会被替换为可用的字体。</p>
 <h3 id="sec-07-03-h3-53">字符映射表</h3>
 <p>悬浮的字符映射表窗口可以显示任何字体下的256个ASCII字符。默认字体为Symbol。</p>
@@ -3261,7 +3261,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-07-03-h3-60">热键</h3>
 <p>热键是键盘上与特定原子标签关联的按键。使用ChemDraw热键可以快速为原子标记并应用原子属性。ChemDraw项目文件夹中的Hotkeys.xml文件包含了由</p>
 <p>ChemDraw提供的热键。可以通过在文本编辑器中编辑此文件来添加或更改热键。</p>
-<h4>使用热键</h4>
+<h4 id="sec-07-03-h4-63">使用热键</h4>
 <p>使用热键，您可以用一次按键为结构添加功能基团。例如，将叔丁基添加到烃链的末尾：</p>
 <p>1. 绘制链状结构。</p>
 <p>2. 将光标悬停在希望放置功能基团的位置。</p>
@@ -3287,11 +3287,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>昵称是一种字母数字缩写，代表一个子结构。对于绘制大型结构或重复使用类似特征的结构来说，昵称非常有用。</p>
 <p>请注意，您可以为结构特征分配昵称。您还可以为昵称分配热键，之后可以方便地将其作为添加昵称到绘图中的快捷方式。有关定义昵称的更多信息，请参阅</p>
 <p><a class="xref" href="#/ch-09/sec-09-10">定义昵称</a>。</p>
-<h4>使用昵称</h4>
+<h4 id="sec-07-03-h4-81">使用昵称</h4>
 <p>使用昵称，您可以添加官能团的简称作为原子标签或标签的一部分。当原子被标记为昵称时，扩展结构的化学意义仍然保留。</p>
 <p>常用的昵称，如Me、Et和Ph存储在您的ChemDraw Items文件夹中。您可以编辑或删除此列表中的昵称。</p>
 <p>您可以为昵称分配热键。例如，热键&lt;4&gt;用“Ph”标记一个原子，代表苯基。</p>
-<h4>应用昵称</h4>
+<h4 id="sec-07-03-h4-85">应用昵称</h4>
 <p>您可以直接输入昵称，或者从昵称列表中选择。有关定义昵称的更多信息，请参见</p>
 <p><a class="xref" href="#/ch-09/sec-09-10">定义昵称</a>。</p>
 <p>使用昵称标记原子：</p>
@@ -3356,7 +3356,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>选择添加新关键词。</li></ul>
 <p>4. 在内容文本字段中，输入适用于该对象或绘图的备注（注释）。</p>
 <p>5. 点击确定。</p>
-<h4>删除关键词</h4>
+<h4 id="sec-07-03-h4-130">删除关键词</h4>
 <p>当您删除一个关键词时，该关键词的所有备注（注释）也会被删除。</p>
 <p>1. 在注释对话框中，从关键词列表中选择该关键词。</p>
 <p>2. 点击删除关键词。</p>
@@ -3365,7 +3365,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>您可以指定每次使用 ChemDraw 时标题和标签的显示方式。您指定的更改在整个应用程序中均有效。导航至 <span class="ui-path">File&gt;Preferences</span>…，然后点击“构建/显示”选项卡。然后，从以下选项中选择：</p>
 <ul><li>自动原子标签对齐 - 原子标签的对齐方式会根据附着于原子标签上的键的位置进行调整。例如，水平键左端的‘CH3’会变为‘H3C’。</li>
 <li>自动修正原子标签中的氢元素 - 在您修改绘图时，会自动添加或删除原子标签中的氢元素以保留标准价态。例如，如果您将乙烷中的键级增加以得到乙烯，‘CH3’会变为‘CH2’。</li></ul>
-<h4>设置默认原子标签样式</h4>
+<h4 id="sec-07-03-h4-139">设置默认原子标签样式</h4>
 <p>要设置原子标签的默认字符样式，请进入File&gt;Document设置页面并点击<a class="xref" href="#/ch-17/sec-17-01-h3-9">原子标签</a>。您可以修改字体样式、基线样式，以及是否显示终端碳和隐含氢。</p>
 <figure class="doc-figure plain" id="fig-sec-07-03-141">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_800.webp" data-caption="">
@@ -3381,13 +3381,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>2. 在上下文菜单中点击“对象设置”。对象设置对话框将出现。</p>
 <p>3. 从<a class="xref" href="#/ch-17/sec-17-01-h3-9">原子标签</a>选项卡中，勾选“在终端碳上显示标签”选项。</p>
 <p>要添加或移除终端碳标签，请右键点击原子并选择或取消选择“显示终端碳标签”。</p>
-<h4>化学意义</h4>
+<h4 id="sec-07-03-h4-151">化学意义</h4>
 <p>默认情况下，如果可能的话，标题被视为具有化学意义。例如，如果您创建了一个标签“CH3OH”，您可以将键附加到它上（并且会进行适当的修改），即使您的意图是将其视为一个标签而非分子。此外，其数值也会包含在分析窗口中。具有错误价态的标签会被标记为红色框。</p>
 <p>要移除红色框：</p>
 <p>1. 使用选择工具选择该标签。</p>
 <p>2. 在上下文菜单中右键点击并取消选择<a class="xref" href="#/ch-17">化学解释</a>。</p>
 <p>3. 要激活化学意义，请右键点击标签并选择<a class="xref" href="#/ch-17">化学解释</a>。</p>
-<h4>分析数据</h4>
+<h4 id="sec-07-03-h4-157">分析数据</h4>
 <p>您可以将分析窗口中的属性添加到标题中，如果启用自动更新功能，则您在修改结构时值会随之更新。有关自动更新的更多信息，请参见<a class="xref" href="#/ch-11/sec-11-01-h3-69">自动更新</a>。</p>
 <p>将分析数据添加到标题中：</p>
 <p>1. 右键点击结构，然后从上下文菜单中选择“分析”。</p>
@@ -3410,7 +3410,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>画一个环：</p>
 <p>1. 从主工具栏中选择一个环工具。</p>
 <p>2. 在文档中点击并拖动以定位环的位置。</p>
-<p>如果您使用环工具点击现有结构中的原子或键，该环就会稠合到它上面。您也可以使用热键并环。有关更多信息，请参见<a class="xref" href="#/ch-06">快捷键与热键</a>。您还可以缩小环的大小。有关更多信息，请参见“缩小环大小”。</p>
+<p>如果您使用环工具点击现有结构中的原子或键，该环就会稠合到它上面。您也可以使用热键并环。有关更多信息，请参见<a class="xref" href="#/ch-06">快捷键与热键</a>。您还可以缩小环的大小。有关更多信息，请参见<a class="xref" href="#/ch-07/sec-07-01-h4-101">缩小环大小</a>。</p>
 <h3 id="sec-07-04-h3-6">螺环和长出环</h3>
 <p>默认情况下，使用环工具点击环中的原子会形成螺环连接。但是，如果您在按下</p>
 <p>键盘上的 <kbd>Alt</kbd> 键时点击原子，则会产生长出环。</p>
@@ -3439,7 +3439,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   <figcaption>a) 水平方向；b) 垂直方向。</figcaption>
 </figure>
 <h3 id="sec-07-04-h3-20">芳香结构</h3>
-<h4>离域环</h4>
+<h4 id="sec-07-04-h4-21">离域环</h4>
 <p>您可以使用任何环工具绘制共振离域环，除了环己烷椅式工具。</p>
 <p>1. 点击一个环工具。</p>
 <p>2. 按下CTRL键并拖动或点击在文档窗口中。</p>
@@ -3451,7 +3451,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要在离域环表示和交替单键双键表示之间切换，请前往</p>
 <p><span class="ui-path">Structure&gt;Toggle Aromatic Display.</span></p>
 <p>您还可以定义芳香键显示的默认设置。</p>
-<h4>共振结构</h4>
+<h4 id="sec-07-04-h4-29">共振结构</h4>
 <p>您可以绘制多种版本的环戊二烯或苯：</p>
 <figure class="doc-figure plain" id="fig-sec-07-04-31">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_815.webp" data-caption="">
@@ -3463,7 +3463,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要将方向改变，使第一个绘制的键为单键，请执行以下操作之一：</p>
 <ul><li><kbd>Shift</kbd>+将鼠标从第一个单键的开头拖动到单键的末尾。</li>
 <li><kbd>Shift</kbd>+在文档窗口中点击以绘制固定长度的键。</li></ul>
-<h4>切换芳香显示</h4>
+<h4 id="sec-07-04-h4-37">切换芳香显示</h4>
 <p>芳香结构可以显示为交替的双键和单键或芳香圆圈。可切换此选项。</p>
 <p>芳香性显示选项允许您将芳香结构从交替双键/单键改为芳香圈，反之亦然。操作方法如下：</p>
 <p>1. 选择结构。</p>
@@ -3487,16 +3487,16 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-07-05-h3-3">改变链方向</h3>
 <p>为了在绘制时改变方向，可以使用蛇形链工具，或者在选择非循环工具的情况下按<kbd>Control</kbd>键，同时按照您希望的方向进行绘制。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>在按下<kbd>Control</kbd>键之前，请释放鼠标按钮。</p></div>
-<h4>应用固定长度</h4>
+<h4 id="sec-07-05-h4-6">应用固定长度</h4>
 <p>应用固定长度和固定角度可以创建具有一致键长与键角的结构。固定长度尺寸在绘图设置对话框中设置。固定角度尺寸以15度为单位增加角度。</p>
 <p>当对象菜单中的“固定长度”命令启用（带勾选）时，固定长度用于限制绘制的键长至您指定的长度。这也会调整通过<a class="xref" href="#/ch-07/sec-07-07">清理结构</a>命令修改的结构的首选键长。</p>
 <p>当“固定长度”被启用时，非循环链上的指针可以拖动以相对于X轴形成任意角度。在恒定链长度下，第一个键位及所有后续奇数编号原子的位置取决于您的拖动方向。在释放鼠标按钮之前，可以通过反向拖动来改变这个位置。</p>
 <p>如果禁用固定长度功能，请按住 <kbd>Control</kbd>+<kbd>ALT</kbd> 键以反转链方向。要反转方向，必须启用固定角度功能。</p>
-<h4>固定角度</h4>
+<h4 id="sec-07-05-h4-11">固定角度</h4>
 <p>当启用固定角度功能时，无环链相对于 X 轴的角度限制为 15 度增量。</p>
 <h3 id="sec-07-05-h3-13">向结构添加链</h3>
 <p>要向现有结构添加无环链，请点击结构中的某个原子，然后按方向拖动以绘制链。</p>
-<h4>指定链长</h4>
+<h4 id="sec-07-05-h4-15">指定链长</h4>
 <p>在绘制链之前，请指定其确切长度：</p>
 <p>1. 选择无环链工具。</p>
 <p>2. 点击文档窗口中的现有原子或空白区域。添加链对话框将出现。</p>
@@ -3511,7 +3511,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>您可以使用箭头来显示反应物转化为产物的过程以及电子流动情况。您不仅可以调整箭头的长度和角度，还可以自定义箭头头部宽度和形状。您还可以将箭头从中间拖动以形成任意长度的弧线。当创建弧线时，箭头的角度也会随之改变。</p>
 <p>当您选择套索、选框或箭头工具将鼠标悬停在箭头上时，调整手柄就会出现，例如：</p>
 <p>拖动调整手柄可以更改箭头的长度、角度或形状。当改变箭头的角度时，如果启用了固定角度功能，则只能以15°的倍数为单位进行调整。按住<kbd>Alt</kbd>键即可拖动到任意角度。您也可以通过笔工具绘制任意样条曲线，并添加箭头头部来创建箭头。</p>
-<h4>箭头</h4>
+<h4 id="sec-07-06-h4-5">箭头</h4>
 <p>有三种箭头形状：实心、空心和倾斜。要更改形状，请右键点击一个箭头，然后从上下文菜单中选择相应的形状。</p>
 <figure class="doc-figure plain" id="fig-sec-07-06-7">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_822.webp" data-caption="">
@@ -3519,7 +3519,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>箭头形状包括：A) 实心箭头；B) 空心箭头；C) 倾斜箭头。</p>
-<h4>箭头类型</h4>
+<h4 id="sec-07-06-h4-9">箭头类型</h4>
 <p>ChemDraw提供多种弧型和箭型，例如交叉（不可通过）箭、长度不相等的平衡箭以及椭圆弧。</p>
 <p>弧线箭头</p>
 <p>有两种方法可以创建弧线箭头：</p>
@@ -3584,14 +3584,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="icon" src="/assets/figures_hd/fig_836.webp" width="115" height="47" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>曲线箭头</h4>
+<h4 id="sec-07-06-h4-41">曲线箭头</h4>
 <p>您可以弯曲箭头工具栏上的大多数箭头。将箭头粘贴到绘图中后，点击并拖动箭头中间的选点即可。</p>
 <p>当您拖动选点时，会出现弧线的角度，以度为单位显示。</p>
-<h4>彩色箭头</h4>
+<h4 id="sec-07-06-h4-44">彩色箭头</h4>
 <p>要给箭头上色：</p>
 <p>1. 在绘图窗口中，选择要上色的箭头。</p>
 <p>2. 从颜色菜单中选择一种颜色。</p>
-<h4>给块形箭头上色</h4>
+<h4 id="sec-07-06-h4-48">给块形箭头上色</h4>
 <p>对于块形箭头（不是由简单线条构成的），可以使用填充、褪色和阴影选项来应用彩色效果。</p>
 <p>要在块形箭头上应用颜色效果：</p>
 <p>1. 从箭头面板中选择一个块形箭头，然后右键点击该箭头。</p>
@@ -3606,7 +3606,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>1. 要按结构对绘图元素进行分组，请前往 <span class="ui-path">Object&gt;Group. See </span>“分组对象”。</p>
 <p>2. 要移动一个对象，请选择它，然后使用选择工具点击并拖动它。请参阅<a class="xref" href="#/ch-07/sec-07-06-h3-240">移动对象</a>部分。</p>
-<h4>圆形和椭圆形</h4>
+<h4 id="sec-07-06-h4-59">圆形和椭圆形</h4>
 <p>要绘制圆形或椭圆形：</p>
 <p>1. 选择圆形或椭圆形工具之一。</p>
 <p>2. 指向您希望圆形或椭圆形中心的位置。</p>
@@ -3621,14 +3621,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>1. 使用绘图工具或选择工具指向一个形状，以显示调整手柄。</p>
 <p>2. 点击并拖动以修改形状。</p>
-<h4>线条</h4>
+<h4 id="sec-07-06-h4-69">线条</h4>
 <p>线条与键类似，但行为不同：</p>
 <ul><li>线条不计入化学解释中。</li>
 <li>交叉的线条显示为实心，键则不是。</li></ul>
 <p>要绘制线条：</p>
 <p>1. 在<a class="xref" href="#/ch-07/sec-07-06-h3-54">绘图元素</a>工具栏中选择一条线工具。</p>
 <p>2. 在想要绘制线条的绘图窗口中点击并拖动。</p>
-<h4>弧线</h4>
+<h4 id="sec-07-06-h4-76">弧线</h4>
 <p>您可以绘制不同角度的实线或虚线弧线：90°、120°、180°和270°。</p>
 <p>绘制圆弧：</p>
 <p>1. 请执行以下其中一项：</p>
@@ -3652,7 +3652,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>窗口”。</p>
 <h3 id="sec-07-06-h3-94">括号</h3>
 <p>括号包括大括号 { }、方括号 [ ] 和圆括号 ( )。括号常用于表示聚合物。有关聚合物的更多信息，请参阅<a class="xref" href="#/ch-15/sec-15-06">聚合物</a>。</p>
-<h4>单个括号</h4>
+<h4 id="sec-07-06-h4-96">单个括号</h4>
 <p>您可以以任何方向绘制单个括号。从括号面板中选择一个单个括号工具。</p>
 <figure class="doc-figure plain" id="fig-sec-07-06-98">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_852.webp" data-caption="">
@@ -3661,7 +3661,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>1. 确定您希望括号开始的位置。</p>
 <p>2. 将鼠标从括号的一端拖到另一端。</p>
-<h4>配对括号</h4>
+<h4 id="sec-07-06-h4-101">配对括号</h4>
 <p>配对括号只能以垂直方式放置。不过，一旦绘制了配对括号，就可以选择它们并旋转为水平位置或任意所需的方向。矩形或方框决定了它们的位置。配对括号现在可以参数化，即您可以指定标签或重复次数和/或分子量。当指定了分子量时，该指定的分子量会覆盖括号内部分子的分子量。有关更多信息，请参阅“分子量覆盖和派生计算”。</p>
 <p>绘制配对括号：</p>
 <p>1. 从括号面板中选择一个配对括号工具。</p>
@@ -3683,9 +3683,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>6. 输入分子量。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>只有大于或等于零的真实数字才能用于分子量覆盖。</p></div>
-<p>您可以将未指定的括号类型转换为参数化括号。有关更多信息，请参阅“将未指定括号类型转换为参数化括号”。</p>
+<p>您可以将未指定的括号类型转换为参数化括号。有关更多信息，请参阅<a class="xref" href="#/ch-15/sec-15-06-h4-50">将未指定括号类型转换为参数化括号</a>。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>当拖动括号上的下标时，为保持结构完整，其位置偏移量取自 <span class="ui-path">Preferences&gt;General&gt;Tolerance value</span>，这一行为现已增强。</p></div>
-<h4>剑号</h4>
+<h4 id="sec-07-06-h4-117">剑号</h4>
 <p>要绘制剑号：</p>
 <p>1. 从括号面板中选择剑号工具。</p>
 <p>2. 在绘图窗口中点击。</p>
@@ -3700,10 +3700,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要绘制曲线，可以执行以下操作之一：</p>
 <ul><li>从主工具栏上的笔工具面板中选择“绘制曲线”工具，然后点击拖动光标在绘图窗口上移动。</li>
 <li>导航到View&gt;Other Toolbars&gt;Pen Tools。选择“绘制曲线”工具，然后点击并拖动鼠标指针在绘图窗口上移动。</li></ul>
-<h4>编辑曲线</h4>
-<p>您可以通过选择曲线并使用“编辑曲线”工具对其进行操作来编辑曲线。</p>
+<h4 id="sec-07-06-h4-132">编辑曲线</h4>
+<p>您可以通过选择曲线并使用<a class="xref" href="#/ch-07/sec-07-06-h4-132">编辑曲线</a>工具对其进行操作来编辑曲线。</p>
 <p>要选择现有曲线进行编辑：</p>
-<p>1. 从主工具栏上的笔工具面板中选择“编辑曲线”工具。</p>
+<p>1. 从主工具栏上的笔工具面板中选择<a class="xref" href="#/ch-07/sec-07-06-h4-132">编辑曲线</a>工具。</p>
 <p>2. 指向曲线，当位置正确时，光标会从“+”变为箭头。</p>
 <p>3. 点击以选择曲线。曲线被选中后，沿曲线会出现调整手柄，如下所示：</p>
 <figure class="doc-figure plain" id="fig-sec-07-06-138">
@@ -3722,8 +3722,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_870.webp" width="171" height="257" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<ul><li>添加段 - 您可以通过使用“编辑曲线”工具选择现有曲线，然后在选中“编辑曲线”工具的文档窗口中点击来向曲线末端添加一段。</li></ul>
-<h4>徒手形状</h4>
+<ul><li>添加段 - 您可以通过使用<a class="xref" href="#/ch-07/sec-07-06-h4-132">编辑曲线</a>工具选择现有曲线，然后在选中<a class="xref" href="#/ch-07/sec-07-06-h4-132">编辑曲线</a>工具的文档窗口中点击来向曲线末端添加一段。</li></ul>
+<h4 id="sec-07-06-h4-147">徒手形状</h4>
 <p>要创建闭合自由手绘形状，请绘制一条曲线并导航到 <span class="ui-path">Curves&gt;Closed</span>。要添加曲线属性，请选择</p>
 <p>在“曲线”菜单或曲线工具栏中选择“填充”、“淡化”或“阴影”选项。曲线还可以有箭头，使您能够创建任意形状的箭头。要添加颜色，请在颜色菜单中选择一种颜色。</p>
 <figure class="doc-figure has-caption" id="fig-sec-07-06-150">
@@ -3740,44 +3740,44 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>当您选择一个结构或对象时，选中的部分会有一个彩色边框。该边框包含用于旋转、变形和调整大小的功能按钮。</p>
-<h4>套索工具</h4>
+<h4 id="sec-07-06-h4-155">套索工具</h4>
 <p>使用套索工具可以进行不规则区域的自由手绘选择。</p>
 <p>要使用套索工具选择对象：</p>
 <p>1. 选择套索工具。</p>
 <p>2. 在指针不在任何对象上时按下鼠标按钮。</p>
 <p>3. 在结构或其他对象的某部分区域内拖动。</p>
 <p>在拖动过程中，会出现一条线来定义选择区域。只有完全位于该区域内的键、结构或其他对象才会被选中。</p>
-<h4>框选工具</h4>
+<h4 id="sec-07-06-h4-162">框选工具</h4>
 <p>使用框选工具可以在矩形区域内选择对象和结构。</p>
 <p>1. 选择框选工具。</p>
 <p>2. 点击并沿对角线拖动至结构或其他对象上。</p>
 <p>在拖动过程中，会出现一个矩形框，用于定义选择区域。只有那些中心或至少大部分位于选择三角形内的非分子对象才会被选中。</p>
 <p>要将一种选择工具设置为另一种工具的行为方式，请在按下<kbd>Alt</kbd>的同时点击其中一个工具。</p>
 <p>要切换选择工具和最后使用的绘图工具，请按下<kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>Tab</kbd>。</p>
-<h4>选择结构</h4>
+<h4 id="sec-07-06-h4-169">选择结构</h4>
 <p>要选择整个化学结构，请使用选择工具双击结构中的键或原子。</p>
 <p>如果化学结构或其他对象属于某个组，则整个组会被选中。</p>
 <p>选择套索或框选工具后，按 <kbd>Tab</kbd> 可选择下一个结构。要选择前一个结构，请按 <kbd>Shift</kbd>+<kbd>Tab</kbd>。如果当前有活动热点，按 <kbd>Tab</kbd> 或 <kbd>Shift</kbd>+<kbd>Tab</kbd> 即可选择带有热点的结构。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>如果没有选中任何结构或热点，按下<kbd>Tab</kbd>将选中文档中的第一个结构。</p></div>
-<h4>通过点击选择对象</h4>
+<h4 id="sec-07-06-h4-174">通过点击选择对象</h4>
 <p>1. 选择套索或框选工具。</p>
 <p>2. 在文档窗口中指向一个对象。</p>
 <p>一个高亮框会出现在被指向的对象上。</p>
 <p>3. 点击该对象。</p>
 <p>被选中的对象会出现在选择矩形内，光标会变为手形。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>您也可以选择组中的单个对象。请参阅“分组对象”。</p></div>
-<h4>选择多个对象</h4>
+<h4 id="sec-07-06-h4-181">选择多个对象</h4>
 <p>当您选择多个对象时，每个对象都会显示一个选择框。</p>
 <p>要添加更多对象到选择中，请按<kbd>shift</kbd>并选择其他对象。</p>
 <p>要选择所有对象，请导航到 <span class="ui-path">Edit&gt;Select All</span>，或按 <kbd>Control</kbd>+A 键。</p>
-<h4>取消选择所有对象</h4>
+<h4 id="sec-07-06-h4-185">取消选择所有对象</h4>
 <p>要取消选择所有对象，请执行以下操作之一：</p>
 <ul><li>点击选择矩形外的空白区域。</li>
 <li>按下 <kbd>esc</kbd> 键。</li>
 <li>选择不同的工具。</li>
 <li>在不按住 <kbd>shift</kbd> 键的情况下选择另一个对象。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>当您使用 <kbd>shift</kbd> 键选择化学对象，然后使用 <kbd>esc</kbd> 或 <kbd>enter</kbd> 键取消选择时，最后聚焦的对象会恢复。</p></div>
-<h4>取消选择一个对象</h4>
+<h4 id="sec-07-06-h4-192">取消选择一个对象</h4>
 <p>要取消选择多个选中对象中的一个，请按住 <kbd>shift</kbd> 键，并使用选择工具点击该对象。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>如下面图表所示，物体可能出现在选择矩形内，但不会被选中。请注意，在下面的示例中，中心环及其连接的键没有被选中。</p></div>
 <figure class="doc-figure plain" id="fig-sec-07-06-195">
@@ -3833,7 +3833,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要在文档窗口中的任何对象上重复相同的旋转：</p>
 <p>1. 在旋转一个对象后，立即选择其他需要旋转的对象。</p>
 <p>2. 导航到Edit&gt;Repeat Rotate.</p>
-<h4>移动旋转中心</h4>
+<h4 id="sec-07-06-h4-227">移动旋转中心</h4>
 <p>默认情况下，当您旋转一个对象时，它会围绕其中心旋转。但是，您可以移动旋转中心，使对象围绕原子或页面上的其他位置旋转。</p>
 <p>要移动旋转中心：</p>
 <p>1. 选择对象。如图中所示，在对象中心会出现一个旋转中心指示符（‘+’）：</p>
@@ -3874,7 +3874,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 选择一个或多个对象。</p>
 <p>2. <kbd>control</kbd>+拖动对象以创建副本并定位它。</p>
 <p>为了在定位时仅允许垂直或水平移动副本，请按住 <kbd>shift</kbd>+<kbd>control</kbd>键。</p>
-<h4>信息窗口</h4>
+<h4 id="sec-07-06-h4-254">信息窗口</h4>
 <p>此窗口显示指针以及您所选内容的大小和位置。要显示或隐藏该窗口，请导航至 <span class="ui-path">View&gt;Show Info Window</span>。</p>
 <figure class="doc-figure plain" id="fig-sec-07-06-256">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_849.webp" data-caption="">
@@ -3944,7 +3944,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>将整群恢复为正则群：</p>
 <p>1. 选择积分群。</p>
 <p>2. 右键点击该组，取消选择“Group&gt;Integral”。</p>
-<h4>取消分组对象</h4>
+<h4 id="sec-07-06-h4-317">取消分组对象</h4>
 <div class="callout"><p><span class="callout-label">注意：</span>模板文档中的许多形状和图形都是不可分割的组。不过，它们可以被取消分组并编辑。</p></div>
 <p>要取消分组对象：</p>
 <p>1. 选择一个组。</p>
@@ -4204,7 +4204,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>创建一个DNA分子：</p>
 <p>从 BioDraw 工具栏中选择 DNA 工具。</p>
 <p>2. 拖动工作空间，或点击以绘制默认大小。</p>
-<p>在调整DNA时请注意，如果选择对象菜单中的“固定角度”选项，则必须以15度为增量进行调整。在拖动时按<kbd>alt</kbd>键可以覆盖默认设置。</p>
+<p>在调整DNA时请注意，如果选择对象菜单中的<a class="xref" href="#/ch-07/sec-07-05-h4-11">固定角度</a>选项，则必须以15度为增量进行调整。在拖动时按<kbd>alt</kbd>键可以覆盖默认设置。</p>
 <p>DNA有四个调整手柄：高度、链宽、第二链偏移和间距。</p>
 <figure class="doc-figure has-caption" id="fig-sec-08-02-35">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_942.webp" data-caption="DNA调整手柄。A) 高度调整；B) 间距；C) 链宽；D) 偏移。">
@@ -4235,11 +4235,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_947.webp" width="500" height="475" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>创建质粒图谱</h4>
+<h4 id="sec-08-02-h4-55">创建质粒图谱</h4>
 <p>1. 从 BioDraw 工具栏中选择质粒图谱工具。</p>
 <p>2. 在您希望绘制质粒图谱的绘图窗口中点击，此时将出现“插入质粒图谱”对话框。</p>
 <p>3. 在“插入质粒图谱”对话框中输入图谱中的碱基对数量，然后点击确定。质粒图谱即被绘制出来。</p>
-<h4>添加区域</h4>
+<h4 id="sec-08-02-h4-59">添加区域</h4>
 <p>区域代表质粒中的片段。您可以向图谱中添加任意数量的区域。</p>
 <p>要添加区域：</p>
 <p>1. 右键点击质粒图谱，在上下文菜单中选择“区域”。</p>
@@ -4248,7 +4248,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>4. 点击添加。</p>
 <p>5. 要添加更多区域，重复步骤2-4。</p>
 <p>6. 点击确定。</p>
-<h4>添加标记器</h4>
+<h4 id="sec-08-02-h4-68">添加标记器</h4>
 <p>标记器允许您在质粒图谱中标注碱基对。例如，要标记一个碱基对或片段，就在其上添加一个标记器。</p>
 <p>要添加标记器：</p>
 <p>1. 在质粒图谱上右键点击，然后从上下文菜单中选择“标记器”。</p>
@@ -4256,9 +4256,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>3. 在“标签文本”框中，输入用于识别该标记器的文本。</p>
 <p>4. 点击添加。</p>
 <p>5. 点击确定。</p>
-<h4>移动标记器</h4>
+<h4 id="sec-08-02-h4-76">移动标记器</h4>
 <p>要移动标记器标签，点击并拖动标签。您也可以编辑标签中的数值。</p>
-<h4>调整区域大小</h4>
+<h4 id="sec-08-02-h4-78">调整区域大小</h4>
 <p>您可以调整区域箭头的大小以表示不同的碱基对，或者将其向外扩展以突出显示它们。</p>
 <p>使用选择工具将鼠标悬停在区域箭头末端。箭头的大小调整滑块会出现，光标也会随之移动。</p>
 <ul><li>变为双箭头（</li></ul>
@@ -4271,7 +4271,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>要延伸箭头，请点击并拖动其中心手柄，如光标所示（</p>
 <p>) 在上面的图中。</p>
-<h4>提升绘图质量</h4>
+<h4 id="sec-08-02-h4-87">提升绘图质量</h4>
 <p>质粒图谱就像其他任何图一样。您可以为它添加颜色，调整阴影效果，改变线条粗细，或者修改其文字内容。</p>
 </section>
 <nav class="page-nav" aria-label="章节翻页"><a href="#/ch-07"><span class="dir">← 上一章</span><span class="title">07 · 基础绘图</span></a><a class="next" href="#/ch-09"><span class="dir">下一章 →</span><span class="title">09 · 高级绘图技巧</span></a></nav>
@@ -4379,7 +4379,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_974.webp" width="227" height="111" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>添加多原子标签</h4>
+<h4 id="sec-09-02-h4-33">添加多原子标签</h4>
 <p>1. 使用文本工具，点击结构中需要放置标签的原子。</p>
 <p>2. 输入公式（例如“CH2NHCH3”）。</p>
 <p>3. 使用选择工具选中该公式。</p>
@@ -4805,7 +4805,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>5. 绘制完所有所需的模板后，前往 <span class="ui-path">File&gt;Save.</span></p>
 <div class="callout"><p><span class="callout-label">注意：</span>将面板保存到 ChemDraw 的 Items 文件夹中，以确保其在主工具栏中显示。</p></div>
 <p>6. 在任何绘图中，点击主工具栏上的模板工具以使用您的面板。</p>
-<h4>修改模板</h4>
+<h4 id="sec-09-09-h4-23">修改模板</h4>
 <p>1. 导航到File&gt;Open Templates，然后选择一种面板。</p>
 <p>2. 在面板中点击一个模板窗格。该模板将出现在文档窗口中。</p>
 <p>3. 在文档窗口中编辑模板。</p>
@@ -4813,10 +4813,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要添加或删除面板中的行或列：</p>
 <p>1. 在面板中点击行或列中的单元格。</p>
 <p>2. 在编辑菜单中选择相应的选项。</p>
-<h4>添加模板</h4>
+<h4 id="sec-09-09-h4-31">添加模板</h4>
 <p>要添加模板，请点击空白模板面板，然后在文档窗口中绘制模板。导航至</p>
 <p><span class="ui-path">File&gt;Save.</span></p>
-<h4>对模板进行标注</h4>
+<h4 id="sec-09-09-h4-34">对模板进行标注</h4>
 <p>1. 导航到File&gt;Open Templates，然后选择一种面板。</p>
 <p>2. 在模板面板的空白区域右键点击，选择“文档标注”。标注对话框将出现。</p>
 <figure class="doc-figure plain" id="fig-sec-09-09-37">
@@ -4827,14 +4827,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>3. 在内容文本框中为模板指定一个新名称。</p>
 <p>4. 点击确定。</p>
 <p>5. 点击“保存”。当您指向被标注的模板时，标注会显示为工具提示。</p>
-<h4>删除模板</h4>
+<h4 id="sec-09-09-h4-41">删除模板</h4>
 <p>1. 选择要删除的模板面板。</p>
 <p>2. 在文档窗口中，选择整个绘图区域。</p>
 <p>3. 导航至 <span class="ui-path">Edit&gt;Clear.</span></p>
 <p>4. 导航至 <span class="ui-path">File&gt;Save.</span></p>
-<h4>模板布局</h4>
+<h4 id="sec-09-09-h4-46">模板布局</h4>
 <p>为了使您创建的模板易于使用，请对模板结构进行布局调整，以便能够轻松修改您最常使用的键类型。</p>
-<h4>调整模板面板大小</h4>
+<h4 id="sec-09-09-h4-48">调整模板面板大小</h4>
 <p>要调整模板面板中的模板面板大小，请拖动模板面板的右下角。如有必要，可以先点击并拖动调整大小的手柄。</p>
 </section>
 <section class="doc-section" id="sec-09-10">
@@ -4845,7 +4845,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>连接点必须是单键。对于具有两个或更多连接点的子结构，连接点的编号顺序决定了结构其他部分连接的顺序。例如，如果您扩展</p>
 <p>1A子结构可以是所绘制结构的任何部分。</p>
 <p>结构H-Leu-OH中，氢与亮氨酸的第一个连接点相连，羟基组与第二个连接点相连。</p>
-<p>如需更多信息，请参见“使用昵称”。</p>
+<p>如需更多信息，请参见<a class="xref" href="#/ch-07/sec-07-03-h4-81">使用昵称</a>。</p>
 <p>要定义一个新的昵称：</p>
 <p>（在下面的示例中，使用了b-丙氨酸结构。）</p>
 <p>1. 绘制b-丙氨酸结构。</p>
@@ -5114,7 +5114,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <h3 id="sec-10-02-h3-13">在序列之间建立连接</h3>
 <p>将氨基酸连接到核苷酸的化学方式多种多样。因此，强烈建议您确认在连接多个序列时形成的化学键是正确的。下面举出三个例子：</p>
-<h4>核苷亚磷酰胺的生成</h4>
+<h4 id="sec-10-02-h4-15">核苷亚磷酰胺的生成</h4>
 <p>生成核苷亚磷酰胺：</p>
 <p>1. 创建一个核苷酸。</p>
 <figure class="doc-figure plain" id="fig-sec-10-02-18">
@@ -5134,7 +5134,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1088.webp" width="413" height="338" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>氨基酰核苷酸的生成</h4>
+<h4 id="sec-10-02-h4-23">氨基酰核苷酸的生成</h4>
 <p>创建氨基酰核苷酸：</p>
 <p>1. 绘制您的初始肽链和核苷酸序列。</p>
 <figure class="doc-figure plain" id="fig-sec-10-02-26">
@@ -5161,7 +5161,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_1096.webp" width="388" height="586" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>氨基核苷的合成</h4>
+<h4 id="sec-10-02-h4-34">氨基核苷的合成</h4>
 <p>要合成氨基核苷，需要在末端核苷中使用如n3d这样的氨基修饰糖。</p>
 <p>1. 创建您的氨基酸和核苷序列，使用糖n3d作为3’端核苷。</p>
 <figure class="doc-figure plain" id="fig-sec-10-02-37">
@@ -5515,7 +5515,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>在清洁之后，附于功能链上的互补链会被正确重新定位，并在骨架中增加必要的间距。</p>
 <p>Clean Up Biopolymer 也支持直接连接或通过分支连接的多个互补链。</p>
 <p>两个独立聚合物之间的每个氢键配对都会以这样的方式排列：它们的碱基相互指向。</p>
-<h4>选择单体</h4>
+<h4 id="sec-10-10-h4-60">选择单体</h4>
 <p>您可以通过三种方式选择单体序列：</p>
 <ul><li>选择整个序列</li>
 <li>选择特定部分</li>
@@ -5708,7 +5708,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="callout"><p><span class="callout-label">注意：</span>对于 FASTA 或天然单体（包括肽和RNA），Analog 字段将显示“未指定”值，预览区域将为空白。</p></div>
 <div class="callout"><p><span class="callout-label">注意：</span>Signals Monomers 库的单体以只读模式显示，无法编辑。</p></div>
 <div class="callout"><p><span class="callout-label">注意：</span>您可以通过选择所需的单体库并选择“复制”选项，将单体复制到不同的用户库中。</p></div>
-<h4>过滤单体</h4>
+<h4 id="sec-10-11-h4-30">过滤单体</h4>
 <p>您可以使用以下三个字段中的任何一个来过滤单体：</p>
 <ul><li>符号/名称</li>
 <li>天然类似物</li>
@@ -5980,7 +5980,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1258.webp" width="304" height="225" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>环与链中的主基团</h4>
+<h4 id="sec-11-01-h4-21">环与链中的主基团</h4>
 <div class="table-wrap"><table class="doc-table" data-table="sec-11-01-22">
 <thead><tr><th>羧酸</th><th>S、Se和Te酸</th></tr></thead>
 <tbody>
@@ -6000,7 +6000,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>胺和亚胺</td><td></td></tr>
 </tbody>
 </table></div>
-<h4>非环结构</h4>
+<h4 id="sec-11-01-h4-23">非环结构</h4>
 <ul><li>分离和命名官能团</li>
 <li>确定分子的基链</li>
 <li>识别并构建取代基</li>
@@ -6009,7 +6009,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>取代基的命名</li>
 <li>定位词</li>
 <li>名称生成（字母排序、标点符号等）</li></ul>
-<h4>环状结构</h4>
+<h4 id="sec-11-01-h4-32">环状结构</h4>
 <p><a class="xref" href="#/ch-11/sec-11-01">结构转名称</a>支持以下类型的环状结构：</p>
 <ul><li>碳环杂环结构</li>
 <li>杂环杂环结构</li>
@@ -6052,7 +6052,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
   <figcaption>含有亚磺酸的聚氮丙啶化合物（1:1）</figcaption>
 </figure>
-<h4>其他化合物</h4>
+<h4 id="sec-11-01-h4-55">其他化合物</h4>
 <ul><li>磷和砷化合物</li>
 <li>硅、锗、锡和铅化合物</li>
 <li>硼化合物</li>
@@ -6072,7 +6072,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>同位素修饰化合物</li>
 <li>自由基、离子和自由基离子</li></ul>
 <h3 id="sec-11-01-h3-69">自动更新</h3>
-<p>如果您将ChemDraw生成的结构名称粘贴到工作表上，当您修改该结构时，它会自动更新。该名称永远不会与已绘制的图形不符，但结构的变化可能会导致某种化学物质使得<a class="xref" href="#/ch-11/sec-11-01">结构转名称</a>无法提供名称。此外，您可以在标题中包含化学性质，包括化学名称和分析信息，当您修改结构时，标题内容也会自动更新。有关在标题中添加化学性质的更多信息，请参见“分析数据”。</p>
+<p>如果您将ChemDraw生成的结构名称粘贴到工作表上，当您修改该结构时，它会自动更新。该名称永远不会与已绘制的图形不符，但结构的变化可能会导致某种化学物质使得<a class="xref" href="#/ch-11/sec-11-01">结构转名称</a>无法提供名称。此外，您可以在标题中包含化学性质，包括化学名称和分析信息，当您修改结构时，标题内容也会自动更新。有关在标题中添加化学性质的更多信息，请参见<a class="xref" href="#/ch-07/sec-07-03-h4-157">分析数据</a>。</p>
 <p>切换自动更新功能：</p>
 <p>1. 指向标题。</p>
 <p>2. 右键点击并选择<a class="xref" href="#/ch-11/sec-11-01-h3-69">自动更新</a>。选中后，命令旁边会出现勾选标记。连续点击可以开启或关闭该命令。</p>
@@ -6111,15 +6111,15 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1278.webp" width="545" height="199" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>转换剪贴板中的名称</h4>
+<h4 id="sec-11-02-h4-18">转换剪贴板中的名称</h4>
 <p>要将名称粘贴到剪贴板作为结构：</p>
 <p>1. 在文档窗口中点击。</p>
 <p>2. 导航至 <span class="ui-path">Edit&gt;Paste Special&gt;Name as Structure</span>。该结构将出现在您的文档中。</p>
-<h4>将说明转换为结构</h4>
+<h4 id="sec-11-02-h4-22">将说明转换为结构</h4>
 <p>您可以将说明转换为结构。</p>
 <p>1. 选择标题。</p>
 <p>2. 导航至 <span class="ui-path">Structure&gt;Convert Name to Structure</span>，或在结构工具栏中点击“Name to Structure”工具。</p>
-<h4>支持结构</h4>
+<h4 id="sec-11-02-h4-26">支持结构</h4>
 <p><a class="xref" href="#/ch-11/sec-11-01">结构转名称</a>可以为各种结构类别中的化合物命名：</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-11-02-28">
 <thead><tr><th>环和链中的主要基团</th><th></th></tr></thead>
@@ -6214,7 +6214,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>用于分子量计算的平均质量值来自2019年元素原子量数据。具体的同位素质量则来自Coursey, J. S., Schwab, D. J.和Dragoset, R. A. (2001)《原子量和同位素组成（版本2.3）》，[在线]。可访问地址：<a href="http://physics.nist.gov/Comp" target="_blank" rel="noopener noreferrer">http://physics.nist.gov/Comp</a> [2002年5月1日]。美国国家标准与技术研究院，马里兰州盖瑟斯堡。</p>
 <h3 id="sec-12-01-h3-21">分子量覆盖与衍生计算</h3>
 <p>参数化括号上的分子量覆盖功能旨在覆盖括号内分子的分子量。当分子量被用作计算的一部分时，这种覆盖会产生连锁效应。以简单的苯环作为起点，考虑以下计算：</p>
-<h4>重复计数计算</h4>
+<h4 id="sec-12-01-h4-23">重复计数计算</h4>
 <figure class="doc-figure plain" id="fig-sec-12-01-24">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1291.webp" data-caption="">
     <img class="" src="/assets/figures_hd/fig_1291.webp" width="311" height="151" alt="插图" loading="lazy" decoding="async">
@@ -6228,10 +6228,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>在上述示例中，分子量覆盖值 = 200，而括号内内容的分子量为 78.11。因此，该括号的隐含重复计数为 200 / 78.11 = 2.56。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>常规的多组括号也可以接受小数形式的重复计数，这也会影响该类型括号的衍生计算。</p></div>
-<h4>公式计算</h4>
+<h4 id="sec-12-01-h4-29">公式计算</h4>
 <p>上述计算的隐含重复计数用于公式计算。在上面的苯示例中，公式为 C6H6。将隐含重复计数应用于公式中的每个元素后，新的公式为 C(6 * rp)H(6 *rp) =</p>
 <p>C15.36H15.36。</p>
-<h4>电荷计算</h4>
+<h4 id="sec-12-01-h4-32">电荷计算</h4>
 <figure class="doc-figure plain" id="fig-sec-12-01-33">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1293.webp" data-caption="">
     <img class="" src="/assets/figures_hd/fig_1293.webp" width="335" height="177" alt="插图" loading="lazy" decoding="async">
@@ -6267,20 +6267,20 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_1299.webp" width="278" height="395" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>隐藏指示符</h4>
+<h4 id="sec-12-02-h4-21">隐藏指示符</h4>
 <p>1. 选择您想要隐藏的指示符。</p>
-<p>2. 右键点击，然后从上下文菜单中选择“隐藏指示符”。</p>
-<h4>格式化指示符</h4>
+<p>2. 右键点击，然后从上下文菜单中选择<a class="xref" href="#/ch-12/sec-12-02-h4-21">隐藏指示符</a>。</p>
+<h4 id="sec-12-02-h4-24">格式化指示符</h4>
 <p>要更改字体样式：</p>
 <p>1. 选择您想要操作的指示符。</p>
 <p>2. 右键点击，然后从上下文菜单中选择样式。</p>
-<h4>应用括号</h4>
+<h4 id="sec-12-02-h4-28">应用括号</h4>
 <p>要为立体化学指示符应用括号：</p>
 <p>1. 导航到 <span class="ui-path">File&gt;Preferences</span>…，将出现“偏好设置”对话框。</p>
 <p>2. 在偏好设置对话框中，在“构建/显示”选项卡下，选择“显示立体化学时包含括号”。</p>
-<h4>移除指示符</h4>
+<h4 id="sec-12-02-h4-32">移除指示符</h4>
 <p>要移除一个指示符，请使用橡皮擦工具点击它。</p>
-<h4>定位指示符</h4>
+<h4 id="sec-12-02-h4-34">定位指示符</h4>
 <p>您可以通过拖动或输入新的位置数值来定位查询指示符。</p>
 <p>要指示精确位置：</p>
 <p>1. 选择您想要重新定位的指示符。</p>
@@ -6341,17 +6341,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="table-wrap"><table class="doc-table" data-table="sec-12-03-10">
 <thead><tr><th>B</th><th>H</th><th>P</th></tr></thead>
 <tbody>
-<tr><td>“沸点”</td><td>“形成热”</td><td>“pKa”</td></tr>
+<tr><td>“沸点”</td><td><a class="xref" href="#/ch-13/sec-13-10-h4-170">形成热</a></td><td>“pKa”</td></tr>
 <tr><td>C</td><td>“亨利定律常数”</td><td>T</td></tr>
-<tr><td>“临界压力”</td><td>L</td><td>“tPSA”</td></tr>
-<tr><td>“临界温度”</td><td>“LogP”</td><td></td></tr>
-<tr><td>“临界体积”</td><td>“LogS”</td><td></td></tr>
+<tr><td><a class="xref" href="#/ch-13/sec-13-10-h4-137">临界压力</a></td><td>L</td><td>“tPSA”</td></tr>
+<tr><td><a class="xref" href="#/ch-13/sec-13-10-h4-145">临界温度</a></td><td><a class="xref" href="#/ch-13/sec-13-10-h4-187">LogP</a></td><td></td></tr>
+<tr><td><a class="xref" href="#/ch-13/sec-13-10-h4-154">临界体积</a></td><td>“LogS”</td><td></td></tr>
 <tr><td>“CLogP/CMR”</td><td>M</td><td></td></tr>
 <tr><td>G</td><td>“熔点”</td><td></td></tr>
-<tr><td>“吉布斯自由能”</td><td>“摩尔熵”</td><td></td></tr>
+<tr><td><a class="xref" href="#/ch-13/sec-13-10-h4-162">吉布斯自由能</a></td><td>“摩尔熵”</td><td></td></tr>
 </tbody>
 </table></div>
-<h4>关于分子网络</h4>
+<h4 id="sec-12-03-h4-11">关于分子网络</h4>
 <p>*MOSES.pKa、MOSES.logS和MOSES.logP用于预测化学化合物的酸解离常数、水溶性及辛醇/水分配系数，它们是基于分子网络公司的化学信息学平台MOSES的计算计算器模块。MOSES由德国埃尔兰根的分子网络有限公司开发、维护并拥有。</p>
 <p>局限性</p>
 <p>仅对以下原子类型和杂化状态进行参数化：</p>
@@ -6560,7 +6560,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>您绘制轨道时让节点出现在最前面。然后可以使用颜色菜单更改背景颜色、阴影和实心颜色。</p>
 <p>在绘制轨道时，显示信息窗口以查看相对于X轴的轨道长度和角度。若要限制轨道的长度和角度，请导航至Object&gt;Fixed长度或固定角度选项。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>轨道通常不是结构的一部分，它们被绘制在附近，当使用选择工具双击键、原子或原子标签时不会被选中。要将轨道与结构组合在一起，请导航到Object&gt;Group. See “分组对象”。</p></div>
-<h4>s轨道</h4>
+<h4 id="sec-12-04-h4-9">s轨道</h4>
 <p>s轨道如下所示：</p>
 <figure class="doc-figure plain" id="fig-sec-12-04-11">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1353.webp" data-caption="">
@@ -6570,20 +6570,20 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要绘制s轨道：</p>
 <p>1. 将鼠标按钮保持按下状态在轨道工具上，然后拖动以从面板中选择s轨道工具。</p>
 <p>2. 在绘图中点击一个原子，该原子将作为轨道的中心点。</p>
-<h4>σ轨道</h4>
+<h4 id="sec-12-04-h4-15">σ轨道</h4>
 <p>σ轨道如下所示：</p>
 <p>绘制σ轨道：1. 将鼠标按钮按住在轨道工具上，然后拖动以从面板中选择σ轨道工具。</p>
 <p>2. 在绘图中点击一个原子，该原子将作为轨道的中心点。</p>
-<h4>单瓣轨道</h4>
+<h4 id="sec-12-04-h4-19">单瓣轨道</h4>
 <p>绘制单瓣轨道：</p>
 <p>1. 将鼠标按钮按住在轨道工具上，然后拖动以从面板中选择单瓣轨道工具。</p>
 <p>2. 点击原子中轨道的窄端将会连接的位置。</p>
-<h4>p轨道</h4>
+<h4 id="sec-12-04-h4-23">p轨道</h4>
 <p>p轨道如下所示：</p>
 <p>绘制p轨道：</p>
 <p>1. 将鼠标按钮按住在轨道工具上，然后拖动以从面板中选择混合轨道工具。</p>
 <p>2. 点击原子中将会附着轨道节点的位置。</p>
-<h4>混合轨道</h4>
+<h4 id="sec-12-04-h4-28">混合轨道</h4>
 <p>混合轨道如下所示：</p>
 <figure class="doc-figure plain" id="fig-sec-12-04-30">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1356.webp" data-caption="">
@@ -6593,7 +6593,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要绘制混合轨道（‘sp3’）：</p>
 <p>1. 将鼠标按钮按住在轨道工具上，然后拖动以从面板中选择混合轨道工具。</p>
 <p>2. 点击原子中将会附着轨道节点的位置。</p>
-<h4>d轨道</h4>
+<h4 id="sec-12-04-h4-34">d轨道</h4>
 <p>d轨道如下所示：</p>
 <figure class="doc-figure plain" id="fig-sec-12-04-36">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1360.webp" data-caption="">
@@ -6614,35 +6614,35 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   <figcaption>化学符号：A) 圆圈加号；B) 加号；C) 自由基阳离子；D) 孤对电子；E) 电子推挤；F) H–点；G) 连接点；H)</figcaption>
 </figure>
 <p>您可以将未连接的符号放置在文档中的任何位置并调整其大小。</p>
-<h4>H–点与 H–短线</h4>
+<h4 id="sec-12-04-h4-46">H–点与 H–短线</h4>
 <ul><li>为了表示一个沿着Z轴从平面向外指向您的氢原子，使用H–点符号。</li>
 <li>为了表示一个沿着Z轴从平面向远离您的方向移动的氢原子，使用H–短线符号。要插入H–点和H–短线，请点击一个原子。</li></ul>
-<h4>孤对电子/双自由基</h4>
+<h4 id="sec-12-04-h4-49">孤对电子/双自由基</h4>
 <p>使用孤对电子符号来表示路易斯结构中常见的孤对电子。</p>
 <p>使用孤对子符号：</p>
 <p>1. 按住鼠标按钮在化学符号工具上，然后拖动以从面板中选择孤对子。</p>
 <p>2. 点击并拖动原子到您希望放置孤对子的位置。孤对子会在固定位置与原子错开。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>当选择了孤对子工具后，如果您按ALT键点击原子，它将放置孤对子条符号而不是孤对子双点符号。</p></div>
-<h4>电子和自由基推动</h4>
+<h4 id="sec-12-04-h4-55">电子和自由基推动</h4>
 <p>ChemDraw提供了电子推力和自由基推力工具，用于说明电子转移。电子转移可以绘制在原子、键和轨道之间。有关更多信息，请参见<a class="xref" href="#/ch-09/sec-09-07-h3-83">电子和自由基推动</a>。</p>
-<h4>自由基</h4>
+<h4 id="sec-12-04-h4-57">自由基</h4>
 <p>使用自由基符号表示单个非键电子。</p>
 <p>使用自由基符号：</p>
 <p>1. 按住鼠标按钮在化学符号工具上，然后拖动以从面板中选择自由基。</p>
 <p>2. 点击并拖动原子到您希望放置自由基符号的位置。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>当孤对电子符号位于未标记的碳原子旁时，被解释为二价自由基。</p></div>
-<h4>自由基阳离子和自由基阴离子</h4>
+<h4 id="sec-12-04-h4-63">自由基阳离子和自由基阴离子</h4>
 <p>使用电荷自由基符号来表示带电的自由基。</p>
 <p>使用电荷自由基符号：</p>
 <p>1. 将鼠标按钮悬停在化学符号工具上，然后拖动以从面板中选择符号。</p>
 <p>2. 点击并拖动原子到您希望放置符号的位置。</p>
 <p>3. 点击原子以添加水平方向的自由基阳离子或自由基阴离子符号。</p>
-<h4>电荷符号</h4>
+<h4 id="sec-12-04-h4-69">电荷符号</h4>
 <p>要绘制电荷并将其与结构关联起来：</p>
 <p>1. 将鼠标按钮悬停在化学符号工具上，然后拖动以从面板中选择电荷符号。</p>
 <p>2. 点击并拖动您想要赋予电荷的原子。</p>
 <p>氢原子的数量会根据电荷的添加适当增加或减少。</p>
-<h4>连接点</h4>
+<h4 id="sec-12-04-h4-74">连接点</h4>
 <p>在聚合物结合组合合成、蛋白质化学及其他情况下，指示连接点非常有用。化学符号工具栏包含连接点绘制工具，这些工具能够指示连接点，同时保留化学含义。</p>
 <figure class="doc-figure plain" id="fig-sec-12-04-76">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1367.webp" data-caption="">
@@ -6651,7 +6651,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>珠子工具用于指示与树脂的连接。这些工具可用于查询中的不同连接方式（参见<a class="xref" href="#/ch-09/sec-09-03">连接点</a>）；但只有菱形工具显示等级号。这意味着，当您在结构中添加菱形符号时，这些点将具有顺序编号。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>您可以通过使用框选工具选中珠子，然后拖动调整大小手柄来调整聚合物珠子的大小。</p></div>
-<h4>旋转符号</h4>
+<h4 id="sec-12-04-h4-79">旋转符号</h4>
 <p>您可以围绕原始绘制端旋转自由基阴离子、阳离子和孤对电子符号。例如，自由基阳离子符号可以从电荷位置旋转并调整大小。信息窗口会在您旋转时显示符号一端与X轴的夹角。</p>
 <p>要旋转化学符号：</p>
 <p>1. 选择化学符号。</p>
@@ -6672,9 +6672,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <div class="callout"><p><span class="callout-label">注意：</span>对于无法在Chem3D预览窗口中查看的分子，会显示“无预览可用”的消息。</p></div>
 <p>打开预览窗口后，可以在文档窗口或预览窗口中更改结构的外观。</p>
-<h4>在文档窗口中</h4>
+<h4 id="sec-12-05-h4-9">在文档窗口中</h4>
 <p>在预览窗口打开时，您仍然可以在文档窗口中修改您的绘图。预览窗口会更新以反映这些更改。</p>
-<h4>在 Chem3D 预览中</h4>
+<h4 id="sec-12-05-h4-11">在 Chem3D 预览中</h4>
 <p>预览窗口提供了多种查看结构的选择。</p>
 <figure class="doc-figure plain" id="fig-sec-12-05-13">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1372.webp" data-caption="">
@@ -6690,7 +6690,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>缩放 - 调整结构的显示大小。</li>
 <li>旋转 - 沿一个方向水平旋转结构。</li>
 <li>岩石 - 来回水平旋转结构。</li></ul>
-<h4>返回文档窗口</h4>
+<h4 id="sec-12-05-h4-23">返回文档窗口</h4>
 <p>要退出Chem3D预览，请关闭预览窗口。</p>
 <p>编辑3D模型：</p>
 <p>1. 双击3D结构，Chem3D将打开。</p>
@@ -6711,7 +6711,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>2. 使用主工具栏中的“结构视角”选择工具，可以旋转生成的3D结构。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>2D到3D转换旨在快速生成合理的3D结构。该过程是逐步进行的：为了改进3D结构，只需反复运行<a class="xref" href="#/ch-12/sec-12-05-h3-29">3D清理</a>功能即可。</p></div>
-<h4>与芳香环配位的金属的3D清理</h4>
+<h4 id="sec-12-05-h4-40">与芳香环配位的金属的3D清理</h4>
 <p>ChemDraw现在支持与芳香环配位的金属（例如金属茂化合物）的3D清理。经过3D清理后，金属茂化合物通常呈现交错构象。金属与芳香环中心的键保持与环平面垂直，并终止于环的中心位置。然而，如果存在其他力使C-M-C键偏离180度，则可能出现例外情况。</p>
 <figure class="doc-figure plain" id="fig-sec-12-05-42">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1379.webp" data-caption="">
@@ -6765,9 +6765,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>垂直箭头用于延长某个区域或形成新月形</p>
 <h3 id="sec-12-06-h3-11">Rf显示</h3>
 <p>右键点击某个区域并选择“显示Rf”，以指示该区域的保留值。默认情况下，Rf的值设置为两位小数。</p>
-<h4>移动标签</h4>
+<h4 id="sec-12-06-h4-13">移动标签</h4>
 <p>可以使用选择工具点击并拖动标签，或者右键点击标签并选择“位置”。在“位置指示”框中编辑数值。</p>
-<h4>编辑Rf值</h4>
+<h4 id="sec-12-06-h4-15">编辑Rf值</h4>
 <p>使用文本工具选择标签并编辑其值。</p>
 <ul><li>如果您更改Rf值，斑点将移动到所指示的新位置。</li>
 <li>如果您将Rf值编辑为不同的精度，该精度将被保留。</li></ul>
@@ -6827,10 +6827,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1399.webp" width="547" height="429" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>溶剂</h4>
+<h4 id="sec-12-07-h4-5">溶剂</h4>
 <p>在 ChemNMR 中，溶剂并非可用户自定义，只能通过添加新的自定义位移校正数据来更改。默认 ChemNMR 数据库中的大多数光谱都是在氘化氯仿中进行的，但该数据库旨在无溶剂环境下使用。在</p>
 <p>ChemDraw 中，可以通过偏好设置对话框选择氘化氯仿或氘化二甲基亚砜作为溶剂。依赖于溶剂的谱线位移通常被标记为“粗略”预测。</p>
-<h4>光谱仪频率</h4>
+<h4 id="sec-12-07-h4-8">光谱仪频率</h4>
 <p>ChemNMR 默认的质子核磁共振估计频率为 300 MHz。要更改默认频率，可以使用偏好设置对话框设置新频率，或者同时按住 <kbd>Alt</kbd> 键选择“预测 1HNMR 位移”，然后输入 MHz 频率并运行光谱。新频率将在重置前持续有效，包括关闭 ChemDraw 之后也是如此。光谱仪频率参数仅适用于质子核磁共振。</p>
 <p>有关更多信息，请参阅：</p>
 <ul><li>“NMR 位移”（如何在 ChemDraw 中运行 NMR 预测）</li>
@@ -6885,12 +6885,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-12-07-h3-56">自定义化学位移校正数据</h3>
 <p>您可以添加自己的质子预测偏移校正数据，以补充ChemNMR算法所使用的现有数据。您将数据以SD文件形式提供，并使用该文件更新ChemDraw和ChemNMR数据库。</p>
 <p>使用第三方工具，如ACD Labs软件或Mnova Lite，您可以优化预测结果，从而支持分析过程。通过Mnova Lite，您可以在Mnova NMR中分配光谱并将这些分配结果保存到SD文件中。将它们添加到ChemNMR数据库中。随着足够的数据添加，预测结果会得到改进。（请参考您的应用程序用户指南获取具体说明）。</p>
-<h4>NMR数据格式</h4>
+<h4 id="sec-12-07-h4-59">NMR数据格式</h4>
 <p>您添加到 SDF 文件中的校正数据必须遵循以下格式：&gt; <kbd>SHIFT</kbd> &lt;原子ID&gt;,&lt;位移值&gt;,<kbd>ignored</kbd></p>
 <p>例如：&gt; <kbd>SHIFT1</kbd> 2.9.61,0.0</p>
 <p>&gt; <kbd>SHIFT2</kbd> 3,8.92,0.0</p>
 <p>每个分子的校正数据必须出现在该分子的结构数据之后。例如，如果您的 SDF 文件包含苯，那么核磁共振数据必须紧接在苯的结构数据之后。</p>
-<h4>更新 ChemNMR 数据库</h4>
+<h4 id="sec-12-07-h4-64">更新 ChemNMR 数据库</h4>
 <p>一旦您拥有包含补充数据的 SDF 文件，请按照以下步骤更新 ChemNMR 数据库：</p>
 <p>1. 退出 ChemDraw。</p>
 <p>2. 找到 ChemDraw 和 ChemNMR 目录。</p>
@@ -6904,13 +6904,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li><kbd>input file</kbd>是包含修正数据的SDF文件的完整路径和文件名。</li>
 <li><kbd>resource directory</kbd>和<kbd>output directory</kbd>是ChemNMR目录的完整路径。</li></ul>
 <p>6. 重启ChemDraw。</p>
-<h4>恢复默认NMR数据</h4>
+<h4 id="sec-12-07-h4-78">恢复默认NMR数据</h4>
 <p>为了停止使用自己的数据并将ChemDraw恢复至原始设置：</p>
 <p>1. 退出 ChemDraw。</p>
 <p>2. 找到ChemNMR目录。</p>
 <p>3. 删除Ushiftdb5H1.txt和Usimilvecx.h1文件。</p>
 <p>4. 重启ChemDraw。</p>
-<h4>示例补充数据</h4>
+<h4 id="sec-12-07-h4-84">示例补充数据</h4>
 <p>下面的示例是一个包含两个结构补充NMR数据的SDF文件。补充数据遵循结构数据格式，并用灰色阴影表示以便清晰识别。</p>
 <p>ACD/Labs07190711112D</p>
 <p>14 14 0 0 0 0 0 0 0 0 15 V2000 5.7578 -1.9992 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 5.7578 -3.3267 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 4.6062 -1.3275 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 4.6062 -3.9825 0.0000 N 0 0 0 0 0 0 0 0 0 0 0 0 3.4547 -1.9992 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 3.4547 -3.3267 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 6.9094 -1.3275 0.0000 N 0 3 0 0 0 0 0 0 0 0 0 0 8.0609 -1.9992 0.0000 O 0 5 0 0 0 0 0 0 0 0 0 0 6.9094 -0.0000 0.0000 O 0 0 0 0 0 0 0 0 0 0 0 0 2.3031 -1.3275 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 2.3031 -0.0000 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 1.1516 -1.9992 0.0000 C 0 0 0 0 0 0 0 0 0 0 0 0 1.1516 -3.3267 0.0000 O 0 0 0 0 0 0 0 0 0 0 0 0 0.0000 -1.3275 0.0000 O 0 0 0 0 0 0 0 0 0 0 0 0 1 2 1 0 0 0 0 1 3 2 0 0 0 0 1 7 1 0 0 0 0 2 4 2 0 0 0 0 3 5 1 0 0 0 0 4 6 1 0 0 0 0 5 6 2 0 0 0 0 5 10 1 0 0 0 0 7 8 1 0 0 0 0 7 9 2 0 0 0 0 10 11 1 0 0 0 0 10 12 1 0 0 0 0 12 13 2 0 0 0 0 12 14 1 0 0 0 0 M ZZC 1 5 M ZZC 2 6 M ZZC 3 4 M ZZC 4 1 M ZZC 5 3 M ZZC 6 2 M CHG 2 7 1 8 -1</p>
@@ -7160,10 +7160,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>显示或隐藏结构：</p>
 <p>1. 选择结构。</p>
 <p>2. 选择 ChemOffice&gt;<span class="ui-path">Structure&gt;Show or Hide</span>。</p>
-<h4>对齐结构</h4>
+<h4 id="sec-13-09-h4-33">对齐结构</h4>
 <p>某个结构可能太大而超出其单元格范围，或者位置不当。</p>
 <p>要对齐结构，请选择包含该结构的单元格，然后进入 ChemOffice&gt;<span class="ui-path">Structure&gt;Align</span>。这些单元格会调整以显示其内容。</p>
-<h4>调整结构大小</h4>
+<h4 id="sec-13-09-h4-36">调整结构大小</h4>
 <p>1. 选择您想要调整大小的结构所在的单元格。</p>
 <p>2. 进入 ChemOffice&gt;<span class="ui-path">Structure&gt;Resize</span>。所选结构上会出现调整手柄。</p>
 <p>3. 点击并拖动调整手柄来改变结构的大小。您对图片所做的任何更改都会相应地反映在其他结构中。</p>
@@ -7181,14 +7181,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>5. 点击确定。</p>
 <p>每个属性都是使用“最佳可用”方法计算得出的。如果单元格引用参数指向无效的结构单元格，则单元格中显示#N/A。</p>
 <p>所有 ChemDraw/Excel 功能如下所述。</p>
-<h4>化学名称</h4>
+<h4 id="sec-13-10-h4-9">化学名称</h4>
 <p>显示化学结构的系统命名法，并支持Cahn-Ingold-Prelog立体化学规则。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-11">功能</h4>
 <p>CFW_CHEMICAL_NAME（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CFW_CHEMICAL_NAME(A2)</p>
 <p>结果：1-(2,3-二氢-1H-茚-2-基)丙-2-酮</p>
-<h4>化学成分</h4>
+<h4 id="sec-13-10-h4-16">化学成分</h4>
 <p>当仅使用单元格引用调用此函数时，它将显示结构中所有元素的元素重量百分比。当使用单元格引用和原子符号调用此函数时，它将显示结构中给定元素的重量比例。</p>
 <p>函数 CHEM_COMPOSITION（单元格引用）</p>
 <p>CHEM_COMPOSITION(单元格引用, 原子符号)</p>
@@ -7199,9 +7199,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">在单元格中</span><span class="kv-v">=CHEM_COMPOSITION(A2, &quot;C&quot;)</span></div>
 <div class="kv-item"><span class="kv-k">结果</span><span class="kv-v">0.827188133</span></div>
 </div>
-<h4>化学式</h4>
+<h4 id="sec-13-10-h4-25">化学式</h4>
 <p>显示单元格中结构的化学式。</p>
-<h4>函数</h4>
+<h4 id="sec-13-10-h4-27">函数</h4>
 <p>CHEM_FORMULA（单元格引用）</p>
 <p>CHEMPROPSTD_MOL_FORMULA（单元格引用）</p>
 <p>示例</p>
@@ -7211,10 +7211,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">在单元格中</span><span class="kv-v">=CHEMPROPSTD_MOL_FORMULA(A2)</span></div>
 <div class="kv-item"><span class="kv-k">结果</span><span class="kv-v">C12H14O</span></div>
 </div>
-<h4>分子质量</h4>
+<h4 id="sec-13-10-h4-35">分子质量</h4>
 <p>显示该结构的平均分子质量，其中原子质量基于元素所有同位素质量的加权平均值。</p>
 <p>单位：原子质量单位</p>
-<h4>函数</h4>
+<h4 id="sec-13-10-h4-38">函数</h4>
 <p>CHEM_MOLWEIGHT（单元格引用）</p>
 <p>CHEMPROPSTD_MOL_WEIGHT（单元格引用）</p>
 <p>CHEMPROPSTD_MASS（单元格引用）</p>
@@ -7227,17 +7227,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">在单元格中</span><span class="kv-v">=CHEMPROPSTD_MASS(A2)</span></div>
 <div class="kv-item"><span class="kv-k">结果</span><span class="kv-v">174.238960</span></div>
 </div>
-<h4>精确质量</h4>
+<h4 id="sec-13-10-h4-49">精确质量</h4>
 <p>显示分子的精确分子质量，其中每个原子的原子质量基于该元素最常见的同位素。</p>
 <p>单位：克/摩尔</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-52">功能</h4>
 <p>CHEMPROPSTD_EXACT_MASS（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPSTD_EXACT_MASS(A2)</p>
 <p>结果：174.104465</p>
-<h4>原子数</h4>
+<h4 id="sec-13-10-h4-57">原子数</h4>
 <p>当仅使用单元格引用调用此函数时，它将显示结构中的总原子数。当使用单元格引用和原子符号调用此函数时，它将显示结构中该元素的原子数。</p>
-<h4>函数</h4>
+<h4 id="sec-13-10-h4-59">函数</h4>
 <p>CHEM_NUM_ATOMS（单元格引用）</p>
 <p>CHEM_NUM_ATOMS(单元格引用, 原子符号)</p>
 <p>示例</p>
@@ -7247,129 +7247,129 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">在单元格中</span><span class="kv-v">=CHEM_NUM_ATOMS(A2, &quot;C&quot;)</span></div>
 <div class="kv-item"><span class="kv-k">结果</span><span class="kv-v">12</span></div>
 </div>
-<h4>氢键受体的数量</h4>
+<h4 id="sec-13-10-h4-67">氢键受体的数量</h4>
 <p>根据拓扑结构显示氢键受体的数量。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-69">功能</h4>
 <p>CHEM_NUM_HBACCEPTORS（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEM_NUM_HBACCEPTORS(A2)</p>
 <p>结果：1</p>
-<h4>氢键供体数量</h4>
+<h4 id="sec-13-10-h4-74">氢键供体数量</h4>
 <p>根据拓扑结构显示氢键供体的数量。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-76">功能</h4>
 <p>CHEM_NUM_HBDONORS（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEM_NUM_HBDONORS(A2)</p>
 <p>结果：0</p>
-<h4>SMILES 字符串</h4>
+<h4 id="sec-13-10-h4-81">SMILES 字符串</h4>
 <p>显示该结构的 SMILES 字符串。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-83">功能</h4>
 <p>CHEM_SMILES（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEM_SMILES(A2)</p>
 <p>结果：O=C(C)CC(C1)Cc2c1cccc2</p>
-<h4>形式电荷</h4>
+<h4 id="sec-13-10-h4-88">形式电荷</h4>
 <p>显示分子上的净电荷。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-90">功能</h4>
 <p>CHEMPROPSTD_FORMAL_CHARGE（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPSTD_FORMAL_CHARGE(A2)</p>
 <p>结果：-1</p>
-<h4>单元格是否有结构图？</h4>
+<h4 id="sec-13-10-h4-95">单元格是否有结构图？</h4>
 <p>如果单元格包含ChemOffice/Excel结构图或反应图，则返回TRUE；否则返回FALSE。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-97">功能</h4>
 <p>ISSTRUCTURE（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=ISSTRUCTURE(A2)</p>
 <p>结果：False</p>
-<h4>单元格是否有反应图？</h4>
+<h4 id="sec-13-10-h4-102">单元格是否有反应图？</h4>
 <p>如果单元格中包含反应图，则返回TRUE。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-104">功能</h4>
 <p>ISREACTION（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=ISREACTION(A2)</p>
 <p>结果：True</p>
-<h4>沸点</h4>
+<h4 id="sec-13-10-h4-109">沸点</h4>
 <p>在1个大气压下的分子沸点。</p>
 <p>单位</p>
 <p>开尔文</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-113">功能</h4>
 <p>CHEMPROPPRO_BOILING_POINT（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROP_BOILING(A2)</p>
 <p>在单元格中：=CHEMPROPPRO_BOILING_POINT(A2)</p>
 <p>结果：540.059</p>
-<h4>熔点/冰点</h4>
+<h4 id="sec-13-10-h4-119">熔点/冰点</h4>
 <p>该结构在1个大气压下的熔点/冰点。</p>
 <p>单位</p>
 <p>开尔文</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-123">功能</h4>
 <p>CHEMPROPPRO_MELTING_POINT（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_MELTING_POINT(A2)</p>
 <p>结果：331.31</p>
-<h4>蒸气压</h4>
+<h4 id="sec-13-10-h4-128">蒸气压</h4>
 <p>该结构在25°C下的蒸气压。</p>
 <p>单位</p>
 <p>Pa</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-132">功能</h4>
 <p>CHEMPROPPRO_VAPOR_PRESSURE（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_VAPOR_PRESSURE(A2)</p>
 <p>结果：47.57999897</p>
-<h4>临界压力</h4>
+<h4 id="sec-13-10-h4-137">临界压力</h4>
 <p>在临界温度下使该结构液化所需的最小压力。</p>
 <p>单位条</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-140">功能</h4>
 <p>CHEMPROPPRO_CRITICAL_PRESSURE（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_CRITICAL_PRESSURE(A2)</p>
 <p>结果：49.804</p>
-<h4>临界温度</h4>
+<h4 id="sec-13-10-h4-145">临界温度</h4>
 <p>无论施加多大的压力，该结构的气体形式都无法液化的温度。</p>
 <p>单位</p>
 <p>开尔文</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-149">功能</h4>
 <p>CHEMPROPPRO_CRITICAL_TEMPERATURE（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_CRITICAL_TEMPERATURE(A2)</p>
 <p>结果：615.351</p>
-<h4>临界体积</h4>
+<h4 id="sec-13-10-h4-154">临界体积</h4>
 <p>在化合物的临界温度和压力下的体积。</p>
 <p>单位：cm3/mole</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-157">功能</h4>
 <p>CHEMPROPPRO_CRITICAL_VOLUME（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_CRITICAL_VOLUME(A2)</p>
 <p>结果：562.5</p>
-<h4>吉布斯自由能</h4>
+<h4 id="sec-13-10-h4-162">吉布斯自由能</h4>
 <p>该结构在298.15 K和1 atm下的吉布斯自由能。</p>
 <p>单位：kJ/mole</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-165">功能</h4>
 <p>CHEMPROPPRO_GIBBS_FREE_ENERGY（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_GIBBS_FREE_ENERGY(A2)</p>
 <p>结果：84.77</p>
-<h4>形成热</h4>
+<h4 id="sec-13-10-h4-170">形成热</h4>
 <p>该结构在298.15 K和1 atm下的形成热。</p>
 <p>单位：千卡/摩尔</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-173">功能</h4>
 <p>CHEMPROPPRO_HEAT_OF_FORMATION（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_HEAT_OF_FORMATION(A2)</p>
 <p>结果：-105.73</p>
-<h4>理想气体热容</h4>
+<h4 id="sec-13-10-h4-178">理想气体热容</h4>
 <p>理想气体化合物在298.15 K、1 atm压力下的摩尔热容常数。</p>
 <p>单位</p>
 <p>J/[摩尔·K]</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-182">功能</h4>
 <p>CHEMPROPPRO_IDEAL_GAS_THERMAL_CAPACITY（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_IDEAL_GAS_THERMAL_CAPACITY(A2)</p>
 <p>结果：201.036</p>
-<h4>LogP</h4>
+<h4 id="sec-13-10-h4-187">LogP</h4>
 <p>正辛醇/水分配系数的对数。</p>
-<h4>函数</h4>
+<h4 id="sec-13-10-h4-189">函数</h4>
 <p>CHEMPROPPRO_LOGP（单元格引用）</p>
 <p>CLOGP_DRIVER_PARTITION_COEFFICIENT（单元格引用）</p>
 <p>示例</p>
@@ -7379,10 +7379,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">在单元格中</span><span class="kv-v">=CLOGP_DRIVER_PARTITION_COEFFICIENT(A2)</span></div>
 <div class="kv-item"><span class="kv-k">结果</span><span class="kv-v">2.243</span></div>
 </div>
-<h4>摩尔折射率</h4>
+<h4 id="sec-13-10-h4-197">摩尔折射率</h4>
 <p>摩尔折射率。</p>
 <p>单位：cm3/mole</p>
-<h4>函数</h4>
+<h4 id="sec-13-10-h4-200">函数</h4>
 <p>CHEMPROPPRO_MOL_REFRACTIVITY（单元格引用）</p>
 <p>CLOGP_DRIVER_MOL_REFRACTIVITY（单元格引用）</p>
 <p>示例</p>
@@ -7392,161 +7392,161 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="kv-item"><span class="kv-k">在单元格中</span><span class="kv-v">=CLOGP_DRIVER_MOL_REFRACTIVITY(A2)</span></div>
 <div class="kv-item"><span class="kv-k">结果</span><span class="kv-v">5.3297</span></div>
 </div>
-<h4>水溶性</h4>
+<h4 id="sec-13-10-h4-208">水溶性</h4>
 <p>在25°C下该结构的水溶性预测。</p>
 <p>单位：mg/L</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-211">功能</h4>
 <p>CHEMPROPPRO_WATER_SOLUBILITY（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPPRO_WATER_SOLUBILITY(A2)</p>
 <p>结果：0</p>
-<h4>Connolly溶剂可接触表面积</h4>
+<h4 id="sec-13-10-h4-216">Connolly溶剂可接触表面积</h4>
 <p>球形探针（代表溶剂）在分子模型上滚动时的中心位置。</p>
 <p>单位</p>
 <p>埃平方</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-220">功能</h4>
 <p>CHEMPROPSTD_CONNOLLY_ACCESSIBLE_AREA（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPSTD_CONNOLLY_ACCESSIBLE_AREA(A2)</p>
 <p>结果：428.557</p>
 <div class="callout"><p><span class="callout-label">注意：</span>计算中使用的默认探针半径为1.4埃。</p></div>
-<h4>Connolly 分子表面积</h4>
+<h4 id="sec-13-10-h4-226">Connolly 分子表面积</h4>
 <p>当球形探针（代表溶剂）在分子模型上滚动时形成的接触面。</p>
 <p>单位</p>
 <p>埃平方</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-230">功能</h4>
 <p>CHEMPROPSTD_CONNOLLY_MOLECULAR_AREA（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPSTD_CONNOLLY_MOLECULAR_AREA(A2)</p>
 <p>结果：212.294</p>
 <div class="callout"><p><span class="callout-label">注意：</span>计算中使用的默认探针半径为1.4埃。</p></div>
 <div class="callout"><p><span class="callout-label">注意：</span>表面积计算是使用迈克尔·康诺利（M.L. Connolly）开发的分子表面积和体积计算程序进行的（M.L. Connolly，《分子表面包》，J. Mol. Graphics 1993, 11）。</p></div>
-<h4>Connolly 溶剂排除体积</h4>
+<h4 id="sec-13-10-h4-237">Connolly 溶剂排除体积</h4>
 <p>接触分子表面内的体积。</p>
 <p>单位</p>
 <p>安斯特拉姆3</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-241">功能</h4>
 <p>CHEMPROPSTD_CONNOLLY_SOLVENT_EXCLUDED_VOLUME（单元格引用）</p>
 <p>示例</p>
 <p>单元格中：=CHEMPROPSTD_CONNOLLY_SOLVENT_EXCLUDED_VOLUME(A2)</p>
 <p>结果：170.277</p>
 <div class="callout"><p><span class="callout-label">注意：</span>体积计算使用Michael Connolly的程序进行，该程序用于计算分子表面积和体积（M.L. Connolly。《分子表面包络》。J. Mol. Graphics 1993, 11）。</p></div>
-<h4>椭圆形</h4>
+<h4 id="sec-13-10-h4-247">椭圆形</h4>
 <p>分子表面积与最小表面积的比值。最小表面积是指一个球体表面积，其值等于分子的溶剂排除体积。根据Connolly 分子表面积和溶剂排除体积属性进行计算。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-249">功能</h4>
 <p>CHEMPROPSTD_OVALITY（单元格引用）</p>
 <p>示例</p>
 <p>单元格中：=CHEMPROPSTD_OVALITY(A2)</p>
 <p>结果：1.428947</p>
-<h4>主惯性矩（X, Y, Z）</h4>
+<h4 id="sec-13-10-h4-254">主惯性矩（X, Y, Z）</h4>
 <p>当笛卡尔坐标轴为分子的主轴时对应的惯性矩。</p>
 <p>单位：克/摩尔 埃²</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-257">功能</h4>
 <p>CHEMPROPSTD_PRINCIPAL_MOMENT（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=CHEMPROPSTD_PRINCIPAL_MOMENT(A2)</p>
 <p>结果：249.546 1409.279 1658.824</p>
-<h4>巴拉班指数</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-262">巴拉班指数</h4>
+<h4 id="sec-13-10-h4-263">功能</h4>
 <p>MOLECULAR_TOPOLOGY_BALABAN_INDEX（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=MOLECULAR_TOPOLOGY_BALABAN_INDEX(A2)</p>
 <p>结果：29909</p>
-<h4>簇数</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-268">簇数</h4>
+<h4 id="sec-13-10-h4-269">功能</h4>
 <p>MOLECULAR_TOPOLOGY_CLUSTER_COUNT（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=MOLECULAR_TOPOLOGY_CLUSTER_COUNT(A2)</p>
 <p>结果：13</p>
-<h4>拓扑指数</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-274">拓扑指数</h4>
+<h4 id="sec-13-10-h4-275">功能</h4>
 <p>MOLECULAR_TOPOLOGY_MOLECULAR_TOPOLOGICAL_INDEX（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=MOLECULAR_TOPOLOGY_MOLECULAR_TOPOLOGICAL_INDEX(A2)</p>
 <p>结果：1998</p>
-<h4>可旋转键的数量</h4>
+<h4 id="sec-13-10-h4-280">可旋转键的数量</h4>
 <p>功能</p>
 <p>MOLECULAR_TOPOLOGY_NUM_ROTATABLE_BONDS（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=MOLECULAR_TOPOLOGY_NUM_ROTATABLE_BONDS(A2)</p>
 <p>结果：2</p>
-<h4>极性表面积</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-286">极性表面积</h4>
+<h4 id="sec-13-10-h4-287">功能</h4>
 <p>MOLECULAR_TOPOLOGY_POLAR_SURFACE_AREA（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=分子拓扑-极面面积（A2）</p>
 <p>结果：17.07</p>
-<h4>半径</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-292">半径</h4>
+<h4 id="sec-13-10-h4-293">功能</h4>
 <p>MOLECULAR_TOPOLOGY_RADIUS（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=分子拓扑-半径（A2）</p>
 <p>结果：4</p>
-<h4>形状属性</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-298">形状属性</h4>
+<h4 id="sec-13-10-h4-299">功能</h4>
 <p>MOLECULAR_TOPOLOGY_SHAPE_ATTRIBUTE（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=分子拓扑-形状属性（A2）</p>
 <p>结果：11.076923</p>
-<h4>形状系数</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-304">形状系数</h4>
+<h4 id="sec-13-10-h4-305">功能</h4>
 <p>MOLECULAR_TOPOLOGY_SHAPE_COEFFICIENT（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=分子拓扑形状系数(A2)</p>
 <p>结果：0</p>
-<h4>度数和</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-310">度数和</h4>
+<h4 id="sec-13-10-h4-311">功能</h4>
 <p>MOLECULAR_TOPOLOGY_SUM_OF_DEGREES（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=MOLECULAR_TOPOLOGY_SUM_OF_DEGREES(A2)</p>
 <p>结果：28</p>
-<h4>价态总和</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-316">价态总和</h4>
+<h4 id="sec-13-10-h4-317">功能</h4>
 <p>MOLECULAR_TOPOLOGY_SUM_OF_VALENCE_DEGREES（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=MOLECULAR_TOPOLOGY_SUM_OF_VALENCE_DEGREES(A2)</p>
 <p>结果：40</p>
-<h4>拓扑直径</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-322">拓扑直径</h4>
+<h4 id="sec-13-10-h4-323">功能</h4>
 <p>MOLECULAR_TOPOLOGY_TOPOLOGICAL_DIAMETER（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=MOLECULAR_TOPOLOGY_TOPOLOGICAL_DIAMETER(A2)</p>
 <p>结果：7</p>
-<h4>总连通性</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-328">总连通性</h4>
+<h4 id="sec-13-10-h4-329">功能</h4>
 <p>MOLECULAR_TOPOLOGY_TOTAL_CONNECTIVITY（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=MOLECULAR_TOPOLOGY_TOTAL_CONNECTIVITY(A2)</p>
 <p>结果：0.009821</p>
-<h4>总价键连通性</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-334">总价键连通性</h4>
+<h4 id="sec-13-10-h4-335">功能</h4>
 <p>MOLECULAR_TOPOLOGY_TOTAL_VALENCE_CONNECTIVITY（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=分子拓扑结构_总价态连通性(A2)</p>
 <p>结果：0.001157</p>
-<h4>维纳指数</h4>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-340">维纳指数</h4>
+<h4 id="sec-13-10-h4-341">功能</h4>
 <p>MOLECULAR_TOPOLOGY_WIENER_INDEX（单元格引用）</p>
 <p>示例</p>
 <p>在细胞中：=分子拓扑结构_维纳指数(A2)</p>
 <p>结果：249</p>
 <h3 id="sec-13-10-h3-346">MOLECULAR_NETWORKS_LOGP</h3>
 <p>分配系数是指两种溶液之间未电离化合物浓度的比值。溶剂中未电离溶质浓度比的对数称为LogP。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-348">功能</h4>
 <p>MOLECULAR_NETWORKS_LOGP（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=MOLECULAR_NETWORKS_LOGP(A4)</p>
 <p>结果：3.019</p>
 <h3 id="sec-13-10-h3-353">MOLECULAR_NETWORKS_LOGS</h3>
 <p>MOLECULAR_NETWORKS_LogS用于确定物质的溶解度，以摩尔/升为单位测量。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-355">功能</h4>
 <p>MOLECULAR_NETWORKS_LOGS（单元格引用）</p>
 <p>示例</p>
 <p>在单元格中：=MOLECULAR_NETWORKS_LOGS(A4)</p>
 <p>结果：-2.029</p>
 <h3 id="sec-13-10-h3-360">MOLECULAR_NETWORKS_PKa</h3>
 <p>MOLECULAR_NETWORKS_PKa是酸解离常数Ka的负对数。它描述了化合物或离子在溶液中解离的倾向。</p>
-<h4>功能</h4>
+<h4 id="sec-13-10-h4-362">功能</h4>
 <p>MOLECULAR_NETWORKS_PKa（单元格引用）</p>
 <p>示例</p>
 <p>单元格中：=MOLECULAR_NETWORKS_PKa(A4)</p>
@@ -7554,7 +7554,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-13-10-h3-367">预测药物特性</h3>
 <p>使用ChemDraw/Excel函数，可以创建计算器来确定结构的药物特性。您可以计算以下数值：</p>
 <p>1. 利平斯基五规则 2. Ghose 修正规则 3. 康格里夫三规则</p>
-<h4>利平斯基五规则</h4>
+<h4 id="sec-13-10-h4-370">利平斯基五规则</h4>
 <p>利平斯基规则使用五个标准来判断一种物质是否具有药物特性。该物质必须满足以下条件：</p>
 <ul><li>5个或更少的氢键供体。</li>
 <li>10个或更少的氢键受体。</li>
@@ -7569,7 +7569,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>CHEMPROPPRO.LOGP()</li></ul>
 <p>2. 验证函数返回的值是否符合利平斯基规则标准。例如，如果CHEM.MOLWEIGHT()返回的值小于500，则满足利平斯基的第三个标准。</p>
 <p>3. 计算符合的标准数量。如果违反的情况少于两种，则利平斯基规则得到满足。</p>
-<h4>Ghose改进标准</h4>
+<h4 id="sec-13-10-h4-385">Ghose改进标准</h4>
 <p>Ghose改进标准遵循以下准则：</p>
 <ul><li>原子数在20到70之间。</li>
 <li>摩尔折射率在40到130之间。</li>
@@ -7584,8 +7584,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>CHEMPROPPRO.LOGP()</li></ul>
 <p>2. 验证函数返回的值是否符合Ghose改进标准。例如，如果函数CHEMPROPPRO.LOGP()返回的该结构值在-0.4到+5.6之间，则满足Ghose改进的第四项标准。</p>
 <p>3. 计算满足的标准数量。如果违反的数量少于两个，则Ghose修改要求得到满足。</p>
-<h4>康格里夫三规则</h4>
-<p>“康格里夫三规则”使用以下标准：</p>
+<h4 id="sec-13-10-h4-400">康格里夫三规则</h4>
+<p><a class="xref" href="#/ch-13/sec-13-10-h4-400">康格里夫三规则</a>使用以下标准：</p>
 <ul><li>少于三个的氢键供体。</li>
 <li>少于三个的氢键受体。</li>
 <li>分子量低于300道尔顿。</li>
@@ -7617,7 +7617,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="table-wrap"><table class="doc-table" data-table="sec-13-11-12">
 <thead><tr><th>B</th><th>F</th><th>“MOLECULAR_NETWORKS_ LOGP”</th><th>S</th></tr></thead>
 <tbody>
-<tr><td>“Balaban 指数”</td><td>“形式电荷”</td><td>“MOLECULAR_NETWORKS_ LOGS”</td><td>“形状属性”</td></tr>
+<tr><td>“Balaban 指数”</td><td><a class="xref" href="#/ch-13/sec-13-10-h4-88">形式电荷</a></td><td>“MOLECULAR_NETWORKS_ LOGS”</td><td><a class="xref" href="#/ch-13/sec-13-10-h4-298">形状属性</a></td></tr>
 <tr><td>“沸点”</td><td>“冰点”</td><td>“MOLECULAR_NETWORKS_ PKa”</td><td>形状系数</td></tr>
 <tr><td>C</td><td>G</td><td>“分子式”</td><td>“度之和”</td></tr>
 <tr><td>“簇数”</td><td>吉布斯自由能</td><td>“分子量”</td><td>价态总和</td></tr>
@@ -7634,10 +7634,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>临界温度</td><td>M</td><td>极地表面积</td><td>蒸汽压</td></tr>
 <tr><td>“关键量”</td><td>“mass”</td><td>惯性主矩</td><td>W</td></tr>
 <tr><td>E</td><td>“熔点”</td><td>R</td><td>水溶性</td></tr>
-<tr><td>“精确质量”</td><td>摩尔折射率</td><td>“半径”</td><td>“维也纳指数”</td></tr>
+<tr><td><a class="xref" href="#/ch-13/sec-13-10-h4-49">精确质量</a></td><td>摩尔折射率</td><td>“半径”</td><td>“维也纳指数”</td></tr>
 </tbody>
 </table></div>
-<h4>关于分子网络</h4>
+<h4 id="sec-13-11-h4-14">关于分子网络</h4>
 <p>*MOSES.pKa、MOSES.logS和MOSES.logP是基于Molecular Networks的chemoinformatics平台MOSES开发的计算计算器模块，用于预测化学化合物的酸解离常数、水溶性及辛醇/水分配系数。MOSES由Molecular Networks GmbH在德国埃尔朗根开发、维护并拥有。</p>
 <p>德国埃尔朗根。</p>
 <p>巴拉班指数</p>
@@ -7874,7 +7874,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-13-13-h3-2">快速入门</h3>
 <p>当您安装 ChemFinder 或 ChemOffice 时，CombiChem 插件也会被安装。CombiChem 需要 Microsoft 的软件支持。</p>
 <p>Excel 2010 或更高版本。</p>
-<h4>CombiChem协助服务</h4>
+<h4 id="sec-13-13-h4-5">CombiChem协助服务</h4>
 <p>CombiChem 在 Excel 工作表中提供帮助。请前往 ChemOffice&gt;CombiChem&gt;Help。</p>
 <p>默认情况下，您创建的每个工作表都包含简短说明，以帮助指导您。如果您看不到这些说明：</p>
 <p>1. 前往 ChemOffice&gt;CombiChem&gt;Preferences。</p>
@@ -7893,7 +7893,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>反应物中的所有通用原子必须由R 基团表示。</li>
 <li>溶剂、催化剂和其他“现实世界”元素不得包含在通用反应中。</li>
 <li>支持多步通用反应。</li></ul>
-<h4>输入一个通用反应</h4>
+<h4 id="sec-13-13-h4-20">输入一个通用反应</h4>
 <p>要输入通用反应，首先必须创建一个反应工作表：</p>
 <ul><li>进入ChemOffice&gt;CombiChem&gt;New Reaction。您的工作表中会出现一个名为“Reactions”的新工作表。</li></ul>
 <p>然后可以通过导入或直接在ChemDraw中绘制的方式将通用反应添加到反应工作表上。</p>
@@ -7907,13 +7907,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>4. 在 ChemDraw 中，前往 <span class="ui-path">File&gt;Exit</span>。您将被返回到 Excel，反应结果将出现在工作表中。</p>
 <ul><li>提示：要显示或隐藏反应，请点击“显示图片”或“隐藏图片”图标。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>一个反应模板中不要添加多个反应。</p></div>
-<h4>创建反应物工作表</h4>
+<h4 id="sec-13-13-h4-34">创建反应物工作表</h4>
 <p>通用反应至少包含一个通用反应物（具有一个或多个R 基团附着物的反应物）。在 Excel 中输入通用反应后，将为每个通用反应物创建一个工作表。CombiChem 使用这些反应物工作表来在数据库中搜索可用于合成的结构。在多步反应中，CombiChem 首先搜索第一步的反应物；但忽略中间反应物。</p>
 <p>创建反应物工作表：</p>
 <p>1. 选择“反应”工作表选项卡。</p>
 <p>2. 进入 ChemOffice&gt; CombiChem&gt;Reactants&gt;Make Reactant Worksheets。每个通用反应物都会新增一个工作表。</p>
 <p>CombiChem 为每个通用反应物创建一个工作表（通常，您输入的反应会有一个或两个反应物工作表）。</p>
-<h4>搜索反应物</h4>
+<h4 id="sec-13-13-h4-40">搜索反应物</h4>
 <p>当CombiChem创建反应物工作表时，这些工作表是空的。为了将数据库中的结构填充到每个工作表中，您必须将数据库作为SD文件导入，或者使用ChemFinder来搜索记录。</p>
 <p>要在SD文件中搜索反应物：</p>
 <p>1. 选择“反应物工作表”标签页。</p>
@@ -7951,7 +7951,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>点击“是”以替换现有工作表。现有工作表将被永久删除。</li>
 <li>点击“否”。不会创建新工作表，当前工作表将保留不变。</li></ul>
 <p>要保留现有的工作表，请前往 <span class="ui-path">File&gt;Save As </span>并保存该工作簿。然后，按照上述步骤重新创建反应物工作表。当被要求删除每个现有工作表时，请点击“是”。新的反应物工作表将被创建，而之前的工作簿将作为保存的文件保留下来。</p>
-<h4>创建实验</h4>
+<h4 id="sec-13-13-h4-78">创建实验</h4>
 <p>实验是指当反应物搜索结果应用于通用反应时生成的产品结构库。您可以为每个文件创建或列举多个实验。</p>
 <p>例如，您可以选取所有导入的反应物，并设计一项实验来包含所有可能的反应物组合。在计算出这些产物的性质后，您可能会决定其中10%的产物是</p>
 <p>值得在实验室中进行合成。然后您可以仅使用那些计算显示有前景的产品来开展实验。</p>
@@ -7991,7 +7991,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>5. 指定您希望将哪些孔位用作对照组、合成化合物，其余留空。点击一个孔位以更改其指定。</p>
 <p>6. 完成后，点击应用。</p>
-<h4>分配板</h4>
+<h4 id="sec-13-13-h4-114">分配板</h4>
 <p>下一步是将板分配给每个反应物和产物。</p>
 <p>要将反应物或产物分配到板上：</p>
 <p>1. 选择实验-反应物工作表。</p>
@@ -8008,7 +8008,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要移除所有井板分配：</p>
 <p>1. 选择您想要移除分配的作业表。</p>
 <p>2. 进入 ChemOffice&gt;CombiChem&gt;Plates&gt;Remove well assignments。</p>
-<h4>浏览孔板</h4>
+<h4 id="sec-13-13-h4-127">浏览孔板</h4>
 <p>在将反应物或产物分配给井之后，您可以查看每个井被分配了什么。</p>
 <p>1. 选择反应物或产物作业表。</p>
 <p>2. 进入 ChemOffice&gt;CombiChem&gt;Plates&gt;Browse Plates。孔板浏览器对话框将出现。</p>
@@ -8019,7 +8019,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_1570.webp" width="734" height="665" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>查看相关结构</h4>
+<h4 id="sec-13-13-h4-134">查看相关结构</h4>
 <p>在列举完实验后，可以查看哪些反应物转化为产物，或者哪些产物由特定的反应物产生。</p>
 <p>要查看相关结构：</p>
 <p>1. 在“实验反应物”或“实验产物”表格中选择一行。</p>
@@ -8047,17 +8047,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h2>为什么使用 ChemScript？</h2>
 <p class="lead-sec">ChemScript为您管理化学数据提供了极大的灵活性。使用ChemScript，您可以使用自定义规则对数据进行修改、查看和传输，并将其从一个地方转移到另一个地方。</p>
 <p>以下是几个常见的用途：</p>
-<h4>盐的分解和剥离</h4>
+<h4 id="sec-14-01-h4-2">盐的分解和剥离</h4>
 <p>识别并去除绘制结构中的盐片段，并记录纯化合物。</p>
-<h4>规范代码</h4>
+<h4 id="sec-14-01-h4-4">规范代码</h4>
 <p>为一组结构生成规范代码，并使用这些代码在数据中查找重复项。</p>
-<h4>文件格式转换</h4>
+<h4 id="sec-14-01-h4-6">文件格式转换</h4>
 <p>将结构或反应文件从一种格式转换为另一种格式。</p>
-<h4>生成属性</h4>
+<h4 id="sec-14-01-h4-8">生成属性</h4>
 <p>执行结构转名称（Struct=Name），或生成 ChemDraw 中存在的物理属性特征。</p>
-<h4>常见的框架方向</h4>
+<h4 id="sec-14-01-h4-10">常见的框架方向</h4>
 <p>根据常见子结构的既定方向来强制执行结构的标准方向。</p>
-<h4>2D结构图生成（SDG）与清理</h4>
+<h4 id="sec-14-01-h4-12">2D结构图生成（SDG）与清理</h4>
 <p>从无坐标的连接表生成新的2D结构，并使用</p>
 <p>ChemDraw算法清理现有的2D结构。</p>
 </section>
@@ -8122,35 +8122,35 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>ChemScript对象模型包含两个基本功能级别，如下所述。</p>
 <h3 id="sec-14-05-h3-4">ChemScript类</h3>
 <p>在最高层级上，API由四个类组成：</p>
-<h4>Atom</h4>
+<h4 id="sec-14-05-h4-6">Atom</h4>
 <p>化学元素、电荷、与邻近原子的键、绘制坐标、3D坐标（如有）、立体化学等。</p>
-<h4>化学键</h4>
+<h4 id="sec-14-05-h4-8">化学键</h4>
 <p>成键原子、键级等。</p>
-<h4>分子（Mol）</h4>
+<h4 id="sec-14-05-h4-10">分子（Mol）</h4>
 <p>一个化学连接表，可以表示一个或多个分子片段。此类还包含文件I/O功能和其他高级化学功能，如立体化学。</p>
-<h4>反应（Rxn）</h4>
+<h4 id="sec-14-05-h4-12">反应（Rxn）</h4>
 <p>一个包含一个或多个步骤的化学反应。</p>
 <h3 id="sec-14-05-h3-14">函数与算法</h3>
 <p>次级级别包含一组核心的高级功能，您可以对其进行修改以满足特定的业务需求。以下是一些示例说明。</p>
-<h4>基于模板的标准化</h4>
+<h4 id="sec-14-05-h4-16">基于模板的标准化</h4>
 <p>强制执行化学数据中功能基团结构的标准表示方式。</p>
-<h4>基于模板的产品生成</h4>
+<h4 id="sec-14-05-h4-18">基于模板的产品生成</h4>
 <p>根据一组反应物和一般定义的反应自动生成产物。例如，胺与羧酸盐之间的反应。</p>
-<h4>子结构识别与映射</h4>
+<h4 id="sec-14-05-h4-20">子结构识别与映射</h4>
 <p>具有子结构的分子的原子级对比。正向匹配能够提供子结构原子与分子中对应原子的原子级映射。</p>
-<h4>盐剥离</h4>
+<h4 id="sec-14-05-h4-22">盐剥离</h4>
 <p>根据预定义的盐片段列表从反应中去除盐类。</p>
-<h4>结构定向</h4>
+<h4 id="sec-14-05-h4-24">结构定向</h4>
 <p>依据常见的骨架既定定向，强制实施结构的标准定向。</p>
-<h4>2D结构生成与清理</h4>
+<h4 id="sec-14-05-h4-26">2D结构生成与清理</h4>
 <p>使用基于ChemDraw的算法从头开始生成结构，或在修改化学数据后通过程序进行生成。</p>
-<h4>规范代码</h4>
+<h4 id="sec-14-05-h4-28">规范代码</h4>
 <p>从化学结构中生成唯一的识别代码。</p>
-<h4>文件格式转换</h4>
+<h4 id="sec-14-05-h4-30">文件格式转换</h4>
 <p>使用Revvity支持的所有文件格式（CDX、CDXML、MOL、CHM、SKC、SMILES等）读取和写入文件数据。</p>
-<h4>化学名称与结构转换</h4>
+<h4 id="sec-14-05-h4-32">化学名称与结构转换</h4>
 <p>使用 ChemStruct=Name 功能可根据化学名称生成结构，也可根据结构生成名称。</p>
-<h4>分子力学</h4>
+<h4 id="sec-14-05-h4-34">分子力学</h4>
 <p>使用MM2力场优化分子结构。</p>
 </section>
 <section class="doc-section" id="sec-14-06">
@@ -8159,7 +8159,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>ChemDraw辅助文件安装的位置：</p>
 <p>在Windows中：C:\ProgramData\RevvitySignalsSoftware\ChemDrawApplications\ChemScript\Examples\</p>
 <p>为了简洁起见，我们不会在本手册中重复这些脚本，也不会尝试教授Python。不过，我们会简要描述这些代码示例可以做什么，以便您能够修改和扩展它们用于自身使用。在阅读教程时，建议您在IDLE中查看代码并按需要进行编辑，以了解每个示例的工作方式。关于IDLE的更多信息，请参阅<a class="xref" href="#/ch-14/sec-14-03-h3-27">入门指南</a>。</p>
-<h4>示例1：自动结构清理</h4>
+<h4 id="sec-14-06-h4-4">示例1：自动结构清理</h4>
 <p>此示例脚本同时清理多个ChemDraw文件中的结构。它使用与ChemDraw中相同的清理功能。该脚本位于Example.001/script.py目录中。脚本从源目录读取CDX结构文件，对每个结构应用清理功能，并将修改后的文件写入输出目录。原始文件保持不变。</p>
 <figure class="doc-figure has-caption" id="fig-sec-14-06-6">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1583.webp" data-caption="结构清理脚本读取一个结构文件（左侧），并创建一个新的、已清理的结构文件（右侧）。">
@@ -8169,26 +8169,26 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>此示例使用CDXML格式。其他格式，如MDL MOL，也可以被应用。您还可以强制</p>
 <p>ChemScript使用特定的文件格式进行数据读写。</p>
-<h4>示例2：创建SD文件</h4>
+<h4 id="sec-14-06-h4-9">示例2：创建SD文件</h4>
 <p>此示例说明如何从现有的CDXML文件创建SD文件。您可以在</p>
 <p>Example.002/script.py找到该脚本。我们从一个包含化学结构的CDXML文件列表开始。这些文件列表被硬编码到ChemScript脚本中。执行时，脚本使用SDFileWriter方法创建一个包含所有结构的SD文件。</p>
-<h4>示例3：创建CDXML文件列表</h4>
+<h4 id="sec-14-06-h4-12">示例3：创建CDXML文件列表</h4>
 <p>此示例说明如何读取SD文件并生成CDXML文件列表。您可以在</p>
 <p>Example.003/script.py找到源文件。</p>
-<h4>示例 4：过滤 SD 文件</h4>
+<h4 id="sec-14-06-h4-15">示例 4：过滤 SD 文件</h4>
 <p>本示例使用 atomByAtomSearch 方法来演示 ChemScript 中“原子级”子结构搜索的简单应用。程序读取一个 SD 文件，并将结构分为两类输出 SD 文件：包含苯基的结构和不包含苯基的结构。它还展示了如何读取以 SMILES 字符串格式表示的化学数据。参见 Example.004/script.py。</p>
-<h4>示例 5：计算规范代码</h4>
+<h4 id="sec-14-06-h4-17">示例 5：计算规范代码</h4>
 <p>此示例脚本根据结构的规范代码检查两个 SD 文件中是否出现重复结构。输出是一个新的 SD 文件，其中去除了重复结构。参见 Example.005/script.py。</p>
 <p>本示例首先计算每个结构的规范代码。由于规范代码不随相同化学结构的不同表示方式而变化，因此可以使用它来判断两个结构是否在化学上等价。</p>
 <p>本示例还介绍了 Python 字典，它是一种关联数组。字典将键映射到值。</p>
 <p>字典用于确定规范代码是否之前已被遇到。</p>
 <p>本示例使用另一种循环结构来读取 SD 文件。</p>
 <p>规范代码不应被永久存储，因为其在不同版本的ChemScript中可能会发生变化。</p>
-<h4>示例6：结构覆盖</h4>
+<h4 id="sec-14-06-h4-24">示例6：结构覆盖</h4>
 <p>该脚本介绍了 ChemScript 结构叠加功能。它使用支架结构文件来叠加两个化学相似的结构。脚本首先检查包含共同支架子结构的 SD 文件中的结构，然后将这些结构对齐，使其与支架具有相同的方向。参见</p>
 <p>示例.006/script.py。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>叠加功能也可以用于对齐三维结构。</p></div>
-<h4>示例7：反应转化</h4>
+<h4 id="sec-14-06-h4-28">示例7：反应转化</h4>
 <p>这个示例展示了反应转化过程。这意味着您可以绘制一个反应式来定义分子的转化，然后将该转化应用于一组结构文件。</p>
 <p>本教程所需的所有文件都位于 Example.007 目录中。transform1.cdxml 文件包含了定义转换反应的反应信息。input.sdf 文件则包含所有将被转换的结构。</p>
 <figure class="doc-figure has-caption" id="fig-sec-14-06-31">
@@ -8205,7 +8205,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   <figcaption>A) 应用转换之前；B) 转换之后。</figcaption>
 </figure>
 <p>不符合搜索标准的结构将被忽略。</p>
-<h4>示例8：简单的盐去除</h4>
+<h4 id="sec-14-06-h4-35">示例8：简单的盐去除</h4>
 <p>程序读取一个SD文件，识别并移除盐成分（如果存在），然后输出两个SD文件。</p>
 <p>输出结构文件包含没有盐成分的原始结构，而输出盐文件包含被去除的盐成分，以及原始结构的引用。参见示例.008/script.p。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>此示例使用Revvity提供的默认盐表。但是，您也可以定义自定义的盐表，以指定哪些化学物质被视为盐。</p></div>
@@ -8214,20 +8214,20 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h2>有用的参考资料</h2>
 <p class="lead-sec">有许多资源可用于学习Python和C#/.NET。以下列出了一些书籍和网站。</p>
 <p>书籍</p>
-<h4>Python</h4>
+<h4 id="sec-14-07-h4-2">Python</h4>
 <ul><li>《初学Python：从新手到专业人士》，作者：马格努斯·利·赫特兰德</li>
 <li>《深入Python》作者：Mark Pilgrim</li>
 <li>由Mark Lutz和David Ascher编写的《学习Python》。这是一本适合初学者及中级学习者使用的学习手册和参考书籍。</li>
 <li>Alex Martelli所著的《Python in a Nutshell》。这本书是对Python的简要介绍及良好的参考手册。</li></ul>
-<h4>C#/.NET</h4>
+<h4 id="sec-14-07-h4-7">C#/.NET</h4>
 <ul><li>《C#简明指南》作者：彼得·德雷顿、本·阿尔巴哈里和泰德·纽拉德。</li>
 <li>Andrew Troelsen编写的《使用.NET 3.0的C#》</li>
 <li>《C# 基础》作者：Ben Albahari、Peter Drayton 和 Brad Merrill。</li>
 <li>Jay Hilyard和Stephen Teilhet所著的C# 3.0烹饪书</li></ul>
 <h3 id="sec-14-07-h3-12">网站</h3>
-<h4>Python</h4>
+<h4 id="sec-14-07-h4-13">Python</h4>
 <p>您可以在以下网址找到更多关于Python的信息：<a href="http://www.python.org。这是Python编程语言的官方网站。" target="_blank" rel="noopener noreferrer">http://www.python.org。这是Python编程语言的官方网站。</a></p>
-<h4>.NET</h4>
+<h4 id="sec-14-07-h4-15">.NET</h4>
 <p>有关.NET的更多信息，请访问<a href="http://msdn.microsoft.com" target="_blank" rel="noopener noreferrer">http://msdn.microsoft.com</a></p>
 </section>
 <nav class="page-nav" aria-label="章节翻页"><a href="#/ch-13"><span class="dir">← 上一章</span><span class="title">13 · ChemDraw/Excel 与组合化学</span></a><a class="next" href="#/ch-15"><span class="dir">下一章 →</span><span class="title">15 · 查询结构</span></a></nav>
@@ -8356,7 +8356,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>T— 反应立体构型</p>
 <p>L— 平移</p>
 <p>（无）—异常价态</p>
-<h4>原子或键的查询指示符</h4>
+<h4 id="sec-15-03-h4-24">原子或键的查询指示符</h4>
 <p>除了取代基查询属性外，这些字符表示某种属性被应用了，但并未说明该属性的具体值。</p>
 <p>要找到查询属性设置的值：</p>
 <p>1. 选择原子。</p>
@@ -8366,11 +8366,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要显示原子或键的查询指示符：</p>
 <p>1. 右键点击原子或键。</p>
 <p>2. 在上下文菜单中选择“显示查询指示符”。</p>
-<h4>显示结构指标</h4>
+<h4 id="sec-15-03-h4-34">显示结构指标</h4>
 <p>要为结构显示查询指标：</p>
 <p>1. 选择结构。</p>
 <p>2. 右键点击，然后在上下文菜单中导航到 <span class="ui-path">Atom&gt; or Bond&gt;Show Query Indicator</span>。</p>
-<h4>定位查询指标</h4>
+<h4 id="sec-15-03-h4-38">定位查询指标</h4>
 <p>您可以通过拖动或输入新的位置数值来定位查询指示符。</p>
 <p>1. 右键点击指标并选择“定位”。位置指标对话框将出现。</p>
 <p>2. 点击相应的“位置”选项，并输入一个值：</p>
@@ -8382,10 +8382,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>在指定坐标处</td><td>绝对、水平和垂直</td></tr>
 </tbody>
 </table></div>
-<h4>隐藏查询指标</h4>
+<h4 id="sec-15-03-h4-43">隐藏查询指标</h4>
 <p>隐藏指示符：</p>
 <p>1. 右键点击指示符。</p>
-<p>2. 在上下文菜单中选择“隐藏指示符”。</p>
+<p>2. 在上下文菜单中选择<a class="xref" href="#/ch-12/sec-12-02-h4-21">隐藏指示符</a>。</p>
 <h3 id="sec-15-03-h3-47">移除原子属性</h3>
 <p>要移除原子的所有属性：</p>
 <p>1. 选择原子。</p>
@@ -8397,7 +8397,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>显示了查询指标后，使用橡皮擦工具点击这些查询指标。</li></ul>
 <h3 id="sec-15-03-h3-56">原子属性选项</h3>
 <p>您可以分配给原子的属性如下所述。</p>
-<h4>取代基</h4>
+<h4 id="sec-15-03-h4-58">取代基</h4>
 <p>取代基被定义为通过任意阶的键连接的非氢原子。取代基属性指定可以连接到所选原子的取代基数量。</p>
 <p>例如，在下面的图中，羰基碳（B）有两个取代基，α碳（A）和醛氧。（氢原子不计入）。醛氧只有一个取代基。</p>
 <figure class="doc-figure plain" id="fig-sec-15-03-61">
@@ -8408,10 +8408,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>取代基数量原子属性允许您指定目标结构中的原子所拥有的键数。这包括查询结构中已绘制的键。</p>
 <p>取代基选项包括：</p>
 <ul><li>未指定 - 默认。目标基础决定了搜索范围。某些数据库会找到该原子有任何取代基的化合物；其他数据库（包括DARC）则只找到完全按照绘制方式具有取代基的化合物。</li>
-<li>自由位点 - 查找那些选定原子可以包含指定数量及所绘制的键数以内的各种取代基的化合物。值为零时表示按所绘制的样子计算取代基数量。您也可以在查询工具栏中使用“自由位点”符号来应用自由位点功能。在自由位点或不精确取代中，均可定义原子可拥有的最大取代基数量。在不精确计数中使用的数量必须包含查询结构中显示的取代基，而自由位点计数则不需要。</li>
+<li>自由位点 - 查找那些选定原子可以包含指定数量及所绘制的键数以内的各种取代基的化合物。值为零时表示按所绘制的样子计算取代基数量。您也可以在查询工具栏中使用<a class="xref" href="#/ch-15/sec-15-03-h4-126">自由位点</a>符号来应用自由位点功能。在自由位点或不精确取代中，均可定义原子可拥有的最大取代基数量。在不精确计数中使用的数量必须包含查询结构中显示的取代基，而自由位点计数则不需要。</li>
 <li>至 - 查找那些选定原子可以包含指定数量以内的各种取代基的化合物。</li>
 <li>精确 - 查找那些选定原子包含指定数量的取代基的化合物，最多可包含15个取代基。</li></ul>
-<div class="callout"><p><span class="callout-label">注意：</span>您可以使用上下文菜单中的“取代基”选项指定最多‘4’个取代基的数量。要指定最多‘15’个取代基的数量，请从上下文菜单中选择<a class="xref" href="#/ch-15/sec-15-03">原子属性</a>选项。选中自由位点工具后点击，将取代基数量增加至‘9’，而<kbd>Alt</kbd>+点击则减少数量。</p></div>
+<div class="callout"><p><span class="callout-label">注意：</span>您可以使用上下文菜单中的<a class="xref" href="#/ch-15/sec-15-03-h4-58">取代基</a>选项指定最多‘4’个取代基的数量。要指定最多‘15’个取代基的数量，请从上下文菜单中选择<a class="xref" href="#/ch-15/sec-15-03">原子属性</a>选项。选中自由位点工具后点击，将取代基数量增加至‘9’，而<kbd>Alt</kbd>+点击则减少数量。</p></div>
 <p>例如：</p>
 <p>查询 找不到</p>
 <figure class="doc-figure plain" id="fig-sec-15-03-71">
@@ -8458,7 +8458,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="icon" src="/assets/figures_hd/fig_1619.webp" width="105" height="73" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>隐式氢原子和显式氢原子</h4>
+<h4 id="sec-15-03-h4-83">隐式氢原子和显式氢原子</h4>
 <p>隐式氢是指那些被暗示存在，但不可见的氢原子或其键。显式氢及其键则是可见的。</p>
 <figure class="doc-figure has-caption" id="fig-sec-15-03-85">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1621.webp" data-caption="A) 隐式氢的例子；B) 显式氢。">
@@ -8494,7 +8494,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="tight" src="/assets/figures_hd/fig_1630.webp" width="768" height="846" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>环键数量</h4>
+<h4 id="sec-15-03-h4-102">环键数量</h4>
 <p>环键数量指连接到某个原子上的、属于任意大小的环的键的数量。对于简单情况，这也表示该原子可以存在的环的最大数量。</p>
 <ul><li>任意 - 默认。寻找那些所选原子可以是任意类型环的成员，或者根本不是环成员的化合物。</li>
 <li>无环键 - 寻找那些所选原子为无环的化合物。</li>
@@ -8502,12 +8502,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>简单环 - 寻找那些所选原子仅属于一个环的化合物（该原子有两条环键）。</li>
 <li>稠合 - 寻找那些所选原子位于环稠合处的化合物（该原子有三条环键）。</li>
 <li>螺环或更高 - 寻找那些所选原子属于螺环或更高类型的连接结构的化合物（该原子有四条或更多环键）。</li></ul>
-<h4>不饱和</h4>
+<h4 id="sec-15-03-h4-110">不饱和</h4>
 <p>不饱和属性用于指定是否有多重键连接到所选原子上。</p>
 <ul><li>未指定 - 默认。无论是否有多重键连接到原子上，都寻找化合物。</li>
 <li>必须不存在 - 寻找那些所选原子没有多重键连接的化合物。</li>
 <li>必须存在 - 查找那些在选定原子上至少有一个多重键（双键、三键或芳香键）连接的化合物。</li></ul>
-<h4>反应变化</h4>
+<h4 id="sec-15-03-h4-115">反应变化</h4>
 <p>反应变化属性指定在反应后是否会在选定原子上发生变化。此属性仅在搜索包含化学反应的数据库时才有意义。在ChemFinder中，仅检查产物原子。反应物上的立体编号被忽略。</p>
 <ul><li>可以是任何东西 - 默认。无论选定原子在反应后是否发生变化，都查找所有反应。</li>
 <li>必须按指定方式 - 查找所有在选定原子上按照<a class="xref" href="#/ch-15/sec-15-03">原子属性</a>对话框中的反应中心属性所指定的方式发生变化的反应。</li></ul>
@@ -8516,7 +8516,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1634.webp" width="279" height="84" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>反应立体结构</h4>
+<h4 id="sec-15-03-h4-120">反应立体结构</h4>
 <p>反应立体结构属性指定选定原子是反应中的立体中心。此属性仅在搜索包含化学反应的数据库时才有意义。</p>
 <figure class="doc-figure has-caption" id="fig-sec-15-03-122">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1635.webp" data-caption="反应的立体结构指示符（带圈显示）。">
@@ -8527,7 +8527,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>任意 - 默认。无论选定原子的立体化学如何，都查找所有化合物。</li>
 <li>反转 - 查找在反应后选定原子具有相反立体构型化合物的化合物。</li>
 <li>保留 - 找到那些选定原子在反应后立体构型保持不变的化合物。</li></ul>
-<h4>自由位点</h4>
+<h4 id="sec-15-03-h4-126">自由位点</h4>
 <p>使用自由位点，您可以指定结果中取代基的最大数量。但是，还要求结果中的键与查询结构中的键完全相同。ChemDraw使用以下符号表示自由位点：</p>
 <ul><li>*0（零个自由位点）</li>
 <li>*1（一个自由位点）</li>
@@ -8565,7 +8565,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>4. 继续点击原子以增加自由位点数量。</p>
 <p>为了减少自由位点的数量，在点击原子图标时按下<kbd>Alt</kbd>键。</p>
 <p>您也可以使用原子属性对话框或上下文菜单来更改自由位点。请参阅<a class="xref" href="#/ch-15/sec-15-03">原子属性</a>。</p>
-<h4>转换</h4>
+<h4 id="sec-15-03-h4-146">转换</h4>
 <p>转换属性指定了在结构查询和可能的数据库匹配中需要匹配的内容。</p>
 <p>Markush DARC查询。</p>
 <ul><li>等于 - 默认值。针对特定术语或通用术语进行匹配。</li>
@@ -8573,7 +8573,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>狭窄 - 将查询超原子转换为数据库中的对应特定原子或组。</li>
 <li>任意 - 将通用或特定术语转换为任意术语。</li></ul>
 <p>有关更多信息，请参见Markush DARC用户手册。</p>
-<h4>同位素丰度</h4>
+<h4 id="sec-15-03-h4-154">同位素丰度</h4>
 <p>同位素丰度属性允许您通过指定任何位置的核素来区分不同的同位素化合物——例如单氘代苯和六氘代苯。</p>
 <ul><li>未指定 - 默认值</li>
 <li>任意 - 对于ChemFinder，与默认设置相同。为了与其他系统兼容，如果默认设置不同，则包含此选项。</li>
@@ -8581,7 +8581,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>富集 - 表示由同位素替代和未同位素修饰的核素组成的混合物。</li>
 <li>缺乏 - 表示标签不足，即该核素的含量低于自然比例。</li>
 <li>非自然 - 表示同位素替代的核素，即化合物的所有分子都仅含有所指示的核素。</li></ul>
-<h4>异常价态</h4>
+<h4 id="sec-15-03-h4-162">异常价态</h4>
 <p>异常价态属性用于指定所选原子是否可以具有非正常的价态。“正常”价态对于每个元素在ChemDraw项目文件夹中的同位素表文件中定义。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>异常价态原子属性不提供视觉指示。</p></div>
 <ul><li>不允许 - 默认设置。寻找那些所选原子仅具有正常价态的化合物。如果“复制到剪贴板或导出时检查结构”偏好设置被开启，则会显示错误消息提示异常价态。</li>
@@ -8604,14 +8604,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <div class="table-wrap"><table class="doc-table" data-table="sec-15-04-11">
 <thead><tr><th>指标</th><th>键查询属性</th></tr></thead>
 <tbody>
-<tr><td>任何</td><td>“键类型”：任意</td></tr>
-<tr><td>S/D</td><td>“键类型”：单键或双键</td></tr>
-<tr><td>D/A</td><td>“键类型”：双键或芳香键</td></tr>
-<tr><td>S/A</td><td>“键类型”：单键或芳香键</td></tr>
-<tr><td>Rng</td><td>“拓扑结构”：该键必须是环的一部分。</td></tr>
-<tr><td>Chn</td><td>“拓扑结构”：该键必须是链的一部分，而不是环的一部分。</td></tr>
-<tr><td>R/C</td><td>“拓扑结构”：该键可以是环的一部分，也可以是链的一部分。</td></tr>
-<tr><td>Rxn</td><td>“反应中心”：该键必须是反应中心的一部分。</td></tr>
+<tr><td>任何</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-31">键类型</a>：任意</td></tr>
+<tr><td>S/D</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-31">键类型</a>：单键或双键</td></tr>
+<tr><td>D/A</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-31">键类型</a>：双键或芳香键</td></tr>
+<tr><td>S/A</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-31">键类型</a>：单键或芳香键</td></tr>
+<tr><td>Rng</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-46">拓扑结构</a>：该键必须是环的一部分。</td></tr>
+<tr><td>Chn</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-46">拓扑结构</a>：该键必须是链的一部分，而不是环的一部分。</td></tr>
+<tr><td>R/C</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-46">拓扑结构</a>：该键可以是环的一部分，也可以是链的一部分。</td></tr>
+<tr><td>Rxn</td><td><a class="xref" href="#/ch-15/sec-15-04-h4-52">反应中心</a>：该键必须是反应中心的一部分。</td></tr>
 </tbody>
 </table></div>
 <h3 id="sec-15-04-h3-12">查看键属性</h3>
@@ -8633,7 +8633,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>导航到 <span class="ui-path">Structure&gt;Bond Properties</span>，然后点击要删除的键属性。</li></ul>
 <h3 id="sec-15-04-h3-29">键属性选项</h3>
 <p>您可以分配给键的属性如下所述。</p>
-<h4>键类型</h4>
+<h4 id="sec-15-04-h4-31">键类型</h4>
 <p>此属性指定所选键的键类型。</p>
 <p>默认键类型对应于所绘制键的当前类型（单键、双键等）。</p>
 <ul><li>单键（全部）和配位键 - 查找具有所选键类型的化合物。</li>
@@ -8648,13 +8648,13 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>双键/芳香键 - 查找那些选定键为双键或芳香键的物质。</li>
 <li>单键/芳香键 - 查找那些选定键为单键或芳香键的物质。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>并非所有键类型都支持所有文件格式。当不支持的键类型被保存至特定文件格式时，会将其转换为最相近的受支持类型。</p></div>
-<h4>拓扑结构</h4>
+<h4 id="sec-15-04-h4-46">拓扑结构</h4>
 <p>拓扑属性指定了所选键的环环境。</p>
 <ul><li>未指定 - 默认。无论拓扑如何，都查找化合物。</li>
 <li>环 - 查找所选键构成环的化合物。</li>
 <li>链 - 查找所选键构成链（但不构成环）的化合物。</li>
 <li>环或链 - 查找所选键既属于环又属于链的化合物。</li></ul>
-<h4>反应中心</h4>
+<h4 id="sec-15-04-h4-52">反应中心</h4>
 <p>反应中心属性指定了所选键在反应中的影响方式。此属性仅在搜索包含化学反应的数据库时才有意义。</p>
 <ul><li>未指定 - 默认。无论所选键是否受反应影响，都查找化合物。</li>
 <li>中心 - 查找所选键受反应影响，但变化类型未指定的化合物。</li>
@@ -8722,7 +8722,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要设置括号属性：</p>
 <p>1. 选择一个括号。</p>
 <p>2. 前往 <span class="ui-path">Structure&gt;Bracket Properties</span>。将出现“括号属性”对话框。</p>
-<p>翻转类型选项仅适用于阶梯聚合物。参见“翻转类型”。</p>
+<p>翻转类型选项仅适用于阶梯聚合物。参见<a class="xref" href="#/ch-15/sec-15-06-h4-74">翻转类型</a>。</p>
 <p>您可以为这些括号类型在括号右下角显示的文本进行自定义：</p>
 <ul><li>组件（c#）—组件顺序必须是非负整数，显示为字母“c”后跟一个整数（如果指定了零的顺序，则仅显示“c”）。</li>
 <li>多个组（#）—重复次数必须是正整数。</li>
@@ -8730,7 +8730,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>您可以使用文本工具编辑文档中这些括号使用类型的文本。您无法编辑其他括号使用类型所显示的文本。</p>
 <h3 id="sec-15-06-h3-18">括号使用</h3>
 <p>聚合物表示方式可以是基于结构的，也可以是基于来源的。您使用的括号类型取决于表示方式的类型。</p>
-<h4>基于结构的聚合物</h4>
+<h4 id="sec-15-06-h4-20">基于结构的聚合物</h4>
 <p>基于结构的表示方式仅将结构的一部分置于括号内。一个或多个键穿过每个被包围的括号。这些交叉的键“匹配”在一起，使聚合物结构更加明确。</p>
 <p>您通过使用SRU (n)类型的括号将结构的一部分置于括号内来表示基于结构的聚合物。</p>
 <p>IUPAC建议使用下标“n”来表示未知大小的基于结构的表示方式，但您可以使用文本工具编辑文本。</p>
@@ -8741,7 +8741,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
 </figure>
 <p>您还可以使用“交联 (xl)”、“接枝 (grf)”和“修饰 (mod)”等括号使用类型来表示基于结构表示方式中的重复单元类型。</p>
-<h4>基于来源的聚合物</h4>
+<h4 id="sec-15-06-h4-27">基于来源的聚合物</h4>
 <p>基于来源的聚合物表示法将特定的化学物质置于括号内。聚合方式可能从上下文中显而易见，也可能未知。当描述那些起始材料已知但反应产物结构不明确的过程时，基于来源的表示法非常有用。</p>
 <p>您可以通过将结构包裹在“单体 (mon)”括号中来创建基于源的表示方式。</p>
 <p>下面展示了基于源点的聚氯乙烯表示方式：</p>
@@ -8767,7 +8767,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p class="small-note">括号用于表示混合体</p>
 <p>“混合体，有序（f）”类型主要用于描述制造过程，其中组件顺序至关重要。与无序混合体一样，有序混合体的各个元素也应用括号括起，括号使用方式为“组件（c）”。然而，有序混合体的组件必须编号以显示其顺序。</p>
 <p>您可以通过使用文本工具编辑“c”标签来包含数字（“c1”、“c2”等）来实现这一点。</p>
-<h4>多个组</h4>
+<h4 id="sec-15-06-h4-41">多个组</h4>
 <p>您使用“多个组（#）”类型来表示所包含的项目重复特定次数。</p>
 <p>多个组括号可以括起整个结构或结构的一部分。一些例子包括：</p>
 <figure class="doc-figure has-caption" id="fig-sec-15-06-44">
@@ -8786,7 +8786,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   </div>
   <figcaption>从头到尾重复模式。A和B代表所显示的聚合物。C代表A和B的混合物。</figcaption>
 </figure>
-<h4>将未指定括号类型转换为参数化括号</h4>
+<h4 id="sec-15-06-h4-50">将未指定括号类型转换为参数化括号</h4>
 <p>将未指定的括号类型转换为参数化括号，在右括号上右键点击并选择“括号”</p>
 <p>上下文菜单中的Usage&gt;Parameterizable (#/# - #/MW)</p>
 <figure class="doc-figure plain" id="fig-sec-15-06-53">
@@ -8796,7 +8796,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <p>您也可以使用“结构”菜单来指定标签/重复次数和/或分子量。进入 <span class="ui-path">Structure&gt;Bracket Properties</span>，在<a class="xref" href="#/ch-15/sec-15-06-h3-18">括号使用</a>字段中选择“可参数化（#/# - #/MW）”。在显示的“标签”和“MW 或 Mn”字段中指定所需值，然后点击确定。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>在不适用的情况下，括号类型的重复图案被禁用。</p></div>
-<h4>移除括号使用标签</h4>
+<h4 id="sec-15-06-h4-56">移除括号使用标签</h4>
 <p>要移除括号使用标签，请执行以下操作之一：</p>
 <ul><li>在标签上悬停并按下<kbd>delete</kbd>。</li>
 <li>使用橡皮擦工具删除标签。</li></ul>
@@ -8814,8 +8814,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 打开原子标签文本框。</p>
 <p>2. 按以下格式输入链接节点：</p>
 <p>[CH2]3-7</p>
-<h4>翻转类型</h4>
-<p>对于梯状聚合物（每侧有两个连接键的聚合物），连接顺序可能不确定。您可以指定“翻转类型”属性来定义它。此属性仅适用于恰好有两个交叉键的括号结构。</p>
+<h4 id="sec-15-06-h4-74">翻转类型</h4>
+<p>对于梯状聚合物（每侧有两个连接键的聚合物），连接顺序可能不确定。您可以指定<a class="xref" href="#/ch-15/sec-15-06-h4-74">翻转类型</a>属性来定义它。此属性仅适用于恰好有两个交叉键的括号结构。</p>
 <p>由于其常见性，无翻转类型不需要特殊标注。下面的示例展示了梯状聚合物中的翻转类型。</p>
 <figure class="doc-figure plain" id="fig-sec-15-06-77">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1681.webp" data-caption="">
@@ -8925,7 +8925,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1702.webp" width="557" height="135" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>搜索反应物</h4>
+<h4 id="sec-15-07-h4-54">搜索反应物</h4>
 <p>如果您有已知的起始材料，并且希望了解它能产生哪些物质，那么搜索反应物就很有用。反应物查询与反应搜索非常相似，只是箭头右侧没有内容。例如，考虑以下查询：</p>
 <figure class="doc-figure has-caption" id="fig-sec-15-07-56">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1704.webp" data-caption="R 基团反应物查询示例">
@@ -8939,7 +8939,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1705.webp" width="608" height="149" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>搜索产物</h4>
+<h4 id="sec-15-07-h4-59">搜索产物</h4>
 <p>如果您知道期望的最终产物，但不知道如何得到它，可以进行产物查询。产物查询与反应搜索类似，只是箭头左侧没有内容。例如，考虑以下查询：</p>
 <figure class="doc-figure has-caption" id="fig-sec-15-07-61">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1706.webp" data-caption="R 基团产物查询示例">
@@ -9055,7 +9055,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>4. 对于If R(i)，选择R2。这表明R2的位置必须由Br或I组成。</p>
 <p>5. 点击“添加”。</p>
 <p>6. 点击确定。</p>
-<h4>剩余 H</h4>
+<h4 id="sec-15-09-h4-46">剩余 H</h4>
 <p>在R-Logic查询对话框中选择“保留R组位置”选项，以表明如果有两个可能的R组位置，且只有一个被填充，则另一个必须是氢，这样才能得到阳性结果。</p>
 </section>
 <section class="doc-section" id="sec-15-10">
@@ -9350,7 +9350,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>使用文本行表示法可以将一行文本扩展为其所代表的结构。多种软件包使用</p>
 <p>SMILES 字符串来输入和存储化学结构信息。</p>
 <p>如果您选择一个反应并使用“作为 SMILES 复制”命令，一个 SMIRKS 字符串将被复制到剪贴板。当剪贴板上有 SMIRKS 字符串时，使用“特殊粘贴 SMILES”命令可以将反应粘贴到您的文档中。</p>
-<h4>创建 SMILES 字符串</h4>
+<h4 id="sec-16-01-h4-7">创建 SMILES 字符串</h4>
 <p>要为某个结构创建 SMILES 字符串：</p>
 <p>1. 选择结构。</p>
 <p>2. 导航至 <span class="ui-path">Edit&gt;Copy As&gt;SMILES.</span></p>
@@ -9366,11 +9366,11 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1756.webp" width="248" height="120" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>粘贴 SMILES</h4>
+<h4 id="sec-16-01-h4-19">粘贴 SMILES</h4>
 <p>要将 SMILES 字符串作为结构粘贴：</p>
 <p>1. 在源文件中选择 SMILES 字符串，然后按 CTRL+C。</p>
 <p>2. 从 ChemDraw 中导航到 <span class="ui-path">Edit&gt;Paste/Paste Special&gt;SMILES</span>。</p>
-<h4>创建 SLN 字符串</h4>
+<h4 id="sec-16-01-h4-23">创建 SLN 字符串</h4>
 <p>您可以将结构复制到剪贴板，作为 SLN 字符串用于导出到其他应用程序。</p>
 <p>将结构作为SLN字符串复制：</p>
 <p>1. 选择一种结构。</p>
@@ -9381,25 +9381,25 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1757.webp" width="112" height="131" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>创建 InChI™字符串</h4>
+<h4 id="sec-16-01-h4-30">创建 InChI™字符串</h4>
 <p>ChemDraw 支持 IUPAC 国际化学标识符（InChI™）。</p>
 <p>将结构作为 InChI™字符串复制到其他文档中：</p>
 <p>1. 选择结构。</p>
 <p>2. 导航至 <span class="ui-path">Edit&gt;Copy As&gt;InChI.</span></p>
 <p>您可以仅复制合法的InChI™结构。如果您尝试复制不符合InChI协议支持的结构，系统会发出警告，提示该结构不受支持。</p>
 <p>要粘贴或显示结构，请前往 <span class="ui-path">Edit&gt;Paste/Paste Special&gt;InChi.</span></p>
-<h4>创建InChIKey字符串</h4>
+<h4 id="sec-16-01-h4-37">创建InChIKey字符串</h4>
 <p>ChemDraw支持标准InChIKey格式，可在InChI 1.02中使用。InChIKey字符串是InChI字符串的简洁数字表示形式。所有InChIKey字符串长度相同，而InChI字符串则不同。这种标准使得InChIKey字符串适用于网络搜索和数据库索引。</p>
 <p>要将结构作为InChIKey字符串复制到其他文档中：</p>
 <p>1. 选择结构。</p>
 <p>2. 导航到Edit&gt;Copy As&gt;InChIKey.</p>
 <p>有关InChI™和InChIKey的更多信息，请访问www.iupac.org/inchi/。</p>
-<h4>创建CDXML、MOL或MOL V2000文本</h4>
+<h4 id="sec-16-01-h4-43">创建CDXML、MOL或MOL V2000文本</h4>
 <p>要为某个结构创建CDXML文本、MOL文本或MOL V2000文本：</p>
 <p>1. 选择您想要创建CDXML、MOL或MOL V2000文本的结构。</p>
 <p>2. 导航至 <span class="ui-path">Edit&gt;Copy As&gt;CDXML Text or MOL Text or MOL V2000 Tex</span>t。</p>
 <p>CDXML文本、MOL文本或MOL V2000文本将被复制到剪贴板。</p>
-<h4>创建结构类的 3MF 3D 模型</h4>
+<h4 id="sec-16-01-h4-48">创建结构类的 3MF 3D 模型</h4>
 <p>您可以复制一个化学结构，并将其导出为 3MF 模型，以便在 PowerPoint、Word、Paint3D 等第三方应用程序中使用。</p>
 <p>创建 3MF 结构：</p>
 <p>选择用于 3MF 输出的目标化学结构。</p>
@@ -9418,14 +9418,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <div class="callout"><p><span class="callout-label">注意：</span>如果以 3MF 模型形式导出的结构应用了颜色高亮，那么在 PowerPoint 等第三方应用中也会保留该颜色高亮效果。</p></div>
 <p>有关导出 3MF 模型的更多信息，请参见“3MF 结构的导出选项”。</p>
-<h4>粘贴 CDXML 文本或 MDL 文本</h4>
+<h4 id="sec-16-01-h4-63">粘贴 CDXML 文本或 MDL 文本</h4>
 <p>Paste Special&gt;CDXML Text命令会解析剪贴板上的文本，并将生成的任何结构粘贴到文档中。</p>
 <p>Paste Special&gt;MDL Text命令同样会解析剪贴板上的文本，并将任何 MDL（MOL、SDF、RDF、RXN）格式的生成结构粘贴到文档中。</p>
 <p>要将剪贴板中的 CDXML 文本粘贴并显示在文档窗口中：</p>
 <ul><li>导航至 <span class="ui-path">Edit&gt;Paste Special&gt;CDXML Text</span>。</li></ul>
 <p>要将剪贴板中的 MDL 文本粘贴并显示在文档窗口中：</p>
 <ul><li>导航到 <span class="ui-path">Edit&gt;Paste Special&gt;MDL Text.</span></li></ul>
-<h4>复制为 PNG 格式</h4>
+<h4 id="sec-16-01-h4-70">复制为 PNG 格式</h4>
 <p>现在您可以将任何希望复制的结构或其部分复制为 PNG 格式，然后直接粘贴到 Outlook 或 Gmail 中。</p>
 <p>默认情况下，复制的图像分辨率为 300dpi。不过，您可以通过选择“保存类型”为 PNG，并在“另存为”对话框中点击“选项”来更改分辨率和透明度设置。在“另存为”对话框中更改的分辨率和透明度值将适用于所有后续的“复制为 PNG”操作。</p>
 <figure class="doc-figure plain" id="fig-sec-16-01-73">
@@ -9437,7 +9437,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>1. 选择目标结构。</p>
 <p>2. 导航至 <span class="ui-path">Edit&gt;Copy As&gt;PNG. The selected structure is transfer</span>red，将其复制到 PNG 格式的剪贴板中。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>仅使用 CTRL+V 将剪贴板中的复制结构粘贴到 Outlook 或 Gmail 中。</p></div>
-<h4>碎片与剪贴文件</h4>
+<h4 id="sec-16-01-h4-78">碎片与剪贴文件</h4>
 <p>您可以使用碎片文件在将文件保存在 ChemDraw 后，将绘图的部分内容复制到其他应用程序中。</p>
 <p>创建剪贴簿或片段文件：</p>
 <p>1. 在文档中选择一个对象。</p>
@@ -9575,7 +9575,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <tr><td>非化学上重要</td><td>是</td><td>否</td></tr>
 </tbody>
 </table></div>
-<h4>修改附加数据</h4>
+<h4 id="sec-16-05-h4-41">修改附加数据</h4>
 <p>要编辑附加数据，请在附加数据上右键点击，然后从上下文菜单中选择“编辑附加数据”。</p>
 <p>将出现<a class="xref" href="#/ch-16/sec-16-05-h3-21">附加数据</a>对话框，您可以在其中完成所需修改。</p>
 <p>当选择附加数据时，上下文菜单上会出现两个额外的命令。</p>
@@ -9934,7 +9934,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>用于确定配体优先级的五条规则以简化形式总结如下。更多详细信息请参阅参考文献。</p>
 <p>规则1 - 原子序数较高的排在前面；规则2 - 原子质量较高的排在前面；规则3 - 顺式排在反式前面；规则4 - 相同的描述符对排在不同的描述符对前面；规则5 - R排在S前面</p>
 <p>ChemDraw检查距离立体中心最多15个原子范围内的差异。</p>
-<h4>立体化学指示符</h4>
+<h4 id="sec-17-01-h4-108">立体化学指示符</h4>
 <p>在配体被排序后，如下表所示分配一个指示符。</p>
 <div class="table-wrap"><table class="doc-table" data-table="sec-17-01-110">
 <thead><tr><th>立体中心</th><th>指标</th></tr></thead>
@@ -9966,7 +9966,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-17-01-h3-116">聚合物表示法</h3>
 <p>聚合物用括号表示，用于包围重复的结构或结构片段。括号属性指定了重复单元的方向和上下文。有关括号属性的说明，请参见“设置”部分。</p>
 <p>括号属性</p>
-<h4>参考文献</h4>
+<h4 id="sec-17-01-h4-119">参考文献</h4>
 <p>“大分子的图形表示（化学式）（1994年建议）” 纯应用化学，66，2469-2482（1994年）。</p>
 <p>“共聚物的基于来源的命名法（1985年建议）” 纯应用化学，57，1427-1440（1985年）。</p>
 <p>也可在以下网址查看：<a href="http://www.iupac.org/publications/books/pbook/PurpleBook-C7.pdf。" target="_blank" rel="noopener noreferrer">http://www.iupac.org/publications/books/pbook/PurpleBook-C7.pdf。</a></p>
@@ -10025,35 +10025,35 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>CLogP和CMR是作为化学性质窗口的一部分进行计算的。尽管存在其他多种LogP数据来源，但此处仅展示其中一种。</li>
 <li>ChemDraw报告窗口用于LogP预测：化学性质窗口显示平均的LogP和MR值。通过“报告”按钮，您可以查看每种适用估计方法的原始数值。这些估计方法包括Crippen分解法、Viswanadhan分解法和Broto方法。</li>
 <li>LogP实证数据的ChemDraw报告窗口：对于选定的物质，化学属性窗口的“报告”按钮包含一个“数据库数据”部分，其中包含了在指定pH值下的分配系数和pKa值的测量值及来源引用。</li></ul>
-<h4>ChemDraw/Excel</h4>
+<h4 id="ch-18-intro-h4-20">ChemDraw/Excel</h4>
 <p>Microsoft Excel中的ChemDraw插件预测：</p>
 <ul><li>LogP（函数CHEMPROPPRO_LOGP）</li>
 <li>CLogP (函数 CLOGP_DRIVER_PARTITION_COEFFICIENT)</li>
 <li>MR（函数CHEMPROPPRO_ MOL_REFRACTIVITY）</li>
 <li>CMR (函数 CLOGP_DRIVER_MOL_REFRACTIVITY)</li></ul>
-<h4>ChemFinder/BioViz</h4>
+<h4 id="ch-18-intro-h4-26">ChemFinder/BioViz</h4>
 <p>资产填充器预测：</p>
 <ul><li>LogP（服务器ChemPropPro，属性LogP）</li>
 <li>CLogP（服务器CLogP驱动程序，属性Partition_Coefficient）</li>
 <li>MR（服务器ChemPropPro，属性分子折射率）</li>
 <li>CMR（服务器CLogP驱动程序，属性摩尔折射率）</li></ul>
-<h4>Chem3D</h4>
+<h4 id="ch-18-intro-h4-32">Chem3D</h4>
 <p>属性选择器预测：</p>
 <ul><li>LogP（ChemPropPro LogP）</li>
 <li>CLogP（CLogP 驱动分区系数）</li>
 <li>MR（化学属性分子折射率）</li>
 <li>CMR（CLogP驱动物性折射率）</li></ul>
-<h4>Chem3D MOPAC接口</h4>
+<h4 id="ch-18-intro-h4-38">Chem3D MOPAC接口</h4>
 <p>计算附着在氧原子上的最酸性氢原子的pKa值。更多信息请参见<a href="http://www.openmopac.net/pKa_table.html。" target="_blank" rel="noopener noreferrer">http://www.openmopac.net/pKa_table.html。</a></p>
-<p>更多信息包括<a class="xref" href="#/ch-13/sec-13-10">ChemDraw/Excel函数</a>、“LogP”、“属性计算”以及“pKa、CLogP和CMR”。</p>
+<p>更多信息包括<a class="xref" href="#/ch-13/sec-13-10">ChemDraw/Excel函数</a>、<a class="xref" href="#/ch-13/sec-13-10-h4-187">LogP</a>、“属性计算”以及“pKa、CLogP和CMR”。</p>
 <h3 id="ch-18-intro-h3-41">拓扑极性表面积</h3>
 <p>分子的极性表面积（以平方埃为单位）可用于预测药物在体内的运输性质。ChemDraw采用了一种更创新的算法。历史上，这一性质是通过耗时的3D技术计算的。然而，最近的一篇论文提供了一种快速且非常准确的预测方法。</p>
 <h3 id="ch-18-intro-h3-43">其他性质</h3>
-<h4>正常沸点和熔点</h4>
+<h4 id="ch-18-intro-h4-44">正常沸点和熔点</h4>
 <p>使用两种方法估算为K：</p>
 <ul><li>方法一：Joback的碎裂法</li>
 <li>方法二：Stein对Joback碎裂法的改进。所有沸点都是在1 atm压力下估算的。</li></ul>
-<h4>其他性质</h4>
+<h4 id="ch-18-intro-h4-48">其他性质</h4>
 <p>形成热、吉布斯自由能、理想气体热容、冰点、临界温度、临界压力和临界体积是通过Joback的碎裂法估算的。</p>
 <nav class="page-nav" aria-label="章节翻页"><a href="#/ch-17"><span class="dir">← 上一章</span><span class="title">17 · 化学解释</span></a><a class="next" href="#/ch-19"><span class="dir">下一章 →</span><span class="title">19 · ChemDraw 插件</span></a></nav>
 </section>
@@ -10289,7 +10289,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>针对Windows和Mac</p>
 <ul><li>信号ChemDraw、ChemOffice Professional SKU或ChemDraw Professional SKU</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>要使用插件管理器充分发挥其管理本地和远程插件的功能，需要激活 ChemDraw 或 ChemOffice Professional SKU 级别。</p></div>
-<h4>插件的结构</h4>
+<h4 id="sec-19-08-h4-5">插件的结构</h4>
 <p>插件由两部分组成：包文件和 JavaScript/HTML 代码。插件的结构如下：</p>
 <figure class="doc-figure plain" id="fig-sec-19-08-7">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1927.webp" data-caption="">
@@ -10302,7 +10302,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     <img class="" src="/assets/figures_hd/fig_1928.webp" width="856" height="258" alt="插图" loading="lazy" decoding="async">
   </div>
 </figure>
-<h4>插件包文件</h4>
+<h4 id="sec-19-08-h4-10">插件包文件</h4>
 <p>插件包文件是一个 JSON 文件，其中包含描述该插件到应用程序的元数据。任何插件都需要此文件，并且必须命名为“chemdraw-addin-metadata.json”。</p>
 <p>包文件中需要包含以下字段：</p>
 <ul><li>“name”：在插件管理器中显示的插件名称。</li></ul>
@@ -10345,7 +10345,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>&quot;tooltip&quot;: &quot;在鼠标悬停在按钮上时显示的提示信息&quot;</li></ul>
 <p>}</p>
 <p>}</p>
-<h4>插件内容</h4>
+<h4 id="sec-19-08-h4-53">插件内容</h4>
 <p>插件的内容包括HTML和JavaScript代码。任何插件都需要一个入口点，而入口点的名称必须由包文件指定。入口点就是将被插件平台处理的第一个HTML页面。</p>
 <p>这是一个简单的“main.html”入口点的示例，该入口点未使用任何 ChemDraw JavaScript API：main.html</p>
 <p>&lt;!DOCTYPE html&gt;</p>
@@ -10357,14 +10357,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li><kbd>label</kbd>Simple 插件&lt;/label&gt;</li></ul>
 <p>&lt;/body&gt;</p>
 <p>&lt;/html&gt;</p>
-<h4>插件的位置</h4>
+<h4 id="sec-19-08-h4-65">插件的位置</h4>
 <p>当通过插件管理器安装时，插件及其包文件和JavaScript/HTML代码将自动被添加到“ChemDraw 项目”目录中的“插件”目录下：</p>
 <p>Windows：</p>
 <p>C:\ProgramData\RevvitySignalsSoftware\ChemDrawApplications\ChemDraw\ChemDraw Items\Add-ins</p>
 <p>Mac:</p>
 <p>~/Library/Application Support/com.revvity.ChemDraw/Add-ins</p>
 <div class="callout"><p><span class="callout-label">注意：</span>可以在File&gt;Preferences…&gt;Directories&gt;ChemDraw Items Location Search Priority中更改或添加ChemDraw Items路径。当安装插件时，它们会被写入用户有写入权限的首个偏好设置位置。当ChemDraw启动时，插件将从所有列出的位置加载。</p></div>
-<h4>执行插件</h4>
+<h4 id="sec-19-08-h4-72">执行插件</h4>
 <p>通过从下拉插件菜单中选择插件名称可以启动常规或动态插件。此外，通过点击插件工具栏上的按钮也可以启动动态插件。该按钮的图形来自元数据json文件中列出的URL路径。</p>
 <div class="callout"><p><span class="callout-label">注意：</span>如果加载图标图形出现错误，将显示一个类似的备份图标。</p></div>
 <p>.</p>
@@ -10651,10 +10651,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <h3 id="sec-20-03-h3-7">技术支持</h3>
 <p>“帮助”菜单中的“联系支持团队”链接可打开技术支持网页。在这里您可以找到桌面支持资源，包括Revvity Signals软件知识库、产品下载、常见问题解答和文档。</p>
 <ul><li>前往 <span class="ui-path">Help&gt;Contact Support</span>。将打开技术支持网页。</li></ul>
-<h4>Revvity Signals软件商店</h4>
+<h4 id="sec-20-03-h4-10">Revvity Signals软件商店</h4>
 <p>Revvity Signals商店为生物技术、制药和化工行业提供生命科学桌面软件、企业解决方案、化学数据库和咨询服务。要访问Revvity Signals商店，请导航至</p>
 <p><span class="ui-path">Search&gt;Browse Revvity Signals Software Store</span>，或访问<a href="https://shop.revvitysignals.com/search/。" target="_blank" rel="noopener noreferrer">https://shop.revvitysignals.com/search/。</a></p>
-<h4>Revvity Signals软件</h4>
+<h4 id="sec-20-03-h4-13">Revvity Signals软件</h4>
 <p>要打开Revvity Signals软件页面，请导航至Search&gt;Browse Revvity.com。在Revvity Signals软件网站上可以查看新产品信息。您也可以通过Revvity Signals软件主页访问ChemNews.Com及其他页面。</p>
 <p>®</p>
 </section>
