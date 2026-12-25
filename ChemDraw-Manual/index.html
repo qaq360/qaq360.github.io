@@ -1232,8 +1232,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要移除一个工具栏：</p>
 <ul><li>在主工具栏上左键点击并保持按住按钮，以展开副工具栏（例如，按住箭头按钮）。继续按住的同时，将光标移动到副菜单中的蓝色条上，然后释放左键。菜单将自动移除并作为副菜单使用。</li></ul>
 <h3 id="sec-03-03-h3-9">停靠与悬浮</h3>
-<p>你可以将任何标准工具栏进行停靠或悬浮。当对工具栏进行停靠时，它会被绑定到绘图窗口。悬浮工具栏则出现在文档窗口前，你可以在绘图窗口中移动它们。双击工具栏可将其恢复到最后或默认的停靠位置。</p>
-<p>要对工具栏进行停靠，请执行以下操作之一：</p>
+<p>任何标准工具栏都可以停靠或悬浮。停靠后，工具栏会附着到绘图窗口上。悬浮工具栏显示在文档窗口前方，你可以在绘图窗口中移动它们。双击工具栏，可将其恢复到上一次或默认的停靠位置。</p>
+<p>要停靠工具栏，请执行以下操作之一：</p>
 <ul><li>点击并拖动工具栏至绘图窗口外的任何边缘。</li>
 <li>在工具栏上右键点击并选择“停靠工具栏”。</li></ul>
 <p>要浮动工具栏，请执行以下操作之一：</p>
@@ -1792,7 +1792,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>Toolbars.xsd文件包含了所有工具栏的架构定义。这些包括工具栏、弹出文本和状态栏文本的定义（但不包括内容）。</p>
 <h3 id="sec-05-02-h3-3">工具栏XML文件</h3>
 <p>位于C:\Programdata\RevvitySignalsSoftware\ChemDrawApplications\ChemDraw\GUI\Common\XML\Toolbars的Toolbars目录。</p>
-<p>包含存储工具栏XML文件的子目录。这些文件根据所使用的皮肤进行存储。这些就是您最常编辑以自定义工具栏的文件。当启动XML文件时，它会根据在线存储的Toolbars.xsd文件进行验证。</p>
+<p>包含存放工具栏 XML 文件的子目录。这些文件按所用皮肤分别存放，通常就是自定义工具栏时最常编辑的文件。打开 XML 文件时，它会依据在线存放的 Toolbars.xsd 文件进行校验。</p>
 <h3 id="sec-05-02-h3-6">编辑XML文件</h3>
 <p>您可以使用任何xml或文本编辑器编辑这些文件。保存文件后，退出并重新启动ChemDraw。您的更改将生效。</p>
 <p>为所有您打算编辑的XML文件创建备份。</p>
@@ -1904,7 +1904,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <ul><li>普通 - 用于标准文本。</li>
 <li>上标 - 使文本大小减少约25%，并抬高基准线。</li>
 <li>下标 - 使文本大小减少约25%，并降低基准线。</li>
-<li>公式 - 以适合大多数化学公式的方式进行格式化，即数字被放在下标位置。不过，必须手动大写字母。</li></ul>
+<li>公式 - 按适合多数化学式的方式格式化，即数字显示为下标；但字母需手动改为大写。</li></ul>
 <p>您还可以将多种样式应用到单个标题的不同部分。</p>
 <h4>样式指示符</h4>
 <p>在文档窗口中选择任意文本，然后导航到“文本”&gt;“样式”以查看已应用的样式。勾选标记表示该样式适用于所有选中的文本；破折号表示该样式仅适用于部分选中的文本。</p>
@@ -1914,7 +1914,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <li>可变 - 根据每行的最高字符和最低下伸字符来设置不同的文本行间距。</li>
 <li>固定 - 使用您指定的间距来保持一致的行间距。</li></ul>
 <h4>对齐文本</h4>
-<p>您可以将标题和原子标签进行对齐，以适合您的需求来对齐文本。可用的选项取决于您是对齐标题还是原子标签。在“对象设置”对话框中应用设置。</p>
+<p>你可以按需要对齐标题和原子标签的文本。可用选项取决于你是在对齐标题还是原子标签。可在“对象设置”对话框中应用设置。</p>
 <p>要打开对象设置对话框：</p>
 <p>1. 选择一个标题或原子标签。</p>
 <p>2. 转到 <span class="ui-path">Object&gt;Object Settings</span>。将出现“对象设置”对话框。</p>
@@ -3733,7 +3733,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   <figcaption>具有不同属性的徒手曲线；A) 简单的曲线；B) 封闭的；C) 填充的；D) 淡化的；E) 阴影的。</figcaption>
 </figure>
 <h3 id="sec-07-06-h3-151">选择对象</h3>
-<p>使用“套索”进行徒手选择，使用“选择框”选择矩形区域。</p>
+<p>使用套索工具徒手选择，使用框选工具选择矩形区域。</p>
 <figure class="doc-figure plain" id="fig-sec-07-06-153">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_873.webp" data-caption="">
     <img class="icon" src="/assets/figures_hd/fig_873.webp" width="56" height="41" alt="插图" loading="lazy" decoding="async">
@@ -4599,7 +4599,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>要复制一个结构：</p>
 <p>1. 选择2-丙酮结构及其说明。</p>
 <p>2. 按住<kbd>CTRL</kbd>键。</p>
-<p>带有加号的手指针表示您正在使用选择工具进行复制模式。</p>
+<p>带加号的手形指针表示当前处于选择工具的复制模式。</p>
 <p>3. 将选择矩形向右拖动并释放鼠标按钮。</p>
 <figure class="doc-figure plain" id="fig-sec-09-07-25">
   <div class="figure-img" data-zoom="/assets/figures_hd/fig_1008.webp" data-caption="">
@@ -5799,7 +5799,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 </figure>
 <div class="callout"><p><span class="callout-label">注意：</span>版本号不可编辑，它会自动生成为一个单调递增的正整数。</p></div>
 <h3 id="sec-10-11-h3-82">单体的废弃与激活</h3>
-<p>每次创建或编辑单体时，都会生成该单体一个新的版本。最新的非废弃版本用于绘制。不过，您可以选择废弃当前活跃版本，以便使用旧版本进行绘制。有关版本管理和废弃的更多信息，请参阅<a class="xref" href="#/ch-10/sec-10-11">单体处理改进</a>。</p>
+<p>每次创建或编辑单体时，都会生成该单体的新版本。最新的非废弃版本用于绘制。不过，你可以废弃当前活跃版本，以便改用旧版本绘制。有关版本管理和废弃的更多信息，请参阅<a class="xref" href="#/ch-10/sec-10-11">单体处理改进</a>。</p>
 <p>要废弃一个单体：</p>
 <p>1. 在单体管理器对话框中，从用户库中选择您想要废弃的活跃单体版本，然后点击“废弃”按钮。选择“显示废弃版本”复选框以同时显示废弃和活跃单体。</p>
 <figure class="doc-figure plain" id="fig-sec-10-11-86">
@@ -8410,7 +8410,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 <p>取代基数量原子属性允许您指定目标结构中的原子所拥有的键数。这包括查询结构中已绘制的键。</p>
 <p>取代基选项包括：</p>
 <ul><li>未指定 - 默认。目标基础决定了搜索范围。某些数据库会找到该原子有任何取代基的化合物；其他数据库（包括DARC）则只找到完全按照绘制方式具有取代基的化合物。</li>
-<li>免费位点 - 查找那些选定原子可以包含指定数量及所绘制的键数以内的各种取代基的化合物。值为零时表示按所绘制的样子计算取代基数量。您也可以在查询工具条中使用“免费位点”符号来应用免费位点功能。在免费位点或不精确取代中，您都可以定义一个原子可以拥有的最大取代基数量。在不精确计数中使用的数量必须包含查询结构中显示的取代基，而免费位点计数则不需要。</li>
+<li>免费位点 - 查找那些选定原子可以包含指定数量及所绘制的键数以内的各种取代基的化合物。值为零时表示按所绘制的样子计算取代基数量。您也可以在查询工具条中使用“免费位点”符号来应用免费位点功能。在免费位点或不精确取代中，均可定义原子可拥有的最大取代基数量。在不精确计数中使用的数量必须包含查询结构中显示的取代基，而免费位点计数则不需要。</li>
 <li>至 - 查找那些选定原子可以包含指定数量以内的各种取代基的化合物。</li>
 <li>精确 - 查找那些选定原子包含指定数量的取代基的化合物，最多可包含15个取代基。</li></ul>
 <div class="callout"><p><span class="callout-label">注意：</span>您可以使用上下文菜单中的“取代基”选项指定最多‘4’个取代基的数量。要指定最多‘15’个取代基的数量，请从上下文菜单中选择<a class="xref" href="#/ch-15/sec-15-03">原子属性</a>选项。选中免费位点工具后点击，将取代基数量增加至‘9’，而<kbd>Alt</kbd>+点击则减少数量。</p></div>
