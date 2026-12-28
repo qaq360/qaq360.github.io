@@ -11588,15 +11588,22 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
         const text = node.textContent.replace(/\s+/g, ' ').trim();
         if (!text || text.length < 2) return;
         const sec = node.closest('section[id]');
-        let anchor = '';
-        if (node.tagName === 'H3' && node.id) anchor = node.id;
-        else if (sec) anchor = sec.id;
-        let heading = '';
-        if (sec) {
-          const h = sec.querySelector(':scope > h2, :scope > h3, :scope > h4');
-          if (h) heading = h.textContent.replace(/\s+/g,' ').trim();
-        }
         const isHeading = /^H[1-4]$/.test(node.tagName);
+        let heading = '', headingId = '';
+        if (sec) {
+          const hs = $$('h1, h2, h3, h4', sec);
+          for (const h of hs) {
+            if (h === node || (h.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+              heading = h.textContent.replace(/\s+/g,' ').trim();
+              headingId = h.id || '';
+              if (h === node) break;
+            } else break;
+          }
+        }
+        let anchor = '';
+        if (isHeading && node.id) anchor = node.id;
+        else if (headingId) anchor = headingId;
+        else if (sec) anchor = sec.id;
         searchItems.push({
           page, pageTitle: title, anchor, heading,
           title: isHeading ? text : (heading || title),
@@ -11610,6 +11617,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
+    });
+    searchItems.forEach(item => {
+      item._title = item.title.toLowerCase();
+      item._heading = item.heading.toLowerCase();
+      item._page = item.pageTitle.toLowerCase();
+      item._text = item.text.toLowerCase();
     });
   }
 
@@ -11629,6 +11642,126 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     if (kw) { kw.classList.toggle('active', mode === 'keyword'); kw.setAttribute('aria-selected', String(mode === 'keyword')); }
     if (ai) { ai.classList.toggle('active', mode === 'ai'); ai.setAttribute('aria-selected', String(mode === 'ai')); }
     if (!silent) renderSearchResults(searchInput.value);
+  }
+
+  const SEARCH_ALIAS_GROUPS = [
+    ['双键','double bond','double bonds'],
+    ['虚线键','虚线','dashed bond','dash bond','hashed bond','hash bond'],
+    ['楔形键','楔形','wedged bond','wedge bond','wedge'],
+    ['粗键','bold bond','bold'],
+    ['实线键','solid bond','solid'],
+    ['热键','快捷键','hotkey','hotkeys','shortcut','shortcuts'],
+    ['分子量','摩尔质量','molecular weight','mass','mw'],
+    ['分子量覆盖','覆盖分子量','molecular weight override'],
+    ['衍生计算','派生计算','分子量衍生','derived molecular weight'],
+    ['整理结构','结构整理','clean up structure','cleanup structure','clean structure'],
+    ['整理反应','反应整理','clean up reaction','clean up reactions','cleanup reaction'],
+    ['结构视角','structure perspective','perspective'],
+    ['连接点','附着点','attachment point','attachment points'],
+    ['叔丁基','tert-丁基','tert-butyl','t-butyl'],
+    ['原子编号','编号原子','atom numbering','number atoms'],
+    ['椅式','椅式环','chair','chair conformation','cyclohexane chair'],
+    ['芳香','芳香性','aromatic','aromaticity'],
+    ['配位键','dative bond','dative'],
+    ['昵称','缩写','nickname','nicknames','abbreviation'],
+    ['电荷','形式电荷','charge','formal charge'],
+    ['价态','化合价','valence'],
+    ['工具栏','toolbar','tool bar'],
+    ['模板','template','templates'],
+    ['环己烷','cyclohexane'],
+    ['质谱碎裂','mass fragmentation','fragmentation'],
+    ['搜索','检索','search','find'],
+  ];
+  const SEARCH_ALIAS_MAP = new Map();
+  const SEARCH_PHRASE_MAP = new Map();
+  SEARCH_ALIAS_GROUPS.forEach(group => {
+    const vals = Array.from(new Set(group.map(s => s.toLowerCase())));
+    vals.forEach(v => {
+      if (v.includes(' ')) SEARCH_PHRASE_MAP.set(v, vals);
+      else {
+        const cur = SEARCH_ALIAS_MAP.get(v) || [];
+        SEARCH_ALIAS_MAP.set(v, Array.from(new Set([...cur, ...vals])));
+      }
+    });
+  });
+
+  function getQueryTerms(query){
+    const cleaned = query.trim().toLowerCase().replace(/[“”"'‘’()（）\[\]【】{}<>]/g, ' ');
+    const raw = cleaned.split(/[\s,，、;；:：。.!！?？\/|]+/).filter(Boolean);
+    const seen = new Set(), out = [];
+    raw.forEach(t => { if (!seen.has(t)) { seen.add(t); out.push(t); } });
+    return out;
+  }
+
+  function fuzzyMatchField(field, token){
+    if (!field || token.length < 3 || field.length < token.length) return false;
+    if (token.length < 4 && /^[a-z0-9-]+$/.test(token)) return false;
+    const maxDiff = token.length >= 6 ? 2 : 1;
+    const limit = Math.min(field.length, 180);
+    for (let i = 0; i <= limit - token.length; i++) {
+      let diff = 0;
+      for (let j = 0; j < token.length; j++) {
+        if (field.charCodeAt(i + j) !== token.charCodeAt(j)) {
+          diff++;
+          if (diff > maxDiff) break;
+        }
+      }
+      if (diff <= maxDiff) return true;
+    }
+    return false;
+  }
+
+  function scoreSearchItem(item, terms, phraseVariants){
+    const title = item._title, heading = item._heading, page = item._page, text = item._text;
+    let score = 0, matched = 0, phraseMatched = false;
+    for (const pv of phraseVariants) {
+      if (!pv) continue;
+      if (title.includes(pv)) { score += 30; phraseMatched = true; break; }
+      if (heading.includes(pv)) { score += 14; phraseMatched = true; break; }
+      if (page.includes(pv)) { score += 8; phraseMatched = true; break; }
+      if (text.includes(pv)) { score += 4; phraseMatched = true; break; }
+    }
+    for (const t of terms) {
+      const variants = SEARCH_ALIAS_MAP.get(t) || [t];
+      let best = 0;
+      const test = (field, weight) => {
+        if (!field) return;
+        for (const v of variants) {
+          if (!v || !field.includes(v)) continue;
+          const w = weight * (v === t ? 1 : 0.78);
+          if (w > best) best = w;
+        }
+      };
+      test(title, item.isHeading ? 26 : 16);
+      if (title === t || variants.includes(title)) best = Math.max(best, 34);
+      test(heading, 9);
+      test(page, 7);
+      let occ = 0;
+      for (const v of variants) {
+        if (!v) continue;
+        let pos = 0;
+        while (occ < 4) {
+          const idx = text.indexOf(v, pos);
+          if (idx === -1) break;
+          occ++;
+          pos = idx + Math.max(1, v.length);
+        }
+        if (occ >= 4) break;
+      }
+      if (occ) best += Math.min(12, occ * 3);
+      if (best === 0 && t.length >= 3) {
+        if (fuzzyMatchField(title, t)) best = 10;
+        else if (fuzzyMatchField(heading, t)) best = 5;
+        else if (fuzzyMatchField(page, t)) best = 4;
+        else if (fuzzyMatchField(text.slice(0, 180), t)) best = 3;
+      }
+      if (best > 0) { matched++; score += best; }
+    }
+    if (phraseMatched) matched = terms.length;
+    if (!matched) return null;
+    if (matched === terms.length && terms.length > 1) score += 24;
+    if (item.isHeading) score += 3;
+    return { score, matched };
   }
 
   function renderSearchResults(query=''){
@@ -11651,21 +11784,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       });
       searchCount.textContent = '推荐章节';
     } else {
-      const terms = q.split(/\s+/).filter(Boolean);
+      const terms = getQueryTerms(query);
+      const qNorm = q.replace(/\s+/g, ' ');
+      const phraseVariants = SEARCH_PHRASE_MAP.get(qNorm) || [];
+      const minPartial = Math.max(1, Math.ceil(terms.length * 0.4));
       const scored = [];
       searchItems.forEach(item => {
-        const hay = (item.title + ' ' + item.text + ' ' + item.pageTitle + ' ' + item.heading).toLowerCase();
-        if (!terms.every(t => hay.includes(t))) return;
-        let score = 0;
-        terms.forEach(t => {
-          if (item.title.toLowerCase().includes(t)) score += item.isHeading ? 14 : 8;
-          if (item.heading.toLowerCase().includes(t)) score += 4;
-          score += Math.min(4, (hay.split(t).length - 1));
-        });
-        if (item.isHeading) score += 3;
-        scored.push({item, score});
+        const res = scoreSearchItem(item, terms, phraseVariants);
+        if (!res) return;
+        if (res.matched === terms.length || res.matched >= minPartial) scored.push({ item, score: res.score, matched: res.matched });
       });
-      scored.sort((a,b) => b.score - a.score);
+      scored.sort((a,b) => (b.matched - a.matched) || (b.score - a.score));
       const perAnchor = {};
       results = [];
       for (const {item} of scored) {
@@ -11675,14 +11804,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
         results.push(item);
         if (results.length >= 12) break;
       }
-      searchCount.textContent = results.length ? `找到 ${results.length} 条结果` : '无结果';
+      searchCount.textContent = results.length ? `找到 ${results.length} 条相关结果` : '无结果';
     }
     searchIndex = results.length ? 0 : -1;
     if (!results.length) {
-      searchResults.innerHTML = `<div class="search-empty"><b>没有找到“${escapeHtml(query.trim())}”</b>试试搜索“工具栏”“双键”“Hotkeys”“结构检查”等关键词。</div>`;
+      searchResults.innerHTML = `<div class="search-empty"><b>没有找到“${escapeHtml(query.trim())}”</b>试试减少关键词、检查拼写，或搜索“工具栏”“双键”“Hotkeys”“整理结构”等关键词。</div>`;
       return;
     }
-    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = getQueryTerms(query);
     searchResults.innerHTML = results.map((r, i) => {
       return `<button class="search-result${i === 0 ? ' selected' : ''}" type="button" data-idx="${i}">
         <div class="sr-top"><span class="sr-title">${highlight(r.title, terms)}</span><span class="sr-page">${escapeHtml(r.pageTitle)}</span></div>

@@ -11538,15 +11538,22 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
         const text = node.textContent.replace(/\s+/g, ' ').trim();
         if (!text || text.length < 2) return;
         const sec = node.closest('section[id]');
-        let anchor = '';
-        if (node.tagName === 'H3' && node.id) anchor = node.id;
-        else if (sec) anchor = sec.id;
-        let heading = '';
-        if (sec) {
-          const h = sec.querySelector(':scope > h2, :scope > h3, :scope > h4');
-          if (h) heading = h.textContent.replace(/\s+/g,' ').trim();
-        }
         const isHeading = /^H[1-4]$/.test(node.tagName);
+        let heading = '', headingId = '';
+        if (sec) {
+          const hs = $$('h1, h2, h3, h4', sec);
+          for (const h of hs) {
+            if (h === node || (h.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+              heading = h.textContent.replace(/\s+/g,' ').trim();
+              headingId = h.id || '';
+              if (h === node) break;
+            } else break;
+          }
+        }
+        let anchor = '';
+        if (isHeading && node.id) anchor = node.id;
+        else if (headingId) anchor = headingId;
+        else if (sec) anchor = sec.id;
         searchItems.push({
           page, pageTitle: title, anchor, heading,
           title: isHeading ? text : (heading || title),
@@ -11560,6 +11567,12 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
+    });
+    searchItems.forEach(item => {
+      item._title = item.title.toLowerCase();
+      item._heading = item.heading.toLowerCase();
+      item._page = item.pageTitle.toLowerCase();
+      item._text = item.text.toLowerCase();
     });
   }
 
@@ -11579,6 +11592,126 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     if (kw) { kw.classList.toggle('active', mode === 'keyword'); kw.setAttribute('aria-selected', String(mode === 'keyword')); }
     if (ai) { ai.classList.toggle('active', mode === 'ai'); ai.setAttribute('aria-selected', String(mode === 'ai')); }
     if (!silent) renderSearchResults(searchInput.value);
+  }
+
+  const SEARCH_ALIAS_GROUPS = [
+    ['double bond','double bonds'],
+    ['dashed bond','dash bond','hashed bond','hash bond','dashed'],
+    ['wedge bond','wedged bond','wedge'],
+    ['bold bond','bold'],
+    ['solid bond','solid'],
+    ['hotkey','hotkeys','shortcut','shortcuts'],
+    ['molecular weight','molecular weights','mass','mw'],
+    ['molecular weight override','override molecular weight'],
+    ['derived molecular weight','derived'],
+    ['clean up structure','cleanup structure','clean structure','tidy structure'],
+    ['clean up reaction','clean up reactions','cleanup reaction','cleanup reactions'],
+    ['structure perspective','perspective'],
+    ['attachment point','attachment points','connection point','connection points'],
+    ['tert-butyl','tert butyl','t-butyl'],
+    ['atom numbering','number atoms','numbering atoms'],
+    ['chair','chair conformation','cyclohexane chair'],
+    ['aromatic','aromaticity'],
+    ['dative bond','dative'],
+    ['nickname','nicknames','abbreviation','abbreviations'],
+    ['charge','charges','formal charge'],
+    ['valence','valences'],
+    ['toolbar','tool bar'],
+    ['template','templates'],
+    ['cyclohexane'],
+    ['mass fragmentation','fragmentation'],
+    ['search','find'],
+  ];
+  const SEARCH_ALIAS_MAP = new Map();
+  const SEARCH_PHRASE_MAP = new Map();
+  SEARCH_ALIAS_GROUPS.forEach(group => {
+    const vals = Array.from(new Set(group.map(s => s.toLowerCase())));
+    vals.forEach(v => {
+      if (v.includes(' ')) SEARCH_PHRASE_MAP.set(v, vals);
+      else {
+        const cur = SEARCH_ALIAS_MAP.get(v) || [];
+        SEARCH_ALIAS_MAP.set(v, Array.from(new Set([...cur, ...vals])));
+      }
+    });
+  });
+
+  function getQueryTerms(query){
+    const cleaned = query.trim().toLowerCase().replace(/[“”"'‘’()（）\[\]【】{}<>]/g, ' ');
+    const raw = cleaned.split(/[\s,，、;；:：。.!！?？\/|]+/).filter(Boolean);
+    const seen = new Set(), out = [];
+    raw.forEach(t => { if (!seen.has(t)) { seen.add(t); out.push(t); } });
+    return out;
+  }
+
+  function fuzzyMatchField(field, token){
+    if (!field || token.length < 3 || field.length < token.length) return false;
+    if (token.length < 4 && /^[a-z0-9-]+$/.test(token)) return false;
+    const maxDiff = token.length >= 6 ? 2 : 1;
+    const limit = Math.min(field.length, 180);
+    for (let i = 0; i <= limit - token.length; i++) {
+      let diff = 0;
+      for (let j = 0; j < token.length; j++) {
+        if (field.charCodeAt(i + j) !== token.charCodeAt(j)) {
+          diff++;
+          if (diff > maxDiff) break;
+        }
+      }
+      if (diff <= maxDiff) return true;
+    }
+    return false;
+  }
+
+  function scoreSearchItem(item, terms, phraseVariants){
+    const title = item._title, heading = item._heading, page = item._page, text = item._text;
+    let score = 0, matched = 0, phraseMatched = false;
+    for (const pv of phraseVariants) {
+      if (!pv) continue;
+      if (title.includes(pv)) { score += 30; phraseMatched = true; break; }
+      if (heading.includes(pv)) { score += 14; phraseMatched = true; break; }
+      if (page.includes(pv)) { score += 8; phraseMatched = true; break; }
+      if (text.includes(pv)) { score += 4; phraseMatched = true; break; }
+    }
+    for (const t of terms) {
+      const variants = SEARCH_ALIAS_MAP.get(t) || [t];
+      let best = 0;
+      const test = (field, weight) => {
+        if (!field) return;
+        for (const v of variants) {
+          if (!v || !field.includes(v)) continue;
+          const w = weight * (v === t ? 1 : 0.78);
+          if (w > best) best = w;
+        }
+      };
+      test(title, item.isHeading ? 26 : 16);
+      if (title === t || variants.includes(title)) best = Math.max(best, 34);
+      test(heading, 9);
+      test(page, 7);
+      let occ = 0;
+      for (const v of variants) {
+        if (!v) continue;
+        let pos = 0;
+        while (occ < 4) {
+          const idx = text.indexOf(v, pos);
+          if (idx === -1) break;
+          occ++;
+          pos = idx + Math.max(1, v.length);
+        }
+        if (occ >= 4) break;
+      }
+      if (occ) best += Math.min(12, occ * 3);
+      if (best === 0 && t.length >= 3) {
+        if (fuzzyMatchField(title, t)) best = 10;
+        else if (fuzzyMatchField(heading, t)) best = 5;
+        else if (fuzzyMatchField(page, t)) best = 4;
+        else if (fuzzyMatchField(text.slice(0, 180), t)) best = 3;
+      }
+      if (best > 0) { matched++; score += best; }
+    }
+    if (phraseMatched) matched = terms.length;
+    if (!matched) return null;
+    if (matched === terms.length && terms.length > 1) score += 24;
+    if (item.isHeading) score += 3;
+    return { score, matched };
   }
 
   function renderSearchResults(query=''){
@@ -11601,21 +11734,17 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       });
       searchCount.textContent = 'Recommended chapters';
     } else {
-      const terms = q.split(/\s+/).filter(Boolean);
+      const terms = getQueryTerms(query);
+      const qNorm = q.replace(/\s+/g, ' ');
+      const phraseVariants = SEARCH_PHRASE_MAP.get(qNorm) || [];
+      const minPartial = Math.max(1, Math.ceil(terms.length * 0.4));
       const scored = [];
       searchItems.forEach(item => {
-        const hay = (item.title + ' ' + item.text + ' ' + item.pageTitle + ' ' + item.heading).toLowerCase();
-        if (!terms.every(t => hay.includes(t))) return;
-        let score = 0;
-        terms.forEach(t => {
-          if (item.title.toLowerCase().includes(t)) score += item.isHeading ? 14 : 8;
-          if (item.heading.toLowerCase().includes(t)) score += 4;
-          score += Math.min(4, (hay.split(t).length - 1));
-        });
-        if (item.isHeading) score += 3;
-        scored.push({item, score});
+        const res = scoreSearchItem(item, terms, phraseVariants);
+        if (!res) return;
+        if (res.matched === terms.length || res.matched >= minPartial) scored.push({ item, score: res.score, matched: res.matched });
       });
-      scored.sort((a,b) => b.score - a.score);
+      scored.sort((a,b) => (b.matched - a.matched) || (b.score - a.score));
       const perAnchor = {};
       results = [];
       for (const {item} of scored) {
@@ -11625,14 +11754,14 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
         results.push(item);
         if (results.length >= 12) break;
       }
-      searchCount.textContent = results.length ? `${results.length} results` : 'No results';
+      searchCount.textContent = results.length ? `${results.length} related results` : 'No results';
     }
     searchIndex = results.length ? 0 : -1;
     if (!results.length) {
-      searchResults.innerHTML = `<div class="search-empty"><b>No results for “${escapeHtml(query.trim())}”</b>Try searching for “toolbar”, “double bond”, “Hotkeys”, or “Check Structure”.</div>`;
+      searchResults.innerHTML = `<div class="search-empty"><b>No results for “${escapeHtml(query.trim())}”</b>Try fewer keywords, check spelling, or search for “toolbar”, “double bond”, “Hotkeys”, or “Clean Up Structure”.</div>`;
       return;
     }
-    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = getQueryTerms(query);
     searchResults.innerHTML = results.map((r, i) => {
       return `<button class="search-result${i === 0 ? ' selected' : ''}" type="button" data-idx="${i}">
         <div class="sr-top"><span class="sr-title">${highlight(r.title, terms)}</span><span class="sr-page">${escapeHtml(r.pageTitle)}</span></div>
