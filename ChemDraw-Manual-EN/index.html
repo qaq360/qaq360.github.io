@@ -11145,8 +11145,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       <button class="search-esc" id="searchClose" type="button">ESC</button>
     </div>
     <div class="search-tabs" role="tablist" aria-label="Search mode">
-      <button class="search-tab active" id="searchTabKeyword" type="button" role="tab" aria-selected="true">Keyword</button>
-      <button class="search-tab" id="searchTabAI" type="button" role="tab" aria-selected="false">AI suggestions <span class="ai-tag">Local</span></button>
+      <button class="search-tab active" id="searchTabAI" type="button" role="tab" aria-selected="true">Enhanced search <span class="ai-tag">Local</span></button>
+      <button class="search-tab" id="searchTabKeyword" type="button" role="tab" aria-selected="false">Keyword</button>
     </div>
     <div class="search-results" id="searchResults"></div>
     <div class="search-foot"><span>↑↓ Select · Enter Open · Esc Close</span><span id="searchCount"></span></div>
@@ -11184,7 +11184,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   let currentTocLinks = [];
   let searchItems = [];
   let searchIndex = -1;
-  let searchMode = 'keyword';
+  let searchMode = 'ai';
   let toastTimer = null;
   let lastJump = null;
   try {
@@ -11652,7 +11652,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   function openSearch(){
     searchModal.classList.add('open');
     document.body.classList.add('no-scroll');
-    if (searchMode !== 'keyword') setSearchMode('keyword', true);
+    if (searchMode !== 'ai') setSearchMode('ai', true);
     renderSearchResults('');
     setTimeout(() => { searchInput.focus(); searchInput.select(); }, 20);
   }
@@ -11708,7 +11708,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       fallback: (query) => {
         setSearchMode('keyword', true);
         renderSearchResults(query || '');
-        searchCount.textContent = 'AI suggestions unavailable; switched to keyword search';
+        searchCount.textContent = 'Enhanced search unavailable; switched to keyword search';
       }
     });
   }

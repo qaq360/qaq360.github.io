@@ -10,6 +10,7 @@
       sizeNote: '首次启用需下载约 45 MB（小模型 + 推理运行库），之后打开会直接读取本地缓存。',
       privacyNote: '模型只在当前浏览器本地运行，搜索内容不会上传。',
       enable: '启用 AI 推荐（约 45 MB）',
+      checkingTitle: '正在检查本地缓存…',
       loadingTitle: '正在加载中文模型',
       loadingTip: '仅首次需要下载，完成后会自动开始推荐。',
       loadingCachedTitle: '正在从本地缓存加载模型',
@@ -22,12 +23,12 @@
       examplesTitle: '试试这样问：',
       emptyTitle: '没有找到足够相关的内容',
       emptyDesc: '换一种说法试试，例如：',
-      errorTitle: 'AI 推荐暂时不可用',
+      errorTitle: '增强检索暂时不可用',
       errorDesc: '已切回关键词搜索；稍后可以在 AI 推荐里重试。',
       retry: '重试',
-      countAI: n => `AI 推荐 ${n} 个章节`,
+      countAI: n => `增强检索 ${n} 个章节`,
       countReady: '本地 AI · 输入你的需求',
-      countEmpty: 'AI 推荐',
+      countEmpty: '增强检索',
       countLoading: '正在加载本地模型',
       examples: ['把双键改成虚线', '怎么给原子编号', '整理结构', '画椅式环己烷']
     },
@@ -37,6 +38,7 @@
       sizeNote: 'First use downloads about 43 MB (small model + inference runtime); later visits load from the browser cache without downloading again.',
       privacyNote: 'The model runs only in this browser. Your search text is never uploaded.',
       enable: 'Enable AI suggestions (about 43 MB)',
+      checkingTitle: 'Checking the local cache…',
       loadingTitle: 'Loading the English model',
       loadingTip: 'This download is needed only once. Suggestions start automatically when ready.',
       loadingCachedTitle: 'Loading the model from local cache',
@@ -49,12 +51,12 @@
       examplesTitle: 'Try asking:',
       emptyTitle: 'No closely related sections found',
       emptyDesc: 'Try rephrasing, for example:',
-      errorTitle: 'AI suggestions are unavailable',
+      errorTitle: 'Enhanced search is unavailable',
       errorDesc: 'Switched back to keyword search. You can retry from the AI tab later.',
       retry: 'Retry',
-      countAI: n => `AI suggestions · ${n} sections`,
+      countAI: n => `Enhanced search · ${n} sections`,
       countReady: 'Local AI · describe your task',
-      countEmpty: 'AI suggestions',
+      countEmpty: 'Enhanced search',
       countLoading: 'Loading local model',
       examples: ['change a double bond to dashed', 'number the atoms', 'clean up a structure', 'draw a cyclohexane chair']
     }
@@ -71,6 +73,7 @@
   let progress = { loaded: 0, total: 0, byFile: {}, percent: 0 };
   let loadStarted = false;
   let modelCached = false;
+  let cacheChecked = false;
 
   function esc(value) {
     if (hooks && hooks.escapeHtml) return hooks.escapeHtml(value);
@@ -276,15 +279,21 @@
     return { pipe, index: prepareIndex(rawIndex) };
   }
 
-  async function startLoad() {
+  async function startLoad(knownCached) {
     if (state === 'loading') return;
     state = 'loading';
     resetProgress();
-    modelCached = false;
+    modelCached = knownCached === true;
+    cacheChecked = true;
     showLoading();
     try {
-      modelCached = await isModelCached();
-      if (!hooks.isActive || hooks.isActive()) showLoading();
+      if (knownCached !== true) {
+        const cached = await isModelCached();
+        if (cached !== modelCached) {
+          modelCached = cached;
+          if (!hooks.isActive || hooks.isActive()) showLoading();
+        }
+      }
       const { pipe, index: idx } = await loadResources();
       extractor = pipe;
       index = idx;
@@ -367,7 +376,27 @@
       if (!cfg) return;
       ui = UI[cfg.lang] || UI.zh;
     }
-    if (state === 'idle') showIntro();
+    if (state === 'idle') {
+      if (cacheChecked) {
+        showIntro();
+        return;
+      }
+      cacheChecked = true;
+      setCount(ui.countEmpty);
+      hooks.results.innerHTML = `<div class="ai-card ai-loading">
+        <div class="ai-spinner" aria-hidden="true"></div>
+        <h3>${esc(ui.checkingTitle)}</h3>
+      </div>`;
+      isModelCached().then(cached => {
+        if (state !== 'idle') return;
+        modelCached = cached;
+        if (cached) {
+          startLoad(true);
+        } else if (!hooks.isActive || hooks.isActive()) {
+          showIntro();
+        }
+      });
+    }
     else if (state === 'loading') showLoading();
     else if (state === 'error') showError();
     else if (state === 'ready') {
