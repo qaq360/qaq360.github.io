@@ -84,7 +84,7 @@ jobs:
               print('figures already present:', len(existing_figs), flush=True)
 
           # AI search assets (small bundle refreshed on each build)
-          zurl_ai = 'https://aka.doubaocdn.com/s/mORf9poC6D'
+          zurl_ai = 'https://aka.doubaocdn.com/s/Aanwl5rRXY'
           data_ai = fetch(zurl_ai, 180)
           z_ai = zipfile.ZipFile(io.BytesIO(data_ai))
           names_ai = [n for n in z_ai.namelist() if n.startswith('assets/ai/') and not n.endswith('/')]
