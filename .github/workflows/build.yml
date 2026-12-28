@@ -83,6 +83,14 @@ jobs:
           else:
               print('figures already present:', len(existing_figs), flush=True)
 
+          # AI search assets (small bundle refreshed on each build)
+          zurl_ai = 'https://aka.doubaocdn.com/s/F0i03uUuXV'
+          data_ai = fetch(zurl_ai, 180)
+          z_ai = zipfile.ZipFile(io.BytesIO(data_ai))
+          names_ai = [n for n in z_ai.namelist() if n.startswith('assets/ai/') and not n.endswith('/')]
+          z_ai.extractall('.')
+          print('unpacked ai assets:', len(names_ai), 'zip bytes:', len(data_ai), flush=True)
+
           pdf_path = 'assets/ChemDraw.pdf'
           if not (os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 15000000):
               raise Exception('assets/ChemDraw.pdf is missing from repository')
@@ -93,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll ChemDraw-Manual ChemDraw-Manual-EN
+          git add index.html .nojekyll ChemDraw-Manual ChemDraw-Manual-EN assets/ai
           git commit -m "Build ChemDraw manual site" || true
           git push
 
