@@ -7,11 +7,14 @@
     zh: {
       introTitle: '用一句话描述你的需求',
       introDesc: 'AI 会在本机理解你的问题，并从全书中推荐最相关的章节。',
-      sizeNote: '首次启用需下载约 45 MB（小模型 + 推理运行库），之后使用浏览器缓存。',
+      sizeNote: '首次启用需下载约 45 MB（小模型 + 推理运行库），之后打开会直接读取本地缓存。',
       privacyNote: '模型只在当前浏览器本地运行，搜索内容不会上传。',
       enable: '启用 AI 推荐（约 45 MB）',
       loadingTitle: '正在加载中文模型',
       loadingTip: '仅首次需要下载，完成后会自动开始推荐。',
+      loadingCachedTitle: '正在从本地缓存加载模型',
+      loadingCachedTip: '模型已保存在当前浏览器中，无需重新下载。',
+      cachedNote: '模型已缓存，下次打开无需重新下载。',
       finalizing: '模型已下载，正在初始化…',
       initializing: '正在连接模型资源…',
       preparing: '模型已就绪，正在读取索引…',
@@ -31,11 +34,14 @@
     en: {
       introTitle: 'Describe what you need',
       introDesc: 'AI understands your question on this device and recommends the most relevant sections.',
-      sizeNote: 'First use downloads about 43 MB (small model + inference runtime); later visits use the browser cache.',
+      sizeNote: 'First use downloads about 43 MB (small model + inference runtime); later visits load from the browser cache without downloading again.',
       privacyNote: 'The model runs only in this browser. Your search text is never uploaded.',
       enable: 'Enable AI suggestions (about 43 MB)',
       loadingTitle: 'Loading the English model',
       loadingTip: 'This download is needed only once. Suggestions start automatically when ready.',
+      loadingCachedTitle: 'Loading the model from local cache',
+      loadingCachedTip: 'The model is already saved in this browser. No download needed.',
+      cachedNote: 'Model cached — future visits will not download it again.',
       finalizing: 'Model downloaded, initializing…',
       initializing: 'Connecting to model resources…',
       preparing: 'Model ready, loading the search index…',
@@ -64,6 +70,7 @@
   let reqSeq = 0;
   let progress = { loaded: 0, total: 0, byFile: {}, percent: 0 };
   let loadStarted = false;
+  let modelCached = false;
 
   function esc(value) {
     if (hooks && hooks.escapeHtml) return hooks.escapeHtml(value);
@@ -100,7 +107,7 @@
     progress.loaded = loaded;
     progress.total = total;
     progress.percent = total > 0 ? Math.max(0, Math.min(100, Math.round(loaded / total * 100))) : 0;
-    if (state === 'loading') updateLoadingUI();
+    if (state === 'loading' && !modelCached) updateLoadingUI();
   }
 
   function progressText() {
@@ -147,6 +154,14 @@
 
   function showLoading() {
     setCount(ui.countLoading);
+    if (modelCached) {
+      hooks.results.innerHTML = `<div class="ai-card ai-loading">
+        <div class="ai-spinner" aria-hidden="true"></div>
+        <h3>${esc(ui.loadingCachedTitle)}</h3>
+        <p>${esc(ui.loadingCachedTip)}</p>
+      </div>`;
+      return;
+    }
     hooks.results.innerHTML = `<div class="ai-card ai-loading">
       <div class="ai-spinner" aria-hidden="true"></div>
       <h3>${esc(ui.loadingTitle)}</h3>
@@ -180,6 +195,7 @@
       <div class="ai-ready-line"><span class="ai-dot" aria-hidden="true"></span>${esc(ui.readyLabel)}</div>
       <p class="ai-example-title">${esc(ui.examplesTitle)}</p>
       <div class="ai-chips">${chipHtml()}</div>
+      ${modelCached ? `<p class="ai-cache-note">${esc(ui.cachedNote)}</p>` : ''}
     </div>`;
     wireExamples();
   }
@@ -222,6 +238,18 @@
     return { docs: raw.docs, chunks, dim: raw.dim || cfg.dim };
   }
 
+  async function isModelCached() {
+    try {
+      if (typeof caches === 'undefined') return false;
+      const cache = await caches.open('transformers-cache');
+      const base = cfg.remoteHost + cfg.remotePathTemplate.replaceAll('{model}', cfg.model);
+      for (const file of ['onnx/model_quantized.onnx', 'onnx/model_q8.onnx']) {
+        if (await cache.match(base + file)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   async function loadResources() {
     const modPromise = import(cfg.loaderUrl);
     const indexPromise = fetch(cfg.indexUrl, { cache: 'force-cache' }).then(res => {
@@ -248,17 +276,22 @@
     return { pipe, index: prepareIndex(rawIndex) };
   }
 
-  function startLoad() {
+  async function startLoad() {
     if (state === 'loading') return;
     state = 'loading';
     resetProgress();
+    modelCached = false;
     showLoading();
-    loadResources().then(({ pipe, index: idx }) => {
+    try {
+      modelCached = await isModelCached();
+      if (!hooks.isActive || hooks.isActive()) showLoading();
+      const { pipe, index: idx } = await loadResources();
       extractor = pipe;
       index = idx;
       state = 'ready';
+      modelCached = true;
       if (!hooks.isActive || hooks.isActive()) API.render(lastQuery);
-    }).catch(err => {
+    } catch (err) {
       console.warn('[CD AI search] failed:', err);
       state = 'error';
       if (hooks && hooks.isActive && !hooks.isActive()) return;
@@ -267,7 +300,7 @@
       } else {
         showError();
       }
-    });
+    }
   }
 
   async function runSearch(query) {
