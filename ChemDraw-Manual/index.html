@@ -599,7 +599,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   .doc-figure,.table-wrap,.callout{break-inside:avoid}
 }
 </style>
-<link rel="stylesheet" href="/assets/ai/ai-search.css">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -11162,10 +11161,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       <input class="search-input" id="searchInput" type="search" placeholder="搜索全书：命令、术语或快捷键，例如：工具栏、双键、Reaxys…" autocomplete="off">
       <button class="search-esc" id="searchClose" type="button">ESC</button>
     </div>
-    <div class="search-tabs" role="tablist" aria-label="搜索方式">
-      <button class="search-tab active" id="searchTabKeyword" type="button" role="tab" aria-selected="true">关键词</button>
-      <button class="search-tab" id="searchTabAI" type="button" role="tab" aria-selected="false">AI 推荐 <span class="ai-tag">本地</span></button>
-    </div>
     <div class="search-results" id="searchResults"></div>
     <div class="search-foot"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span><span id="searchCount"></span></div>
   </div>
@@ -11179,8 +11174,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.CD_AI_CONFIG = {"lang": "zh", "dim": 512, "model": "Xenova/bge-small-zh-v1.5", "pooling": "cls", "queryPrefix": "为这个句子生成表示以用于检索相关文章：", "indexUrl": "/assets/ai/search-zh.json", "loaderUrl": "/assets/ai/transformers.min.js", "remoteHost": "https://www.modelscope.cn/models/", "remotePathTemplate": "{model}/resolve/master/", "wasmPaths": "https://gcore.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/", "minScore": 0.35};</script>
-<script src="/assets/ai/ai-search.js"></script>
 <script>
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
@@ -11203,7 +11196,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   let currentTocLinks = [];
   let searchItems = [];
   let searchIndex = -1;
-  let searchMode = 'keyword';
   let toastTimer = null;
   let lastJump = null;
   try {
@@ -11636,14 +11628,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     return out;
   }
 
-  function setSearchMode(mode, silent){
-    searchMode = mode;
-    const kw = $('#searchTabKeyword'), ai = $('#searchTabAI');
-    if (kw) { kw.classList.toggle('active', mode === 'keyword'); kw.setAttribute('aria-selected', String(mode === 'keyword')); }
-    if (ai) { ai.classList.toggle('active', mode === 'ai'); ai.setAttribute('aria-selected', String(mode === 'ai')); }
-    if (!silent) renderSearchResults(searchInput.value);
-  }
-
   const SEARCH_ALIAS_GROUPS = [
     ['双键','double bond','double bonds'],
     ['虚线键','虚线','dashed bond','dash bond','hashed bond','hash bond'],
@@ -11765,11 +11749,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   }
 
   function renderSearchResults(query=''){
-    if (searchMode === 'ai' && window.CD_AI_SEARCH) {
-      searchIndex = 0;
-      window.CD_AI_SEARCH.render(query);
-      return;
-    }
     const q = query.trim().toLowerCase();
     let results = [];
     if (!q) {
@@ -11831,7 +11810,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   function openSearch(){
     searchModal.classList.add('open');
     document.body.classList.add('no-scroll');
-    if (searchMode !== 'keyword') setSearchMode('keyword', true);
     renderSearchResults('');
     setTimeout(() => { searchInput.focus(); searchInput.select(); }, 20);
   }
@@ -11854,9 +11832,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   $('#searchTrigger').addEventListener('click', openSearch);
   $('#searchTop').addEventListener('click', openSearch);
   $('#searchClose').addEventListener('click', closeSearch);
-  const searchTabKeyword = $('#searchTabKeyword'), searchTabAI = $('#searchTabAI');
-  if (searchTabKeyword) searchTabKeyword.addEventListener('click', () => setSearchMode('keyword'));
-  if (searchTabAI) searchTabAI.addEventListener('click', () => setSearchMode('ai'));
   searchModal.addEventListener('click', e => { if (e.target === searchModal) closeSearch(); });
   let searchDebounce = null;
   searchInput.addEventListener('input', () => {
@@ -11876,21 +11851,6 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     }
   });
 
-  if (window.CD_AI_SEARCH) {
-    window.CD_AI_SEARCH.configure({
-      input: searchInput,
-      results: searchResults,
-      setCount: text => { searchCount.textContent = text; },
-      escapeHtml,
-      go: (page, anchor) => { closeSearch(); go(page, anchor); },
-      isActive: () => searchMode === 'ai',
-      fallback: (query) => {
-        setSearchMode('keyword', true);
-        renderSearchResults(query || '');
-        searchCount.textContent = 'AI 推荐暂不可用，已切回关键词搜索';
-      }
-    });
-  }
   buildSearchIndex();
   if (location.hash === '#/home') history.replaceState(null, '', location.pathname + location.search);
   const initial = parseHash();
