@@ -582,6 +582,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   .doc-figure,.table-wrap,.callout{break-inside:avoid}
 }
 </style>
+<link rel="stylesheet" href="/assets/ai/ai-search.css">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -11143,6 +11144,10 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       <input class="search-input" id="searchInput" type="search" placeholder="Search the guide: commands, terms, or hotkeys, e.g. toolbar, double bond, Reaxys…" autocomplete="off">
       <button class="search-esc" id="searchClose" type="button">ESC</button>
     </div>
+    <div class="search-tabs" role="tablist" aria-label="Search mode">
+      <button class="search-tab active" id="searchTabKeyword" type="button" role="tab" aria-selected="true">Keyword</button>
+      <button class="search-tab" id="searchTabAI" type="button" role="tab" aria-selected="false">AI suggestions <span class="ai-tag">Local</span></button>
+    </div>
     <div class="search-results" id="searchResults"></div>
     <div class="search-foot"><span>↑↓ Select · Enter Open · Esc Close</span><span id="searchCount"></span></div>
   </div>
@@ -11156,6 +11161,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>window.CD_AI_CONFIG = {"lang": "en", "dim": 384, "model": "Xenova/all-MiniLM-L6-v2", "pooling": "mean", "queryPrefix": "", "indexUrl": "/assets/ai/search-en.json", "loaderUrl": "/assets/ai/transformers.min.js", "remoteHost": "https://www.modelscope.cn/models/", "remotePathTemplate": "{model}/resolve/master/", "wasmPaths": "https://gcore.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/", "minScore": 0.32};</script>
+<script src="/assets/ai/ai-search.js"></script>
 <script>
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
@@ -11177,6 +11184,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   let currentTocLinks = [];
   let searchItems = [];
   let searchIndex = -1;
+  let searchMode = 'keyword';
   let toastTimer = null;
   let lastJump = null;
   try {
@@ -11565,7 +11573,20 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     return out;
   }
 
+  function setSearchMode(mode, silent){
+    searchMode = mode;
+    const kw = $('#searchTabKeyword'), ai = $('#searchTabAI');
+    if (kw) { kw.classList.toggle('active', mode === 'keyword'); kw.setAttribute('aria-selected', String(mode === 'keyword')); }
+    if (ai) { ai.classList.toggle('active', mode === 'ai'); ai.setAttribute('aria-selected', String(mode === 'ai')); }
+    if (!silent) renderSearchResults(searchInput.value);
+  }
+
   function renderSearchResults(query=''){
+    if (searchMode === 'ai' && window.CD_AI_SEARCH) {
+      searchIndex = 0;
+      window.CD_AI_SEARCH.render(query);
+      return;
+    }
     const q = query.trim().toLowerCase();
     let results = [];
     if (!q) {
@@ -11631,6 +11652,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   function openSearch(){
     searchModal.classList.add('open');
     document.body.classList.add('no-scroll');
+    if (searchMode !== 'keyword') setSearchMode('keyword', true);
     renderSearchResults('');
     setTimeout(() => { searchInput.focus(); searchInput.select(); }, 20);
   }
@@ -11653,6 +11675,9 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   $('#searchTrigger').addEventListener('click', openSearch);
   $('#searchTop').addEventListener('click', openSearch);
   $('#searchClose').addEventListener('click', closeSearch);
+  const searchTabKeyword = $('#searchTabKeyword'), searchTabAI = $('#searchTabAI');
+  if (searchTabKeyword) searchTabKeyword.addEventListener('click', () => setSearchMode('keyword'));
+  if (searchTabAI) searchTabAI.addEventListener('click', () => setSearchMode('ai'));
   searchModal.addEventListener('click', e => { if (e.target === searchModal) closeSearch(); });
   let searchDebounce = null;
   searchInput.addEventListener('input', () => {
@@ -11672,6 +11697,21 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
     }
   });
 
+  if (window.CD_AI_SEARCH) {
+    window.CD_AI_SEARCH.configure({
+      input: searchInput,
+      results: searchResults,
+      setCount: text => { searchCount.textContent = text; },
+      escapeHtml,
+      go: (page, anchor) => { closeSearch(); go(page, anchor); },
+      isActive: () => searchMode === 'ai',
+      fallback: (query) => {
+        setSearchMode('keyword', true);
+        renderSearchResults(query || '');
+        searchCount.textContent = 'AI suggestions unavailable; switched to keyword search';
+      }
+    });
+  }
   buildSearchIndex();
   if (location.hash === '#/home') history.replaceState(null, '', location.pathname + location.search);
   const initial = parseHash();
