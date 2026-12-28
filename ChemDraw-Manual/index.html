@@ -11163,8 +11163,8 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       <button class="search-esc" id="searchClose" type="button">ESC</button>
     </div>
     <div class="search-tabs" role="tablist" aria-label="搜索方式">
-      <button class="search-tab active" id="searchTabAI" type="button" role="tab" aria-selected="true">增强检索 <span class="ai-tag">本地</span></button>
-      <button class="search-tab" id="searchTabKeyword" type="button" role="tab" aria-selected="false">关键词</button>
+      <button class="search-tab active" id="searchTabKeyword" type="button" role="tab" aria-selected="true">关键词</button>
+      <button class="search-tab" id="searchTabAI" type="button" role="tab" aria-selected="false">AI 推荐 <span class="ai-tag">本地</span></button>
     </div>
     <div class="search-results" id="searchResults"></div>
     <div class="search-foot"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span><span id="searchCount"></span></div>
@@ -11203,7 +11203,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   let currentTocLinks = [];
   let searchItems = [];
   let searchIndex = -1;
-  let searchMode = 'ai';
+  let searchMode = 'keyword';
   let toastTimer = null;
   let lastJump = null;
   try {
@@ -11702,7 +11702,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
   function openSearch(){
     searchModal.classList.add('open');
     document.body.classList.add('no-scroll');
-    if (searchMode !== 'ai') setSearchMode('ai', true);
+    if (searchMode !== 'keyword') setSearchMode('keyword', true);
     renderSearchResults('');
     setTimeout(() => { searchInput.focus(); searchInput.select(); }, 20);
   }
@@ -11758,7 +11758,7 @@ a.chapter-item .status{background:var(--brand-soft);color:var(--brand-strong);fo
       fallback: (query) => {
         setSearchMode('keyword', true);
         renderSearchResults(query || '');
-        searchCount.textContent = '增强检索暂不可用，已切回关键词搜索';
+        searchCount.textContent = 'AI 推荐暂不可用，已切回关键词搜索';
       }
     });
   }
